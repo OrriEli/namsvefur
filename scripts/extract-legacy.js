@@ -175,6 +175,16 @@ function applyUpdates(id, course) {
   if (u.examFormats) out.examFormats = [...u.examFormats.prepend, ...course.examFormats.map(f => ({ ...f, ...(u.examFormats.edit || {})[f.id] }))];
   if (u.examInfo) out.examInfo = { ...out.examInfo, ...u.examInfo };
   if (u.cases) out.cases = u.cases;
+  // flokkunum raðað og skipt upp á nýtt; gömlu auðkennin haldast svo dæmi úr gömlu síðunni lendi í flokki
+  if (u.topics) {
+    for (const t of course.topics) must(u.topics.some(x => x.id === t.id), `flokkur ${t.id} í nýju flokkunum`);
+    out.topics = u.topics;
+  }
+  if (u.retopic) {
+    for (const [k, t] of Object.entries(u.retopic)) must(out.topics.some(x => x.id === t), `flokkur ${t} fyrir ${k}`);
+    out.retopic = u.retopic;
+  }
+  if (u.topicNoun) out.topicNoun = u.topicNoun;
   if (u.sourceLabels) out.sourceLabels = { ...out.sourceLabels, ...u.sourceLabels };
   if (u.sheetSections) out.sheet = { ...course.sheet, sections: [...u.sheetSections.prepend, ...course.sheet.sections] };
   for (const r of u.replace || []) {

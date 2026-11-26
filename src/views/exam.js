@@ -6,7 +6,7 @@ import { buildExam, finishExam, timeLeft, needsGrading, toGrade, scoreExam, brea
 import { answered, renderAnswer, renderSteps, verdictHTML, clickAnswer, inputAnswer, keyToIndex, stepTotal, ptsTxt } from '../engine/items/index.js';
 import { fmtDur, grade10, fmtWhen, durText, plural } from '../ui/format.js';
 import { esc, plain, clip, barCls, setTopH, setFocus } from '../ui/dom.js';
-import { itemMeta, topicLabel, caseHTML } from './itemmeta.js';
+import { itemMeta, topicLabel, topicNoun, caseHTML } from './itemmeta.js';
 
 const results = new Map();   // nýjasta niðurstaða hvers fags, sýnd þar til nýtt próf hefst
 const setups = new Map();    // val í blönduðu prófi: fyrirlestrar, blanda, lengd, skýringar
@@ -58,9 +58,9 @@ export function render(ctx) {
     setupClick = e => { const b = e.target.closest('[data-k]'); if (b) start(b.dataset.k); };
   }
 
-  // Sérsniðið æfingapróf: fyrirlestrar, blanda og lengd. Fög með gömul próf (HAG108G) sýna þau fyrst í `before`.
+  // Sérsniðið æfingapróf: fyrirlestrar (eða efni), blanda og lengd. Fög með gömul próf (HAG108G) sýna þau fyrst í `before`.
   function drawLevelsSetup(f, hist, before = '') {
-    const p = f.pick;
+    const p = f.pick, noun = topicNoun(c);
     const XC = setups.get(c.id) || { groups: new Set(c.topics.map(t => t.id)), mix: p.mixes[0].id, len: p.defaultLength, explain: p.explain };
     setups.set(c.id, XC);
     const len = p.lengths.find(l => l.id === XC.len), w = p.mixes.find(m => m.id === XC.mix).w;
@@ -70,7 +70,7 @@ export function render(ctx) {
       ${before}${before ? `<h3 style="margin-top:8px">${esc(f.name)}</h3>` : ''}
       <p class="muted" style="max-width:64ch">${esc(f.desc)} Hér er blandað próf sjálfgefið: krossar, tölusvör og skrifleg dæmi. Þú getur flakkað og merkt dæmi. Lausnir birtast eftir skil; skriflegu dæmin gefur þú þér stig fyrir sjálfur í yfirferðinni.</p>
       <div class="panel filters">
-        <div class="frow"><span class="eyebrow">Fyrirlestrar</span><div class="chips">${c.topics.map(t => `<button class="chip" data-xg="${t.id}" aria-pressed="${XC.groups.has(t.id)}">${esc(t.label || t.id)}</button>`).join('')}<button class="chip" data-act="xall">Allir</button></div></div>
+        <div class="frow"><span class="eyebrow">${esc(noun.many)}</span><div class="chips">${c.topics.map(t => `<button class="chip" data-xg="${t.id}" aria-pressed="${XC.groups.has(t.id)}">${esc(t.label || t.id)}</button>`).join('')}<button class="chip" data-act="xall">Allir</button></div></div>
         <div class="frow"><span class="eyebrow">Blanda</span><div class="seg">${p.mixes.map(m => `<button data-mix="${m.id}" aria-pressed="${XC.mix === m.id}">${esc(m.name)} · ${m.w.map(x => Math.round(x * 100)).join('/')}</button>`).join('')}</div></div>
         <div class="frow"><span class="eyebrow">Lengd</span><div class="seg">${p.lengths.map(l => `<button data-len="${l.id}" aria-pressed="${XC.len === l.id}">${l.minutes} mín · ${l.n} dæmi</button>`).join('')}</div></div>
         <div class="frow"><span class="eyebrow">Skýringar</span><label class="switch"><input type="checkbox" id="xexp" ${XC.explain ? 'checked' : ''}> Taka ${len.cards} opnar skýringarspurningar með (telja ekki í einkunn)</label></div>
@@ -87,7 +87,7 @@ export function render(ctx) {
       if (a.dataset.act === 'xall') { XC.groups = new Set(c.topics.map(t => t.id)); drawSetup(); }
       if (a.dataset.act === 'start') {
         const all = XC.groups.size === c.topics.length;
-        start(f.id, { groups: [...XC.groups], mix: XC.mix, len: XC.len, explain: XC.explain, groupsLabel: all ? 'allir fyrirlestrar' : c.topics.filter(t => XC.groups.has(t.id)).map(t => t.label || t.id).join(', ') });
+        start(f.id, { groups: [...XC.groups], mix: XC.mix, len: XC.len, explain: XC.explain, groupsLabel: all ? noun.all : c.topics.filter(t => XC.groups.has(t.id)).map(t => t.label || t.id).join(', ') });
       }
     };
     el.onchange = e => { if (e.target.id === 'xexp') XC.explain = e.target.checked; };

@@ -6,6 +6,7 @@ import { validateCourse, validateItem } from '../src/schema.js';
 import { buildExam, scoreExam, toGrade, finishExam } from '../src/engine/exam.js';
 import { entriesOf } from '../src/engine/practice.js';
 import { formatMeta } from '../src/views/exam.js';
+import { RETOPIC } from '../src/courses/updates/hag108g.js';
 
 const c = byId.hag108g;
 const old = c.items.filter(i => i.paper);
@@ -119,5 +120,37 @@ describe('HAG108G: dæmi 4 og 8 með nýjum tölum og áætlun að prófi', () =
   it('áætlun frá 26. nóv. til prófdags með tveimur heilum prófum á tíma', () => {
     expect(c.plan.days.map(d => d.date)).toEqual(['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01']);
     expect(c.plan.days.flatMap(d => d.items).filter(s => s.go && s.go.start).map(s => s.go.start)).toEqual(['D25', 'J26']);
+  });
+});
+
+describe('HAG108G: flokkar eftir efni prófsins', () => {
+  const t = id => c.items.find(i => i.id === id).topic;
+
+  it('12 flokkar í röð prófdæmanna, R aftast', () => {
+    expect(c.topics.map(x => x.id)).toEqual(['L01', 'L02', 'L04', 'L03', 'L05', 'L06', 'L06c', 'L07', 'L09', 'L09b', 'L08', 'L00']);
+    expect(c.topics.every(x => x.label && /^Fyrirlestur \d/.test(x.ref))).toBe(true);
+    expect(c.topicNoun.one).toBe('Efni');
+    expect(validateCourse(c)).toEqual([]);
+  });
+
+  it('gömlu prófdæmin 7–10 lenda hvert í sínum flokki', () => {
+    for (const p of PAPERS) expect([7, 8, 9, 10].map(n => t(`${p}-${n}`))).toEqual(['L06', 'L06c', 'L09', 'L09b']);
+  });
+
+  it('tafla og samfellt f(x, y) skiljast að; öryggisbil og tilgátupróf líka', () => {
+    expect(['L06-hv-1', 'L06-ny-4', 'L06-gl-16'].map(t)).toEqual(['L06', 'L06', 'L06']);
+    expect(['L06-gl-9', 'L06-hv-9', 'L06-gl-15'].map(t)).toEqual(['L06c', 'L06c', 'L06c']);
+    expect(['L09-gl-2', 'L09-hv-2', 'L09-gl-20'].map(t)).toEqual(['L09', 'L09', 'L09']);
+    expect(['L09-gl-6', 'L09-gl-12', 'L09-hv-11'].map(t)).toEqual(['L09b', 'L09b', 'L09b']);
+    const g = id => c.gens.find(x => x.id === id).topic;
+    expect(['g-joint', 'g-joint8', 'g-iter', 'g-ci', 'g-welch', 'g-ftest'].map(g)).toEqual(['L06', 'L06c', 'L06c', 'L09', 'L09b', 'L09b']);
+  });
+
+  it('auðkenni dæma óbreytt og tenglar áætlunarinnar vísa í flokka sem eru til', () => {
+    const all = new Set([...c.items.map(i => i.id), ...c.gens.map(g => g.id)]);
+    expect(Object.keys(RETOPIC).filter(k => !all.has(k))).toEqual([]);
+    expect(c.items.filter(i => /^L0[69]-/.test(i.id))).toHaveLength(79);
+    const ids = new Set(c.topics.map(x => x.id));
+    for (const s of c.plan.days.flatMap(d => d.items)) for (const x of (s.go && s.go.topics) || []) expect(ids.has(x)).toBe(true);
   });
 });

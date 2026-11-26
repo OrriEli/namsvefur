@@ -6,6 +6,9 @@ import { ptsTxt } from '../engine/items/index.js';
 const TY = { multi: 'Veldu allt sem á við', match: 'Pörun', num: 'Tölusvar' };
 const TAG = { old: 'old', gen: 'gen', sheet: 'db' };
 
+/** Orð yfir flokka fagsins í fyrirsögnum: fyrirlestrar sjálfgefið, „Efni“ þar sem flokkar fylgja prófinu (HAG108G). */
+export const topicNoun = c => c.topicNoun || { one: 'Fyrirlestur', many: 'Fyrirlestrar', all: 'allir fyrirlestrar' };
+
 export function topicLabel(c, id) {
   const t = c.topics.find(x => x.id === id);
   return c.engine === 'lecture' ? (t.label || t.id) : t.name;

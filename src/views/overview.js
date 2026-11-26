@@ -8,6 +8,7 @@ import { pctTxt, plural } from '../ui/format.js';
 import { bar, barCls, esc, thinBar } from '../ui/dom.js';
 import { ptsTxt } from '../engine/items/index.js';
 import { formatMeta } from './exam.js';
+import { topicNoun } from './itemmeta.js';
 import { hasSelf, selfOf, selfScore, writtenStats } from '../engine/self.js';
 
 export function render({ el, course: c, store, go }) {
@@ -18,7 +19,7 @@ export function render({ el, course: c, store, go }) {
   const last = [...S.hist].reverse().find(h => h.course === c.id);
   const bank = bankIds(S, c.id).length;
   const running = S.exams[c.id];
-  const written = c.engine === 'written', lecture = c.engine === 'lecture';
+  const written = c.engine === 'written', lecture = c.engine === 'lecture', noun = topicNoun(c);
   const self = written && hasSelf(c);
   const scCls = sc => sc === null ? '' : sc < 0.4 ? 'lo' : sc < 0.7 ? 'mid' : 'hi';
   const scTxt = sc => sc === null ? '–' : ptsTxt(sc * 10);
@@ -61,7 +62,7 @@ export function render({ el, course: c, store, go }) {
   // ---------- staðan ----------
   let table;
   if (lecture) {
-    const head = `<tr><th>Fyrirlestur</th>${[1, 2, 3].map(l => `<th><span class="lv lv${l}">Stig ${l} · ${esc(c.levels[l].name)}</span></th>`).join('')}<th class="hide-sm">Spjöld</th></tr>`;
+    const head = `<tr><th>${esc(noun.one)}</th>${[1, 2, 3].map(l => `<th><span class="lv lv${l}">Stig ${l} · ${esc(c.levels[l].name)}</span></th>`).join('')}<th class="hide-sm">Spjöld</th></tr>`;
     const rows = c.topics.map(t => {
       const cells = [1, 2, 3].map(l => { const s = topicStats(c, S, t.id, undefined, l);
         const label = s.seen ? `${pctTxt(s.pct)} rétt, ${s.seen} af ${s.total} séð` : `ekki byrjað, ${s.total} dæmi`;
@@ -107,7 +108,7 @@ export function render({ el, course: c, store, go }) {
     ${actions}
     ${prio}
     <div class="panel stack" style="gap:10px">
-      <div class="row" style="justify-content:space-between"><h2>${lecture ? 'Staðan: fyrirlestrar × stig' : 'Staðan eftir flokkum'}</h2>${last ? `<p class="hint">Síðasta próf: <span class="mono">${ptsTxt(last.score)}/${ptsTxt(last.max)}</span> · ${esc(last.label)}</p>` : ''}</div>
+      <div class="row" style="justify-content:space-between"><h2>${lecture ? `Staðan: ${esc(noun.many.toLowerCase())} × stig` : 'Staðan eftir flokkum'}</h2>${last ? `<p class="hint">Síðasta próf: <span class="mono">${ptsTxt(last.score)}/${ptsTxt(last.max)}</span> · ${esc(last.label)}</p>` : ''}</div>
       ${table}
     </div>
     ${c.examInfo.callout || ''}

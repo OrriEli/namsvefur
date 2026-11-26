@@ -120,6 +120,7 @@
  *  @property {Partial<Record<Source,string>>} [sourceLabels]
  *  @property {Object<string,{title:string, html:string}>} [cases]   upplýsingar hluta (HAG106G: hlutar 1 og 2 á lokaprófi)
  *  @property {string} [genLabel]
+ *  @property {{one:string, many:string, all:string}} [topicNoun]   orð yfir flokka í fyrirsögnum (sjálfgefið fyrirlestrar)
  *  @property {{key:string, file:string}} legacy
  */
 
@@ -210,6 +211,8 @@ export function validateCourse(c) {
     if (ids.has(g.id)) err.push(`tvítekið auðkenni ${g.id}`);
     ids.add(g.id);
   }
+  for (const t of c.topics || []) if (!(c.items || []).some(it => it.topic === t.id) && !(c.gens || []).some(g => g.topic === t.id)) err.push(`tómur flokkur ${t.id}`);
+  if (new Set((c.topics || []).map(t => t.id)).size !== (c.topics || []).length) err.push('tvítekinn flokkur');
   // fast prófsnið eða sæti í blueprint má vísa í atriði eða rafal á tilteknu stigi (HAG108G: 'g-pdf4@2')
   const keys = new Set([...ids, ...(c.gens || []).flatMap(g => (g.levels || []).map(l => `${g.id}@${l}`))]);
   for (const f of c.examFormats || []) {

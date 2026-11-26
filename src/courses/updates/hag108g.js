@@ -646,9 +646,9 @@ const SLOTS = [
   ['5', 'Staðlaðar dreifingar', '5', 'L03, L05', 'Veldis-, Poisson-, jafn- eða tvíkostadreifing: stiki, E, Var og ein líkindi'],
   ['6', 'Staðlaðar dreifingar', '10', 'L03, L05', 'Tvíkosta- eða normaldreifing; normalnálgun, hlutfallsmark eða summa óháðra normalbreyta'],
   ['7', 'Marvíðar dreifingar', '10', 'L06', 'Tafla f(x, y): F(x, y) á töfluformi, P(X ≤ a og Y ≥ b) og jaðardreifingar'],
-  ['8', 'Skilyrtar dreifingar', '10', 'L06', 'Samfellt f(x, y): jaðarþéttleikar, f(x | y), líkindi eða Cov, háðar eða óháðar'],
+  ['8', 'Skilyrtar dreifingar', '10', 'L06c', 'Samfellt f(x, y): jaðarþéttleikar, f(x | y), líkindi eða Cov, háðar eða óháðar'],
   ['9', 'Úrtök og tilgátur', '5', 'L09', 'Meðaltal, s² (n − 1), s og tvíhliða t-öryggisbil (90, 95 eða 99%)'],
-  ['10', 'Úrtök og tilgátur', '15', 'L09', 'Einhliða t-próf, Welch-próf á mun, F-próf á dreifni og túlkun'],
+  ['10', 'Úrtök og tilgátur', '15', 'L09b', 'Einhliða t-próf, Welch-próf á mun, F-próf á dreifni og túlkun'],
   ['11', 'Metlar', '10', 'L08', 'Sennileikamat (Poisson, Bernoulli) eða minnstu kvaðröt með t-prófi á β (df = n − 2)'],
   ['12', 'R', '2', 'L00', 'Gildi breyta eftir keyrslu: vísar, vigrar, strengir'],
   ['13', 'R', '2', 'L00', 'library, rnorm/rpois, ggplot, lm og summary'],
@@ -656,7 +656,7 @@ const SLOTS = [
   ['15', 'R', '4', 'L00', 'Innlestur (read.csv, read_excel) og túlkun á úttaki t.test eða jarque.bera.test']
 ];
 
-const SECTION_HTML = `<section><h2><span class="n">P</span>Snið lokaprófsins</h2><p class="hint">Fjögur síðustu prófin (des. 2024, jan. 2025, des. 2025, jan. 2026) hafa öll sama snið: 15 skrifleg dæmi í 8 hlutum á 3 klst. Sama spurningin kemur aftur með nýjum tölum.</p><div class="scroll"><table class="tt"><thead><tr><th>Dæmi</th><th>Alltaf spurt um</th><th>Vægi %</th></tr></thead><tbody>${SLOTS.map(r => `<tr><td class="mono">${r[0]}</td><td>${r[4]}<div class="hint">${r[1]} · ${r[3]}</div></td><td class="mono">${r[2]}</td></tr>`).join('')}</tbody></table></div><h3>Vægi eftir fyrirlestrum</h3><p>L06 marvíðar og skilyrtar dreifingar 20% · L09 öryggisbil og tilgátupróf 20% · L00 R 10% · L01 líkindi 10% · L04 samfelldar breytur 10% · L08 metlar 10% · L03 og L05 staðlaðar dreifingar 15% saman · L02 strjálar breytur 5%. L07 (úrtaksdreifing X̄) er grunnurinn að dæmum 9 og 10.</p><h3>Gildrur úr gömlu prófunum</h3><ul><li>Einhliða próf þar sem T fer í öfuga átt (jan. 2025 10a, jan. 2026 10b): H₀ er ekki hafnað, hversu stórt sem |T| er.</li><li>Sama tala í tveimur liðum sannar ekki óhæði (des. 2024, 8e): berðu f(x | y) saman við f<sub>X</sub>(x) fyrir öll y.</li><li>Minnstu kvaðröt með þremur athugunum: df = n − 2 = 1 og t = 12,706.</li><li>Summa óháðra normalbreyta: dreifnirnar leggjast saman, ekki staðalfrávikin.</li><li>R: fall sem endar á úthlutun skilar gildinu ósýnilega; <code>print()</code> birtir það. <code>read.csv()</code> án <code>&lt;-</code> geymir ekkert.</li><li>R: <code>c("a", "b", "c", "2")[4]</code> er strengurinn "2", ekki talan.</li></ul></section>`;
+const SECTION_HTML = `<section><h2><span class="n">P</span>Snið lokaprófsins</h2><p class="hint">Fjögur síðustu prófin (des. 2024, jan. 2025, des. 2025, jan. 2026) hafa öll sama snið: 15 skrifleg dæmi í 8 hlutum á 3 klst. Sama spurningin kemur aftur með nýjum tölum.</p><div class="scroll"><table class="tt"><thead><tr><th>Dæmi</th><th>Alltaf spurt um</th><th>Vægi %</th></tr></thead><tbody>${SLOTS.map(r => `<tr><td class="mono">${r[0]}</td><td>${r[4]}<div class="hint">${r[1]} · ${r[3]}</div></td><td class="mono">${r[2]}</td></tr>`).join('')}</tbody></table></div><h3>Vægi eftir efni</h3><p>Tilgátupróf 15% · samdreifingartafla 10% · samfelld samdreifing 10% · samfelld breyta 10% · metlar 10% · R 10% · líkindi 10% · strjálar og samfelldar dreifingar 15% saman · öryggisbil 5% · strjál breyta 5%. Úrtaksdreifing X̄ er grunnurinn að dæmum 9 og 10. Á Æfingu og í Stöðunni eru flokkarnir í sömu röð og dæmin á prófinu; Blaðið fylgir áfram fyrirlestrunum (L00–L09).</p><h3>Gildrur úr gömlu prófunum</h3><ul><li>Einhliða próf þar sem T fer í öfuga átt (jan. 2025 10a, jan. 2026 10b): H₀ er ekki hafnað, hversu stórt sem |T| er.</li><li>Sama tala í tveimur liðum sannar ekki óhæði (des. 2024, 8e): berðu f(x | y) saman við f<sub>X</sub>(x) fyrir öll y.</li><li>Minnstu kvaðröt með þremur athugunum: df = n − 2 = 1 og t = 12,706.</li><li>Summa óháðra normalbreyta: dreifnirnar leggjast saman, ekki staðalfrávikin.</li><li>R: fall sem endar á úthlutun skilar gildinu ósýnilega; <code>print()</code> birtir það. <code>read.csv()</code> án <code>&lt;-</code> geymir ekkert.</li><li>R: <code>c("a", "b", "c", "2")[4]</code> er strengurinn "2", ekki talan.</li></ul></section>`;
 
 // Áætlun 26. nóv. – 1. des.: tvö heil próf á tíma (D25 og J26, nýjustu prófin), þyngstu dæmin (6, 8, 10) með rafölum
 // og R, léttur dagur fyrir prófið. Mán., mið. og fös. eru upptekin kvöld (config.js), svo þá er unnið að degi til.
@@ -664,7 +664,7 @@ const PLAN = [
   {d:'2026-11-26', h:'Fimmtudagur 26. nóv.', cal:'Daginn eftir HAG101G', note:'Létt kvöld eftir prófið. Áætlun HAG103G setur líka fullt próf í dag; HAG108G er á undan (1. des.), svo það má bíða.', items:[
    {at:'19:30', m:25, h:'Snið lokaprófsins', p:'Lestu kaflann fremst á Blaðinu: hvað er alltaf spurt um í dæmum 1–15 og gildrurnar úr gömlu prófunum.', go:{v:'sheet', sec:'hag108g-P'}},
    {at:'19:55', m:5, h:'Hlé', brk:true},
-   {at:'20:00', m:40, h:'Dæmi 4 og 8 með nýjum tölum', p:'Nýju rafalarnir: samfellt f(y) og samfellt f(x, y) eins og á prófinu (20% samanlagt). Leystu á blað og gefðu þér stig.', go:{v:'practice', topics:['L04', 'L06'], kind:'gen'}}]},
+   {at:'20:00', m:40, h:'Dæmi 4 og 8 með nýjum tölum', p:'Nýju rafalarnir: samfellt f(y) og samfellt f(x, y) eins og á prófinu (20% samanlagt). Leystu á blað og gefðu þér stig.', go:{v:'practice', topics:['L04', 'L06c'], kind:'gen'}}]},
   {d:'2026-11-27', h:'Föstudagur 27. nóv.', cal:'Upptekið kvöld', note:'Heilt próf að degi til, svo kvöldið er frítt.', items:[
    {at:'09:00', m:180, h:'Lokapróf desember 2025 á tíma, á pappír', p:'3 klst., reiknivél, Blaðið og töflurnar. Sími í annað herbergi.', go:{v:'exam', start:'D25'}, exam:true},
    {at:'12:00', m:45, h:'Hádegismatur', brk:true},
@@ -672,7 +672,7 @@ const PLAN = [
    {at:'13:25', m:10, h:'Hlé', brk:true},
    {at:'13:35', m:35, h:'Æfa villurnar strax', go:{v:'practice', review:true}}]},
   {d:'2026-11-28', h:'Laugardagur 28. nóv.', cal:'Engir tímar', note:'Dæmi 9–11 eru 30% af prófinu. HAG103G-áætlunin hefur líka 60 mín. í dag.', items:[
-   {at:'10:00', m:50, h:'Öryggisbil og tilgátupróf (dæmi 9–10)', p:'t-bil, einhliða t-próf, Welch og F-próf. Gáðu alltaf hvort T fer í átt að H₁ áður en þú berð saman við t-gildið.', go:{v:'practice', topics:['L09'], kind:'gen'}},
+   {at:'10:00', m:50, h:'Öryggisbil og tilgátupróf (dæmi 9–10)', p:'t-bil, einhliða t-próf, Welch og F-próf. Gáðu alltaf hvort T fer í átt að H₁ áður en þú berð saman við t-gildið.', go:{v:'practice', topics:['L09', 'L09b'], kind:'gen'}},
    {at:'10:50', m:10, h:'Hlé', brk:true},
    {at:'11:00', m:45, h:'Metlar (dæmi 11)', p:'Sennileikamat á Poisson og Bernoulli, minnstu kvaðröt með t-prófi á β (df = n − 2).', go:{v:'practice', topics:['L08']}},
    {at:'14:00', m:40, h:'R (dæmi 12–15)', p:'Gömlu R-dæmin: gildi eftir keyrslu, if/else, library og úttak t.test. 10% af prófinu fyrir lítinn tíma.', go:{v:'practice', topics:['L00'], kind:'old'}}]},
@@ -683,7 +683,7 @@ const PLAN = [
    {at:'14:25', m:10, h:'Hlé', brk:true},
    {at:'14:35', m:40, h:'Veikustu fyrirlestrarnir', p:'Það sem prófin tvö sýndu að vantar.', go:{v:'weak'}}]},
   {d:'2026-11-30', h:'Mánudagur 30. nóv.', cal:'Upptekið kvöld', note:'Léttur dagur: ekkert nýtt efni eftir hádegi.', items:[
-   {at:'09:00', m:45, h:'Dæmi 1–3 og 5–7 úr gömlu prófunum', p:'Bayes, PMF og CDF, staðlaðar dreifingar og samdreifingartafla. Eitt dæmi úr hverju, ekki fleiri.', go:{v:'practice', topics:['L01', 'L02', 'L03', 'L05'], kind:'old'}},
+   {at:'09:00', m:45, h:'Dæmi 1–3 og 5–7 úr gömlu prófunum', p:'Bayes, PMF og CDF, staðlaðar dreifingar og samdreifingartafla. Eitt dæmi úr hverju, ekki fleiri.', go:{v:'practice', topics:['L01', 'L02', 'L03', 'L05', 'L06'], kind:'old'}},
    {at:'09:45', m:10, h:'Hlé', brk:true},
    {at:'09:55', m:35, h:'Villubankinn', go:{v:'wrong'}},
    {at:'10:30', m:20, h:'Formúlublaðið og töflurnar', p:'Farðu yfir blaðið sem þú tekur með þér og hvar t-, χ²- og F-gildin eru í töflunum.', go:{v:'sheet'}}]},
@@ -692,13 +692,48 @@ const PLAN = [
    {at:'13:30', m:180, h:'Lokapróf HAG108G', exam:true}]}
 ];
 
+// ---------- flokkar eftir efni prófsins ----------
+// Röðin fylgir dæmunum á prófinu. L06 og L09 ná hvor yfir tvö prófdæmi og er skipt í tvennt; gömlu auðkennin
+// haldast fyrir annan helminginn. Auðkenni dæma breytast ekki, svo framvinda og villubanki haldast.
+const TOPICS = [
+  { id: 'L01', label: 'Líkindi', name: 'Talning, skilyrt líkindi og Bayes (dæmi 1–2)', ref: 'Fyrirlestur 1 · SBE 3.1–3.5' },
+  { id: 'L02', label: 'Strjál breyta', name: 'PMF, CDF, E og Var (dæmi 3)', ref: 'Fyrirlestur 2 · SBE 4.1–4.3' },
+  { id: 'L04', label: 'Samfelld breyta', name: 'Þéttleiki, CDF, E, Var og hlutfallsmörk (dæmi 4)', ref: 'Fyrirlestur 4 · SBE 5.1–5.2' },
+  { id: 'L03', label: 'Strjálar dreifingar', name: 'Tvíkosta- og Poisson-dreifing (dæmi 5–6)', ref: 'Fyrirlestur 3 · SBE 4.4–4.5' },
+  { id: 'L05', label: 'Samfelldar dreifingar', name: 'Jöfn, veldis- og normaldreifing (dæmi 5–6)', ref: 'Fyrirlestur 5 · SBE 5.3–5.5' },
+  { id: 'L06', label: 'Samdreifingartafla', name: 'Strjált f(x, y), samdreifni og fylgni (dæmi 7)', ref: 'Fyrirlestur 6 · SBE 4.7, 7.1–7.4' },
+  { id: 'L06c', label: 'Samfelld samdreifing', name: 'Jaðarþéttleikar, f(x | y), skilyrt væntigildi og óhæði (dæmi 8)', ref: 'Fyrirlestur 6 · SBE 5.6, 7.1–7.4' },
+  { id: 'L07', label: 'Úrtaksdreifing', name: 'X̄ og höfuðmarkgildissetningin (grunnur dæma 9–10)', ref: 'Fyrirlestur 7 · SBE 6.1–6.4' },
+  { id: 'L09', label: 'Öryggisbil', name: 'Meðaltal, s og öryggisbil (dæmi 9)', ref: 'Fyrirlestur 9 · SBE 9.1–9.6' },
+  { id: 'L09b', label: 'Tilgátupróf', name: 't-próf, Welch, F- og χ²-próf (dæmi 10)', ref: 'Fyrirlestur 9 · SBE 9.1–9.6' },
+  { id: 'L08', label: 'Metlar', name: 'Sennileikamat, momentamat og minnstu kvaðröt (dæmi 11)', ref: 'Fyrirlestur 8 · SBE 9.1–9.4' },
+  { id: 'L00', label: 'R', name: 'Forritun í R (dæmi 12–15)', ref: 'Fyrirlestur 0' }
+];
+
+// Hvert dæmi úr L06 og L09 sem fer í hinn helminginn. Önnur haldast í sínum flokki:
+// L06 = tafla, samdreifni og fylgni (dæmi 7); L09 = öryggisbil (dæmi 9).
+const to = (t, ids) => ids.map(id => [id, t]);
+export const RETOPIC = Object.fromEntries([
+  ...to('L06c', ['L06-gl-3', 'L06-gl-9', 'L06-gl-10', 'L06-gl-11', 'L06-gl-12', 'L06-gl-13', 'L06-gl-14', 'L06-gl-15', 'L06-gl-17', 'L06-gl-18',
+    'L06-hv-6', 'L06-hv-7', 'L06-hv-8', 'L06-hv-9', 'L06-hv-10', 'L06-hv-11', 'L06-ny-1', 'L06-c3', 'L06-c4', 'g-iter', 'g-joint8',
+    ...Object.keys(PAPERS).map(p => `${p}-8`)]),
+  ...to('L09b', ['L09-gl-3', 'L09-gl-4', 'L09-gl-5', 'L09-gl-6', 'L09-gl-7', 'L09-gl-8', 'L09-gl-9', 'L09-gl-12', 'L09-gl-13', 'L09-gl-14',
+    'L09-gl-15', 'L09-gl-16', 'L09-gl-17', 'L09-gl-18', 'L09-gl-19', 'L09-gl-21', 'L09-gl-22', 'L09-gl-23',
+    'L09-hv-5', 'L09-hv-6', 'L09-hv-7', 'L09-hv-8', 'L09-hv-9', 'L09-hv-10', 'L09-hv-11', 'L09-hv-12', 'L09-ny-2',
+    'L09-c2', 'L09-c4', 'L09-c5', 'g-ttest', 'g-welch', 'g-varchi', 'g-ftest',
+    ...Object.keys(PAPERS).map(p => `${p}-10`)])
+]);
+
 export default {
+  topics: TOPICS,
+  retopic: RETOPIC,
+  topicNoun: { one: 'Efni', many: 'Efni', all: 'allt efnið' },
   // „<“ í stærðfræði varið svo vafrinn lesi það ekki sem HTML-merki (sjá ../html.js)
   items: ITEMS.map(it => ({ ...it, q: ltSafe(it.q), e: ltSafe(it.e), steps: it.steps.map(s => ({ ...s, body: ltSafe(s.body) })) })),
   plan: { eyebrow: '26. nóv. – 1. des.', title: 'Áætlun fram að lokaprófi', intro: 'Fimm dagar. Tvö nýjustu prófin á tíma (des. 2025 og jan. 2026), þyngstu dæmin (8, 9–10 og 11) með nýjum tölum, R-dæmin því þau eru ódýr stig, og léttur dagur fyrir prófið. Mán., mið. og fös. eru upptekin kvöld, svo þá er unnið að degi til.', days: PLAN },
   examFormats: {
     prepend: FORMATS,
-    edit: { blandad: { name: 'Sérsniðið æfingapróf', desc: 'Krossar, tölusvör og skrifleg dæmi úr glærum, dæmablöðum og nýjum spurningum. Þú velur fyrirlestra, blöndu og lengd. Gömlu prófin eru ekki með hér.' } }
+    edit: { blandad: { name: 'Sérsniðið æfingapróf', desc: 'Krossar, tölusvör og skrifleg dæmi úr glærum, dæmablöðum og nýjum spurningum. Þú velur efni, blöndu og lengd. Gömlu prófin eru ekki með hér.' } }
   },
   examInfo: {
     format: 'Fjögur síðustu prófin hafa sama snið: 15 skrifleg dæmi á 3 klst. Líkindi 10%, slembibreytur 15%, staðlaðar dreifingar 15%, marvíðar og skilyrtar dreifingar 20%, úrtök og tilgátur 20%, metlar 10% og R 10%.',

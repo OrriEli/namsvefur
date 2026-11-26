@@ -57,9 +57,12 @@ describe.each(['hag101g', 'hag103g', 'hag106g', 'hag107g', 'hag108g'])('%s', id 
 
   it('staðan eftir flokkum = gömlu síðunnar', () => {
     const S = fresh(); importLegacy(S, c, parseLegacy(raw, id));
-    for (const t of c.topics) {
+    // HAG108G skiptir L06 og L09 í tvennt (L06c, L09b): báðir helmingar eru bornir saman við fyrirlesturinn á gömlu síðunni
+    const split = t => c.engine !== 'lecture' ? [t] : c.topics.filter(x => x.id === t.id || (x.id.startsWith(t.id) && /^[a-z]$/.test(x.id.slice(t.id.length))));
+    const sum = (t, filter) => split(t).map(x => topicStats(c, S, x.id, filter)).reduce((a, x) => ({ n: a.n + x.n, c: a.c + x.c }), { n: 0, c: 0 });
+    for (const t of c.topics.filter(x => !c.topics.some(y => y !== x && split(y).includes(x)))) {
       const filter = id === 'hag101g' ? e => !e.quick : undefined;
-      const s = topicStats(c, S, t.id, filter);
+      const s = V.BANK && id !== 'hag101g' ? sum(t, filter) : topicStats(c, S, t.id, filter);
       if (id === 'hag101g') { const w = V.statsW(t.id); expect(s.seen).toBe(w.seen); if (w.pct !== null) expect(s.pct).toBeCloseTo(w.pct); }
       else if (V.BANK) { let n = 0, k = 0; for (const l of [1, 2, 3]) { const x = V.cellStats(t.id, l); n += x.n; k += x.c; } expect(s.n).toBe(n); expect(s.c).toBeCloseTo(k); }
       else { const x = V.topicStats(t.id); expect([s.n, s.seen]).toEqual([x.n, x.seen]); expect(s.c).toBeCloseTo(x.c); }

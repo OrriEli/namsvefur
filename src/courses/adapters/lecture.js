@@ -1,5 +1,7 @@
 // Millilag fyrirlestravélarinnar (HAG106G, HAG108G): varpar BANK {id, lec, lvl, kind, from, src, q, …}
 // og rafölum f(lvl) á sniðið. Fyrirlestrar í sama hópi (F7 og F8) fá auðkenni hópsins.
+// `meta.retopic` ({auðkenni dæmis eða rafals: flokkur}) færir einstök dæmi í annan flokk en fyrirlesturinn
+// (HAG108G: flokkar eftir prófdæmum). Auðkenni dæma breytast ekki, svo vistuð framvinda helst.
 
 import { retry } from './retry.js';
 
@@ -14,10 +16,12 @@ export function genBody(r) {
 export default function adapt(meta, L, extraGens = []) {
   const grp = {};
   meta.topics.forEach(t => { grp[t.id] = t.id; (t.members || []).forEach(m => { grp[m] = t.id; }); });
+  const rt = meta.retopic || {}, moved = new Set();
+  const topicOf = (id, t) => { if (!(id in rt)) return t; moved.add(id); return rt[id]; };
 
   const items = L.BANK.filter(q => grp[q.lec]).map(q => {
     const source = SOURCE_OF[q.from];
-    const base = { id: q.id, topic: grp[q.lec], level: q.lvl, source, origin: q.from !== source ? q.from : undefined, src: q.src, q: q.q };
+    const base = { id: q.id, topic: topicOf(q.id, grp[q.lec]), level: q.lvl, source, origin: q.from !== source ? q.from : undefined, src: q.src, q: q.q };
     const extra = { r: q.r, rtest: q.rc ? clean({ code: q.rc, expect: q.rx, rxo: q.rxo }) : undefined, x: q.x };
     if (q.kind === 'mc') return clean({ ...base, type: 'mc', o: q.o, a: q.a, e: q.e, ...extra });
     if (q.kind === 'num') return clean({ ...base, type: 'num', ans: q.ans, tol: q.tol, unit: q.unit, prob: q.prob, e: q.e, ...extra });
@@ -27,13 +31,16 @@ export default function adapt(meta, L, extraGens = []) {
   });
 
   const gens = L.GENS.filter(g => grp[g.lec]).map(g => clean({
-    id: g.id, name: g.name, topic: grp[g.lec], levels: [1, 2, 3], r: g.r,
+    id: g.id, name: g.name, topic: topicOf(g.id, grp[g.lec]), levels: [1, 2, 3], r: g.r,
     f: l => genBody(retry(() => g.f(l)))
   }));
   // viðbótarrafalar úr src/courses/gens/ (HAG108G: skrifleg dæmi 4 og 8 með nýjum tölum) eru þegar á sniði vefsins
-  gens.push(...extraGens);
+  gens.push(...extraGens.map(g => ({ ...g, topic: topicOf(g.id, g.topic) })));
 
-  const { extraItems = [], ...rest } = meta;   // dæmi úr src/courses/updates/ (HAG108G: gömlu prófin)
+  const { extraItems = [], retopic, ...rest } = meta;   // dæmi úr src/courses/updates/ (HAG108G: gömlu prófin)
+  const extra = extraItems.map(it => ({ ...it, topic: topicOf(it.id, it.topic) }));
+  const stray = Object.keys(rt).filter(id => !moved.has(id));
+  if (stray.length) throw new Error(`${meta.id}: retopic vísar í óþekkt dæmi ${stray.join(', ')}`);
   const sheet = L.A4_HTML ? { ...meta.sheet, a4: { ...meta.sheet.a4, html: L.A4_HTML.join('') } } : meta.sheet;
-  return { ...rest, sheet, items: [...items, ...extraItems], gens };
+  return { ...rest, sheet, items: [...items, ...extra], gens };
 }

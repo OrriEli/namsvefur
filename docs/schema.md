@@ -685,3 +685,21 @@ Viðbótarrafalar (föll, svo þeir fara ekki í gagnaskrána): `src/courses/gen
 `EXTRA_GENS` í `scripts/extract-legacy.js` lætur fagskrána flytja þá inn. HAG108G: `g-pdf4` og `g-joint8` búa til dæmi 4 og 8
 með nýjum tölum (nákvæm brot). Sæti í `blueprint` og `fixed` mega vísa í rafal á stigi, t.d. `'g-pdf4@2'`. HAG108G fékk líka
 áætlun 26. nóv. – 1. des. (`plan` í uppfærsluskránni; `title` má nú koma þaðan).
+
+## HAG108G: flokkar eftir efni prófsins (26. nóv. 2026)
+
+Flokkarnir fylgja nú prófdæmunum 1–15 í stað fyrirlestranna L00–L09. L06 og L09 ná hvor yfir tvö prófdæmi og er skipt í tvennt:
+- L06: samdreifingartafla (dæmi 7);
+- L06c: samfelld samdreifing (dæmi 8);
+- L09: öryggisbil (dæmi 9);
+- L09b: tilgátupróf (dæmi 10).
+
+Blaðið fylgir áfram fyrirlestrunum.
+
+| Svið (í uppfærsluskrá) | Lýsing |
+|---|---|
+| `topics` | Nýr flokkalisti sem kemur í stað þess úr gömlu síðunni. Öll gömlu auðkennin verða að vera með svo dæmi rati í flokk. |
+| `retopic` | `{ auðkenni dæmis eða rafals: flokkur }`. Millilagið (`adapters/lecture.js`) færir dæmið og stöðvar ef auðkennið er ekki til. |
+| `topicNoun` | `{one, many, all}`: orð yfir flokka í fyrirsögnum (sjálfgefið „Fyrirlestur“). |
+
+Auðkenni dæma breytast ekki, svo framvinda, villubanki og hök í áætlun haldast. Gagnasniðið hafnar tómum og tvíteknum flokkum.
