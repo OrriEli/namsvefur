@@ -2,7 +2,7 @@
 // (mynstrin í eigin villum). Við hverja villu er reiturinn „Hvað hugsaði ég vitlaust?“ og merki.
 
 import { COURSES } from '../courses/index.js';
-import { bankIds, dueIds, nextDue, isDue, BOXES } from '../engine/review.js';
+import { bankIds, dueIds, nextDue, isDue, examOver, BOXES } from '../engine/review.js';
 import { EXAMS } from '../config.js';
 import { entryByGid } from '../engine/practice.js';
 import { fmtWhen, plural } from '../ui/format.js';
@@ -14,7 +14,7 @@ const dayWord = d => d === 1 ? '1 dag' : `${d} daga`;   // „eftir 1 dag“, �
 
 /** Hólfin fjögur sem dálkar: fjöldi í hverju hólfi og hve margir eru á tíma. Tómt = skýringarmynd án talna. */
 export function boxesHTML(S, now = Date.now()) {
-  const ids = bankIds(S);
+  const ids = bankIds(S, undefined, now);
   const cols = BOXES.map(b => { const inBox = ids.filter(g => S.items[g].box === b); return { b, n: inBox.length, due: inBox.filter(g => isDue(S.items[g], now)).length }; });
   const max = Math.max(1, ...cols.map(x => x.n));
   const empty = !ids.length;
@@ -49,7 +49,7 @@ export function mountWrong(el, store) {
     let body = '';
     if (view === 'due') {
       body = COURSES.map(c => {
-        const due = dueIds(S, c.id, now), all = bankIds(S, c.id);
+        const due = dueIds(S, c.id, now), all = bankIds(S, c.id, now);
         if (!all.length) return '';
         const t = nextDue(S, c.id, now);
         return `<div class="panel stack" style="gap:10px"><div class="row" style="justify-content:space-between"><h3><span class="cchip" style="--cc:var(${c.color})">${c.code}</span> ${esc(c.name)}</h3>
@@ -59,7 +59,7 @@ export function mountWrong(el, store) {
     } else {
       // allar villur í banka og öll atriði með athugasemd eða merki, flokkuð eftir merki
       const groups = new Map();
-      for (const c of COURSES) for (const gid of Object.keys(S.items)) {
+      for (const c of COURSES.filter(c => !examOver(c.id, now))) for (const gid of Object.keys(S.items)) {   // fög með lokið lokapróf eru farin
         if (!gid.startsWith(c.id + ':')) continue;
         const p = S.items[gid];
         if (!p.box && !p.note && !(p.tags && p.tags.length)) continue;
@@ -69,8 +69,8 @@ export function mountWrong(el, store) {
       body = order.map(tag => `<div class="panel stack" style="gap:10px"><div class="row" style="justify-content:space-between"><h3>${tag ? esc(tag) : 'Án merkja'}</h3><span class="mono hint">${groups.get(tag).length}</span></div>
         <ul class="wlist2">${groups.get(tag).map(([c, g]) => row(S, c, g, now)).join('')}</ul></div>`).join('') || '<div class="panel empty">Engin merki enn. Skrifaðu merki við villu (t.d. „gleymdi NX“) og þá birtast mynstrin hér.</div>';
     }
-    const dueAll = COURSES.reduce((s, c) => s + dueIds(S, c.id, now).length, 0), bankAll = bankIds(S).length;
-    if (!bankAll && !Object.values(S.items).some(p => p.note || (p.tags && p.tags.length))) {
+    const dueAll = COURSES.reduce((s, c) => s + dueIds(S, c.id, now).length, 0), bankAll = bankIds(S, undefined, now).length;
+    if (!bankAll && !Object.entries(S.items).some(([g, p]) => (p.note || (p.tags && p.tags.length)) && !examOver(g.slice(0, g.indexOf(':')), now))) {
       // tómur banki: boð, ekki tóm tafla
       const next = EXAMS.filter(x => x.at && Date.parse(x.at) > now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
       el.innerHTML = `<div class="stack">

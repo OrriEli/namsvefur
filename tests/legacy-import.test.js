@@ -48,7 +48,8 @@ describe.each(['hag101g', 'hag103g', 'hag106g', 'hag107g', 'hag108g'])('%s', id 
       expect(p.n).toBe(r.n);
       expect(p.c).toBeCloseTo(r.m !== undefined ? r.n * r.p / r.m : r.c);
     }
-    expect(bankIds(S, id).map(g => g.slice(id.length + 1)).sort()).toEqual(Object.keys(old.wrong).sort());
+    // fyrir lokaprófin, svo síun faga með lokið próf (review.js) trufli ekki samanburðinn
+    expect(bankIds(S, id, Date.UTC(2026, 10, 1)).map(g => g.slice(id.length + 1)).sort()).toEqual(Object.keys(old.wrong).sort());
     expect(S.hist).toHaveLength(1);
     expect(S.hist[0].score / S.hist[0].max).toBeCloseTo(id === 'hag101g' ? 0.615 : V.BANK ? 0.62 : 0.65);
     if (old.cards) expect(Object.keys(old.cards).every(k => S.items[`${id}:${k}`].n === old.cards[k].seen)).toBe(true);

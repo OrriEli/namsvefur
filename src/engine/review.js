@@ -4,6 +4,9 @@
 //  - rétt svar áður en atriðið er á tíma breytir ekki hólfinu
 //  - rangt svar þótt merkt væri „Viss“ fær sérmerki (sureWrong) sem fylgir atriðinu þar til það fer út
 // Rafalar koma aftur með nýjum tölum, því hver keyrsla er nýtt tilvik sama rafals.
+//  - þegar lokapróf fags er búið hverfa dæmi þess úr bankanum (síað, ekki eytt: framvindan helst óbreytt)
+
+import { EXAMS } from '../config.js';
 
 export const BOXES = [1, 3, 7, 16];
 export const DAY = 864e5;
@@ -39,18 +42,25 @@ function leaveBank(p) { delete p.box; delete p.due; delete p.sureWrong; delete p
 export const inBank = p => !!(p && p.box);
 export const isDue = (p, now = Date.now()) => !!(p && p.box && (p.due ?? 0) <= now);
 
-/** Alþjóðleg auðkenni í bankanum, valkvætt aðeins fyrir eitt fag. */
-export function bankIds(state, courseId) {
-  return Object.keys(state.items).filter(gid => inBank(state.items[gid]) && (!courseId || gid.startsWith(courseId + ':')));
+/** Er lokaprófi fagsins lokið (upphaf + lengd liðin)? Próf án dagsetningar er ekki búið. */
+export function examOver(courseId, now = Date.now(), exams = EXAMS) {
+  const x = exams.find(e => e.course === courseId && e.kind === 'loka' && e.at);
+  return !!x && Date.parse(x.at) + (x.minutes || 0) * 60e3 <= now;
+}
+const courseOf = gid => gid.slice(0, gid.indexOf(':'));
+
+/** Alþjóðleg auðkenni í bankanum, valkvætt aðeins fyrir eitt fag. Fög sem lokið hafa lokaprófi eru ekki með. */
+export function bankIds(state, courseId, now = Date.now()) {
+  return Object.keys(state.items).filter(gid => inBank(state.items[gid]) && (!courseId || gid.startsWith(courseId + ':')) && !examOver(courseOf(gid), now));
 }
 
 /** Auðkenni sem eru á tíma núna, elst fyrst. */
 export function dueIds(state, courseId, now = Date.now()) {
-  return bankIds(state, courseId).filter(g => isDue(state.items[g], now)).sort((a, b) => state.items[a].due - state.items[b].due);
+  return bankIds(state, courseId, now).filter(g => isDue(state.items[g], now)).sort((a, b) => state.items[a].due - state.items[b].due);
 }
 
 /** Hvenær næsta atriði verður á tíma (ms), eða null. */
 export function nextDue(state, courseId, now = Date.now()) {
-  const t = bankIds(state, courseId).map(g => state.items[g].due ?? 0).filter(d => d > now);
+  const t = bankIds(state, courseId, now).map(g => state.items[g].due ?? 0).filter(d => d > now);
   return t.length ? Math.min(...t) : null;
 }

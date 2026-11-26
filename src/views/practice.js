@@ -4,7 +4,7 @@
 // Fyrirspurnir: ?t=flokkar ?s=uppruni ?m=háttur ?l=stig ?r=due (villur á tíma) ?r=1 (allar villur)
 
 import { entriesOf, weightedPick, cardWeight, instantiate, sourceLabel, inMode, modeOf } from '../engine/practice.js';
-import { inBank, isDue, nextDue } from '../engine/review.js';
+import { inBank, isDue, nextDue, examOver } from '../engine/review.js';
 import { SOURCES, SOURCE_LABELS } from '../schema.js';
 import { F, fmtWhen } from '../ui/format.js';
 import { esc, setFocus, dotsHTML } from '../ui/dom.js';
@@ -39,7 +39,7 @@ export function render(ctx) {
   const mode = () => modeOf(c, P.mode);
   const pool = () => {
     const m = mode();
-    if (P.review) return entriesOf(c).filter(e => (P.review === 'due' ? isDue(S.items[e.gid]) : inBank(S.items[e.gid])) && (!m || m.cards || inMode(e, m)));
+    if (P.review) return examOver(c.id) ? [] : entriesOf(c).filter(e => (P.review === 'due' ? isDue(S.items[e.gid]) : inBank(S.items[e.gid])) && (!m || m.cards || inMode(e, m)));
     return entriesOf(c).filter(e => inMode(e, m) && P.topics.has(e.topic)
       && (m && m.cards ? true : P.source === 'all' || e.source === P.source)
       && (!c.levels || (m && m.cards) ? true : m && m.adapt ? e.level === adapt().lvl : P.levels.has(e.level)));
@@ -73,7 +73,8 @@ export function render(ctx) {
   function filtersHTML() {
     const m = mode();
     if (P.review) {
-      const due = entriesOf(c).filter(e => isDue(S.items[e.gid])).length, all = entriesOf(c).filter(e => inBank(S.items[e.gid])).length;
+      const over = examOver(c.id);   // lokaprófi lokið: bankinn er tómur fyrir þetta fag
+      const due = over ? 0 : entriesOf(c).filter(e => isDue(S.items[e.gid])).length, all = over ? 0 : entriesOf(c).filter(e => inBank(S.items[e.gid])).length;
       return `<div class="row"><span class="tag" style="background:var(--bad-weak);color:var(--bad)">Villubanki · ${pool().length} eftir</span><div class="seg"><button data-rv="due" aria-pressed="${P.review === 'due'}">Á tíma (${due})</button><button data-rv="all" aria-pressed="${P.review === 'all'}">Allar villur (${all})</button></div><button class="btn small" data-act="exitrev">Hætta í villubanka</button></div>`;
     }
     const srcs = SOURCES.filter(s => entriesOf(c).some(e => e.source === s && inMode(e, m)));
