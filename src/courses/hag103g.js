@@ -387,7 +387,7 @@ export const meta = {
   "plan": {
     "eyebrow": "17. nóvember – 7. desember",
     "title": "Áætlun fram að lokaprófi",
-    "intro": "Raðað í kringum hin prófin (HAG101G 25.11, HAG108G 1.12, HAG107G 4.12) og kvöldin í Laugó. Lengri blokkir eru klofnar með hléi. Tvö full próf á tíma: það fyrra sýnir hvar þú stendur, það seinna hvort það hefur lagast.",
+    "intro": "Raðað í kringum hin prófin (HAG101G 25.11, HAG108G 1.12, HAG107G 4.12) og kvöldin í Laugó. Lengri blokkir eru klofnar með hléi. Tvö full próf á tíma: það fyrra sýnir hvar þú stendur, það seinna hvort það hefur lagast. Fyrra fulla prófið var fært 26. nóv. → 2. des. svo HAG108G hafi dagana fram að 1. des.",
     "days": [
       {
         "date": "2026-11-17",
@@ -553,37 +553,16 @@ export const meta = {
       {
         "date": "2026-11-26",
         "label": "Fim 26. nóv.",
-        "title": "Fullt lokapróf 1",
-        "note": "Daginn eftir HAG101G. Ef þú ert búinn á því, færðu þetta á föstudag fyrir kvöldið.",
-        "items": [
-          {
-            "m": 180,
-            "h": "Fullt lokapróf á tíma",
-            "p": "50 spurningar, 3 klst. Taktu 5 mín. hlé eftir 25 spurningar eins og þú ætlar að gera í prófinu.",
-            "go": {
-              "v": "exam"
-            }
-          }
-        ]
+        "title": "Fært á 2. des.",
+        "note": "Fullt lokapróf 1 er fært á miðvikudaginn 2. des., daginn eftir HAG108G. Dagurinn í dag fer í HAG108G.",
+        "items": []
       },
       {
         "date": "2026-11-28",
         "label": "Lau 28. nóv.",
-        "title": "Yfirferð og veikustu flokkarnir",
-        "note": "Stutt, því HAG108G er 1. des.",
+        "title": "Veikustu flokkarnir",
+        "note": "Stutt, því HAG108G er 1. des. Villurnar úr fullu prófi koma 2. des.",
         "items": [
-          {
-            "m": 30,
-            "h": "Villurnar úr lokaprófi 1",
-            "go": {
-              "v": "wrong"
-            }
-          },
-          {
-            "m": 10,
-            "h": "Hlé",
-            "brk": true
-          },
           {
             "m": 30,
             "h": "Æfa tvo veikustu flokkana",
@@ -596,12 +575,25 @@ export const meta = {
       {
         "date": "2026-12-02",
         "label": "Mið 2. des.",
-        "title": "Stutt viðhald",
-        "note": "Síðdegis, fyrir Laugó.",
+        "title": "Fullt lokapróf 1",
+        "note": "Daginn eftir HAG108G, síðdegis fyrir Laugó. Það sýnir hvar þú stendur; prófið 5. des. sýnir hvort það hefur lagast.",
         "items": [
           {
+            "m": 180,
+            "h": "Fullt lokapróf á tíma",
+            "p": "50 spurningar, 3 klst. Taktu 5 mín. hlé eftir 25 spurningar eins og þú ætlar að gera í prófinu.",
+            "go": {
+              "v": "exam"
+            }
+          },
+          {
+            "m": 15,
+            "h": "Hlé",
+            "brk": true
+          },
+          {
             "m": 30,
-            "h": "Villubankinn",
+            "h": "Villurnar úr lokaprófi 1",
             "go": {
               "v": "wrong"
             }

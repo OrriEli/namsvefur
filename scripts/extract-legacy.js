@@ -13,6 +13,7 @@ import { loadLegacy, renderToHtml, inlineScripts, clickApp } from './lib/load-le
 import hag101gUpdates from '../src/courses/updates/hag101g.js';
 import hag108gUpdates from '../src/courses/updates/hag108g.js';
 import hag106gUpdates from '../src/courses/updates/hag106g.js';
+import hag103gUpdates from '../src/courses/updates/hag103g.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src', 'courses');
@@ -148,7 +149,7 @@ function planDay(d) {
 }
 
 // ---------- breytingar ofan á gömlu síðurnar (src/courses/updates/) ----------
-export const UPDATES = { hag101g: hag101gUpdates, hag108g: hag108gUpdates, hag106g: hag106gUpdates };
+export const UPDATES = { hag101g: hag101gUpdates, hag108g: hag108gUpdates, hag106g: hag106gUpdates, hag103g: hag103gUpdates };
 // Fög með viðbótarrafölum í src/courses/gens/<fag>.js (föll, svo þeir fara ekki í gagnaskrána heldur eru fluttir inn)
 export const EXTRA_GENS = ['hag108g'];
 function applyUpdates(id, course) {
@@ -157,6 +158,14 @@ function applyUpdates(id, course) {
   if (u.self) out.self = u.self;
   if (u.examWeights) out.examWeights = u.examWeights;
   if (u.plan) out.plan = { ...course.plan, eyebrow: u.plan.eyebrow, title: u.plan.title || (course.plan || {}).title, intro: u.plan.intro, days: u.plan.days.map(planDay) };
+  // einstökum dögum breytt (sama sæti, svo hök sem eru vistuð eftir númeri dags haldast)
+  if (u.planDays) {
+    for (const d of Object.keys(u.planDays)) must(out.plan.days.some(x => x.date === d), `dagur ${d} í áætlun`);
+    out.plan = { ...out.plan, intro: out.plan.intro + (u.planIntroAppend || ''), days: out.plan.days.map(d => {
+      const e = u.planDays[d.date]; if (!e) return d;
+      return clean({ ...d, title: e.title ?? d.title, note: e.note ?? d.note, items: e.items ? e.items.map(s => clean({ ...s, go: normGo(s.go) })) : d.items });
+    }) };
+  }
   if (u.noteInsert) {
     const note = must(course.examInfo.note && course.examInfo.note.includes(u.noteInsert.before) && course.examInfo.note, 'staðinn fyrir nýju setninguna í skýringunni');
     out.examInfo = { ...course.examInfo, note: note.replace(u.noteInsert.before, u.noteInsert.text + u.noteInsert.before) };

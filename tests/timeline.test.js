@@ -87,3 +87,16 @@ describe('dagaröðin', () => {
     expect(strip(fresh(), Date.UTC(2026, 11, 8))).toBe(null);
   });
 });
+
+describe('HAG103G: fyrra fulla prófið fært 26. nóv. → 2. des.', () => {
+  const c103 = courses.find(c => c.id === 'hag103g');
+  it('dagarnir halda sæti sínu (hök eru vistuð eftir númeri dags) og HAG108G fær 26. nóv.', () => {
+    expect(c103.plan.days.map(d => d.date)).toEqual(['2026-11-17', '2026-11-19', '2026-11-21', '2026-11-22', '2026-11-26', '2026-11-28', '2026-12-02', '2026-12-05', '2026-12-06', '2026-12-07']);
+    expect(c103.plan.days[4].items).toEqual([]);
+    expect(c103.plan.days[6].items[0]).toMatchObject({ m: 180, go: { v: 'exam' } });
+    const s = strip(fresh(), Date.UTC(2026, 10, 26, 15), EXAMS);
+    expect(day(s, '2026-11-26')).toMatchObject({ course: 'hag108g', stripe: null });
+    expect(day(s, '2026-11-28').course).toBe('hag108g');
+    expect(day(s, '2026-12-02').course).toBe('hag103g');
+  });
+});
