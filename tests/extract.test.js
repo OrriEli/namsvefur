@@ -7,6 +7,7 @@ import { extract, stylesheets, UPDATES } from '../scripts/extract-legacy.js';
 import { GENS as EXTRA108 } from '../src/courses/gens/hag108g.js';
 import { renderToHtml } from '../scripts/lib/load-legacy.js';
 import { entriesOf } from '../src/engine/practice.js';
+import { stepify } from '../src/courses/adapters/stepify.js';
 import { courses, legacy, inventoryCounts, squash, tally, ROOT } from './helpers.js';
 
 const counts = inventoryCounts();
@@ -30,7 +31,7 @@ describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(
   it('fjöldi atriða, rafala, færslna og kafla = úttektin', () => {
     const k = counts[id];
     expect(c.items.length).toBe(k.items);
-    expect(tally(c.items.map(i => i.type))).toEqual(k.byType);
+    expect(tally(c.items.map(i => (i.stepped ? 'num' : i.type)))).toEqual(k.byType);   // stepped: tölusvar sem varð að skrefum
     expect(tally(c.items.filter(i => !i.quick).map(i => i.source))).toEqual(k.bySource);
     expect(c.gens.length).toBe(k.gens);
     expect(entriesOf(c).filter(e => e.type !== 'card' && !e.paper).length).toBe(k.entries);
@@ -56,9 +57,10 @@ describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(
       expect(c.items.map(i => i.id)).toEqual(V.BANK.map(q => q.id));
       for (const q of V.BANK) {
         const it = by[q.id];
-        expect([it.q, it.src, it.level, it.source]).toEqual([q.q, q.src, q.lvl, SOURCE_OF[q.from]]);
+        expect([it.stepped ? q.q : it.q, it.src, it.level, it.source]).toEqual([q.q, q.src, q.lvl, SOURCE_OF[q.from]]);   // q tölusvara í skrefum: borið saman í stepify-línunni
         if (q.kind === 'mc') expect([it.o, it.a, it.e]).toEqual([q.o, q.a, q.e]);
-        if (q.kind === 'num') expect([it.ans, it.tol, it.unit, !!it.prob, it.e]).toEqual([q.ans, q.tol, q.unit, !!q.prob, q.e]);
+        if (q.kind === 'num' && it.stepped) expect(it).toEqual(stepify({ ...it, q: q.q, type: 'num', ans: q.ans, tol: q.tol, unit: q.unit, prob: q.prob, e: q.e, steps: undefined, stepped: undefined }));
+        else if (q.kind === 'num') expect([it.ans, it.tol, it.unit, !!it.prob, it.e]).toEqual([q.ans, q.tol, q.unit, !!q.prob, q.e]);
         if (q.kind === 'step') expect(it.steps).toEqual(q.steps.map(s => ({ h: s.h, body: s.e, p: s.p })));
         if (q.kind === 'card') expect([it.e, it.keys]).toEqual([q.back, q.keys]);
       }

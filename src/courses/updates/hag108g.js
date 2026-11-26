@@ -774,6 +774,8 @@ export default {
   topics: TOPICS,
   retopic: RETOPIC,
   topicNoun: { one: 'Efni', many: 'Efni', all: 'allt efnið' },
+  // tölusvör með tveimur eða fleiri reikniskrefum verða skrifleg dæmi í skrefum, eins og í HAG101G
+  stepify: true,
   // „<“ í stærðfræði varið svo vafrinn lesi það ekki sem HTML-merki (sjá ../html.js)
   items: ITEMS.map(it => ({ ...it, q: ltSafe(it.q), e: ltSafe(it.e), steps: it.steps.map(s => ({ ...s, body: ltSafe(s.body) })) })),
   plan: { eyebrow: '26. nóv. – 1. des.', title: 'Áætlun fram að lokaprófi', intro: 'Fimm dagar. Tvö nýjustu prófin á tíma (des. 2025 og jan. 2026), þyngstu dæmin (8, 9–10 og 11) með nýjum tölum, R-dæmin því þau eru ódýr stig, og léttur dagur fyrir prófið. Mán., mið. og fös. eru upptekin kvöld, svo þá er unnið að degi til.', days: PLAN },

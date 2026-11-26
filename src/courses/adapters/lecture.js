@@ -4,6 +4,7 @@
 // (HAG108G: flokkar eftir prófdæmum). Auðkenni dæma breytast ekki, svo vistuð framvinda helst.
 
 import { retry } from './retry.js';
+import { stepify } from './stepify.js';
 
 const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 const SOURCE_OF = { db: 'sheet', hv: 'sheet', gl: 'slides', mid: 'old', ny: 'new' };
@@ -19,7 +20,10 @@ export default function adapt(meta, L, extraGens = []) {
   const rt = meta.retopic || {}, moved = new Set();
   const topicOf = (id, t) => { if (!(id in rt)) return t; moved.add(id); return rt[id]; };
 
-  const items = L.BANK.filter(q => grp[q.lec]).map(q => {
+  // `meta.stepify` (HAG108G): tölusvör með mörgum reikniskrefum verða skrifleg dæmi í skrefum (sjá stepify.js)
+  const steps = meta.stepify ? stepify : x => x;
+  const isR = (g, l) => g.r === true || (Array.isArray(g.r) && g.r.includes(l));
+  const items = L.BANK.filter(q => grp[q.lec]).map(q => steps((() => {
     const source = SOURCE_OF[q.from];
     const base = { id: q.id, topic: topicOf(q.id, grp[q.lec]), level: q.lvl, source, origin: q.from !== source ? q.from : undefined, src: q.src, q: q.q };
     const extra = { r: q.r, rtest: q.rc ? clean({ code: q.rc, expect: q.rx, rxo: q.rxo }) : undefined, x: q.x };
@@ -28,11 +32,11 @@ export default function adapt(meta, L, extraGens = []) {
     if (q.kind === 'step') return clean({ ...base, type: 'steps', steps: q.steps.map(s => ({ h: s.h, body: s.e, p: s.p })), e: q.e || '', ...extra });
     if (q.kind === 'card') return clean({ ...base, type: 'card', e: q.back, keys: q.keys });
     throw new Error(`Óþekkt gerð ${q.kind}`);
-  });
+  })()));
 
   const gens = L.GENS.filter(g => grp[g.lec]).map(g => clean({
     id: g.id, name: g.name, topic: topicOf(g.id, grp[g.lec]), levels: [1, 2, 3], r: g.r,
-    f: l => genBody(retry(() => g.f(l)))
+    f: l => { const b = genBody(retry(() => g.f(l))); return isR(g, l) ? b : steps(b); }
   }));
   // viðbótarrafalar úr src/courses/gens/ (HAG108G: skrifleg dæmi 4 og 8 með nýjum tölum) eru þegar á sniði vefsins
   // rafall með `wrap` kemur í stað samnefnds rafals úr gömlu síðunni og fær gamla f(lvl) til að byggja á
@@ -43,7 +47,7 @@ export default function adapt(meta, L, extraGens = []) {
   }
   gens.push(...extraGens.filter(g => !g.wrap).map(g => ({ ...g, topic: topicOf(g.id, g.topic) })));
 
-  const { extraItems = [], retopic, ...rest } = meta;   // dæmi úr src/courses/updates/ (HAG108G: gömlu prófin)
+  const { extraItems = [], retopic, stepify: _s, ...rest } = meta;   // dæmi úr src/courses/updates/ (HAG108G: gömlu prófin)
   const extra = extraItems.map(it => ({ ...it, topic: topicOf(it.id, it.topic) }));
   const stray = Object.keys(rt).filter(id => !moved.has(id));
   if (stray.length) throw new Error(`${meta.id}: retopic vísar í óþekkt dæmi ${stray.join(', ')}`);

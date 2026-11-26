@@ -724,3 +724,22 @@ Tölurnar eru í `src/courses/tables/sbe.js`. Blaðið og rafalarnir lesa þær 
 Breyttir rafalar:
 - `g-ftest`, stig 2: nýtt dæmi með 5%- og 1%-töflunum. Stærri dreifnin fer í teljarann og tvíhliða 10% notar 5%-töfluna.
 - `g-ttest`, stig 2: dregið aftur þar til frígráðurnar eru röð í t-töflunni.
+
+## HAG108G: lausnir í skrefum eins og í HAG101G (26. nóv. 2026)
+
+`stepify: true` er sett í uppfærsluskránni og millilagið keyrir þá `src/courses/adapters/stepify.js`.
+
+**Hvaða dæmi breytast:** tölusvar sem hefur tvær eða fleiri reiknilínur í útreikningstöflunni verður skriflegt dæmi (`type: 'steps'`, `stepped: true`). Það er leyst á blaði og skrefin eru opnuð eitt í einu.
+
+**Hvernig skrefin verða til:**
+- Hver lína í töflunni verður eitt skref, 1 stig.
+- Fyrirsögnin ræðst af vinstri hlið línunnar, t.d. „Staðla: Z“ eða „Dreifni: Var[X]“.
+- Ef vinstri hliðin er eintómar tölur verður fyrirsögnin „Reikna út“, svo vísbendingin gefi ekki útreikninginn upp.
+- Textalínur og framhaldslínur („= …“) fylgja skrefinu á undan.
+- Lokasvarið bætist neðst í síðasta skrefið.
+- Athugasemdir utan töflunnar verða `e` og birtast eftir að lausnin er opnuð.
+- Ábendingar um vikmörk í spurningunni víkja fyrir „Notaðu töflurnar á Blaðinu“.
+
+**Hvað helst óbreytt:**
+- R-dæmi (`r`, `rtest`, R-stig rafala), krossar og tölusvör með einu reikniskrefi.
+- Auðkenni dæma, svo framvindan helst.

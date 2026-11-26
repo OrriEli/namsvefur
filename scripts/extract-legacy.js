@@ -185,6 +185,7 @@ function applyUpdates(id, course) {
     out.retopic = u.retopic;
   }
   if (u.topicNoun) out.topicNoun = u.topicNoun;
+  if (u.stepify) out.stepify = true;
   if (u.sourceLabels) out.sourceLabels = { ...out.sourceLabels, ...u.sourceLabels };
   if (u.sheetSections) {
     const S = u.sheetSections;

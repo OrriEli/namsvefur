@@ -2749,7 +2749,8 @@ export const meta = {
     "one": "Efni",
     "many": "Efni",
     "all": "allt efnið"
-  }
+  },
+  "stepify": true
 };
 
 /** @type {import('../schema.js').Course} */

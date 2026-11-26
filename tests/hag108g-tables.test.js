@@ -81,3 +81,34 @@ describe('rafalar með töflum prófsins', () => {
     expect(g('g-ttest').f(1).type).toBe('num');
   });
 });
+
+describe('lausnir í skrefum eins og í HAG101G', () => {
+  const item = id => c.items.find(i => i.id === id);
+  const g = id => c.gens.find(x => x.id === id);
+
+  it('tölusvör með tveimur eða fleiri reikniskrefum verða skrifleg; eitt skref helst tölusvar', () => {
+    const it = item('L05-hv-1');
+    expect([it.type, it.stepped]).toEqual(['steps', true]);
+    expect(it.steps.map(s => s.h)).toEqual(['Dreifni: \\(\\mathrm{Var}[X]\\)', 'Staðalfrávik: \\(SD\\)']);
+    expect(it.steps.at(-1).body).toContain('<b>Svar:</b> 1,1547');
+    expect(item('L09-hv-2').type).toBe('num');
+    expect(c.items.filter(i => i.stepped).length).toBeGreaterThan(60);
+    expect(c.items.filter(i => i.r && i.stepped)).toEqual([]);
+  });
+
+  it('rafalar: reikningur í skrefum, R-stig og stök skref haldast tölusvör', () => {
+    const o = g('g-clt').f(2);
+    expect([o.type, o.steps.map(s => s.h.split(':')[0])]).toEqual(['steps', ['Dreifing', 'Staðla', 'Líkurnar']]);
+    expect(o.q).toContain('Notaðu töflurnar á Blaðinu');
+    expect(g('g-ttest').f(3).type).toBe('num');
+    expect(g('g-clt').f(1).type).toBe('num');
+  });
+
+  it('fyrirsagnir gefa ekki útreikninginn upp og öll dæmin eru gild', () => {
+    for (let k = 0; k < 3; k++) for (const x of c.gens) for (const l of [1, 2, 3]) {
+      const o = x.f(l);
+      expect(validateItem(o, { generated: true })).toEqual([]);
+      if (o.stepped) for (const s of o.steps) { const m = s.h.match(/\\\((.*)\\\)$/); if (m) expect(/[A-Za-z]/.test(m[1].replace(/\\(frac|dfrac|tfrac|cdot|sqrt|left|right|times|quad|,|;)/g, ''))).toBe(true); }
+    }
+  });
+});
