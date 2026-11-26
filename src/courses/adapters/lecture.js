@@ -11,7 +11,7 @@ export function genBody(r) {
 }
 
 /** @returns {import('../../schema.js').Course} */
-export default function adapt(meta, L) {
+export default function adapt(meta, L, extraGens = []) {
   const grp = {};
   meta.topics.forEach(t => { grp[t.id] = t.id; (t.members || []).forEach(m => { grp[m] = t.id; }); });
 
@@ -30,6 +30,8 @@ export default function adapt(meta, L) {
     id: g.id, name: g.name, topic: grp[g.lec], levels: [1, 2, 3], r: g.r,
     f: l => genBody(retry(() => g.f(l)))
   }));
+  // viðbótarrafalar úr src/courses/gens/ (HAG108G: skrifleg dæmi 4 og 8 með nýjum tölum) eru þegar á sniði vefsins
+  gens.push(...extraGens);
 
   const { extraItems = [], ...rest } = meta;   // dæmi úr src/courses/updates/ (HAG108G: gömlu prófin)
   const sheet = L.A4_HTML ? { ...meta.sheet, a4: { ...meta.sheet.a4, html: L.A4_HTML.join('') } } : meta.sheet;

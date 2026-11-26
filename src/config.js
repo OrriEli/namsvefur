@@ -10,7 +10,7 @@ export const EXAMS = [
   { course: 'hag108g', kind: 'loka', label: 'Lokapróf', at: '2026-12-01T13:30:00Z', minutes: 180 },
   { course: 'hag107g', kind: 'loka', label: 'Lokapróf', at: '2026-12-04T13:30:00Z', minutes: 180 },   // S-261
   { course: 'hag103g', kind: 'loka', label: 'Lokapróf', at: '2026-12-07T13:30:00Z', minutes: 180 },   // HT103
-  { course: 'hag106g', kind: 'loka', label: 'Lokapróf', at: null, minutes: 180 }                      // óstaðfest
+  { course: 'hag106g', kind: 'loka', label: 'Lokapróf', at: '2026-12-09T13:30:00Z', minutes: 180 }   // dagur úr fyrirlestri 12; klukka og lengd óstaðfest
 ];
 
 // Markmið á hvert fag, t.d. { hag107g: '6,5 á lokaprófi' }. Stillanlegt síðar í stillingum.

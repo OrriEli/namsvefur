@@ -47,6 +47,7 @@
  *  @property {Step[]} [steps]
  *  @property {number} [examWeight]
  *  @property {string} [paper]       gamalt próf sem dæmið kemur úr; ekki í sérsniðnu æfingaprófi
+ *  @property {string} [case]        lykill í Course.cases: sameiginlegar upplýsingar sem spurningin byggir á
  *  card
  *  @property {string[]} [keys]
  *  sjaldgæf
@@ -76,7 +77,7 @@
  *  @property {string} desc
  *  @property {'inspera'|'written'|'mixed'} style
  *  @property {number} [minutes]
- *  @property {{by:string}} pick     quota | fixed | gens | blueprint | levels (sjá docs/schema.md)
+ *  @property {{by:string}} pick     quota | parts | fixed | gens | blueprint | levels (sjá docs/schema.md)
  *  @property {string} [notice]      texti efst í skriflegu prófi (hjálpargögn); sjálfgefið „Engin reiknivél.“
  */
 
@@ -117,9 +118,12 @@
  *  @property {ExamInfo} examInfo
  *  @property {number} passScore
  *  @property {Partial<Record<Source,string>>} [sourceLabels]
+ *  @property {Object<string,{title:string, html:string}>} [cases]   upplýsingar hluta (HAG106G: hlutar 1 og 2 á lokaprófi)
  *  @property {string} [genLabel]
  *  @property {{key:string, file:string}} legacy
  */
+
+import { BARE_LT } from './courses/html.js';
 
 export const TYPES = ['mc', 'multi', 'match', 'num', 'steps', 'card'];
 export const SOURCES = ['old', 'new', 'sheet', 'slides', 'gen'];
@@ -129,6 +133,8 @@ const isStr = v => typeof v === 'string';
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 const isIdx = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
 const badText = s => /\bNaN\b|\bInfinity\b|\bundefined\b/.test(s);
+// „<“ á undan bókstaf sem er ekki HTML-merki: vafrinn les það sem merki og klippir textann (sjá courses/html.js)
+const bareLt = s => isStr(s) && new RegExp(BARE_LT.source).test(s);
 
 /**
  * Prófar það sem atriði eða rafalaúttak þarf að uppfylla eftir gerð. Skilar lista af villum (tómur = í lagi).
@@ -181,6 +187,7 @@ export function validateItem(it, ctx = {}) {
   }
   if (it.type === 'card' && it.keys !== undefined && !(Array.isArray(it.keys) && it.keys.every(isStr))) err.push(`${where}keys ógilt`);
   if (ctx.generated && texts.some(t => isStr(t) && badText(t))) err.push(`${where}texti inniheldur NaN, Infinity eða undefined`);
+  if (texts.some(bareLt)) err.push(`${where}óvarið „<“ á undan bókstaf (notið &lt;)`);
   return err;
 }
 
@@ -194,6 +201,7 @@ export function validateCourse(c) {
   for (const it of c.items || []) {
     err.push(...validateItem(it, { topics }));
     if (ids.has(it.id)) err.push(`tvítekið auðkenni ${it.id}`);
+    if (it.case !== undefined && !(c.cases && c.cases[it.case])) err.push(`${it.id}: óþekktur hluti ${it.case}`);
     ids.add(it.id);
   }
   for (const g of c.gens || []) {
@@ -202,17 +210,24 @@ export function validateCourse(c) {
     if (ids.has(g.id)) err.push(`tvítekið auðkenni ${g.id}`);
     ids.add(g.id);
   }
+  // fast prófsnið eða sæti í blueprint má vísa í atriði eða rafal á tilteknu stigi (HAG108G: 'g-pdf4@2')
+  const keys = new Set([...ids, ...(c.gens || []).flatMap(g => (g.levels || []).map(l => `${g.id}@${l}`))]);
   for (const f of c.examFormats || []) {
     const p = f.pick || {};
     if (!['inspera', 'written', 'mixed'].includes(f.style)) err.push(`prófsnið ${f.id}: óþekkt snið ${f.style}`);
     if (!f.minutes && p.by !== 'levels') err.push(`prófsnið ${f.id}: enginn tími`);
-    if (p.by === 'quota') for (const t of Object.keys(p.quota)) if (!topics.has(t)) err.push(`prófsnið ${f.id}: óþekktur flokkur ${t}`);
+    if (p.by === 'quota' || p.by === 'parts') for (const t of Object.keys(p.quota)) if (!topics.has(t)) err.push(`prófsnið ${f.id}: óþekktur flokkur ${t}`);
+    if (p.by === 'parts' && !(Number.isInteger(p.cases) && p.cases > 0 && c.cases && Object.keys(c.cases).length >= p.cases)) err.push(`prófsnið ${f.id}: of fáir hlutar`);
     if (p.by === 'fixed') for (const id of p.ids) if (!ids.has(id)) err.push(`prófsnið ${f.id}: óþekkt atriði ${id}`);
     if (p.by === 'blueprint') for (const s of p.sections) {
       for (const t of s.topics || []) if (!topics.has(t)) err.push(`prófsnið ${f.id}: óþekktur flokkur ${t}`);
-      for (const id of s.ids || []) if (!ids.has(id)) err.push(`prófsnið ${f.id}: óþekkt atriði ${id}`);
+      for (const id of s.ids || []) if (!keys.has(id)) err.push(`prófsnið ${f.id}: óþekkt atriði ${id}`);
       if (!s.topics && !(s.ids && s.ids.length)) err.push(`prófsnið ${f.id}: sæti án flokka og atriða`);
     }
+  }
+  for (const [k, v] of Object.entries(c.cases || {})) {
+    if (!isStr(v.title) || !isStr(v.html) || !v.html.trim()) err.push(`hluti ${k}: vantar titil eða texta`);
+    if (!(c.items || []).some(it => it.case === k)) err.push(`hluti ${k}: engar spurningar`);
   }
   if (!c.sheet || !isStr(c.sheet.head) || !Array.isArray(c.sheet.sections) || !c.sheet.sections.length) err.push('vantar Blaðið');
   if (!isNum(c.passScore) || c.passScore <= 0 || c.passScore > 1) err.push('ógilt passScore');

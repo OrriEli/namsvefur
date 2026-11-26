@@ -1,6 +1,7 @@
 // Búið til af scripts/extract-legacy.js úr legacy/HAG108G prófæfing.html. Ekki breyta í höndunum.
 import * as L from './legacy/hag108g.js';
 import adapt from './adapters/lecture.js';
+import { GENS } from './gens/hag108g.js';
 
 export const meta = {
   "id": "hag108g",
@@ -95,7 +96,7 @@ export const meta = {
     {
       "id": "mix",
       "name": "Blandað lokapróf",
-      "desc": "Sama snið og vægi og síðustu fjögur próf: 15 dæmi, hvert dregið úr einu prófanna fjögurra, svo samsetningin er ný í hvert sinn.",
+      "desc": "Sama snið og vægi og síðustu fjögur próf: 15 dæmi, hvert dregið úr einu prófanna fjögurra, svo samsetningin er ný í hvert sinn. Dæmi 4 og 8 geta líka komið með nýjum tölum úr rafala.",
       "style": "written",
       "minutes": 180,
       "notice": "Skrifaðu allar lausnir á blað með millireikningum. Reiknivél, formúlublað og töflur fyrir N, t, χ² og F eru leyfð (töflurnar eru á Blaðinu).",
@@ -134,7 +135,9 @@ export const meta = {
               "D24-4",
               "J25-4",
               "D25-4",
-              "J26-4"
+              "J26-4",
+              "g-pdf4@2",
+              "g-pdf4@3"
             ],
             "weight": 10
           },
@@ -170,7 +173,9 @@ export const meta = {
               "D24-8",
               "J25-8",
               "D25-8",
-              "J26-8"
+              "J26-8",
+              "g-joint8@2",
+              "g-joint8@3"
             ],
             "weight": 10
           },
@@ -568,6 +573,269 @@ export const meta = {
     "key": "hag108g-profaefing-v1",
     "file": "HAG108G prófæfing.html"
   },
+  "plan": {
+    "eyebrow": "26. nóv. – 1. des.",
+    "title": "Áætlun fram að lokaprófi",
+    "intro": "Fimm dagar. Tvö nýjustu prófin á tíma (des. 2025 og jan. 2026), þyngstu dæmin (8, 9–10 og 11) með nýjum tölum, R-dæmin því þau eru ódýr stig, og léttur dagur fyrir prófið. Mán., mið. og fös. eru upptekin kvöld, svo þá er unnið að degi til.",
+    "days": [
+      {
+        "date": "2026-11-26",
+        "label": "Fimmtudagur 26. nóv.",
+        "cal": "Daginn eftir HAG101G",
+        "note": "Létt kvöld eftir prófið. Áætlun HAG103G setur líka fullt próf í dag; HAG108G er á undan (1. des.), svo það má bíða.",
+        "items": [
+          {
+            "at": "19:30",
+            "m": 25,
+            "h": "Snið lokaprófsins",
+            "p": "Lestu kaflann fremst á Blaðinu: hvað er alltaf spurt um í dæmum 1–15 og gildrurnar úr gömlu prófunum.",
+            "go": {
+              "v": "sheet",
+              "sec": "hag108g-P"
+            }
+          },
+          {
+            "at": "19:55",
+            "m": 5,
+            "h": "Hlé",
+            "brk": true
+          },
+          {
+            "at": "20:00",
+            "m": 40,
+            "h": "Dæmi 4 og 8 með nýjum tölum",
+            "p": "Nýju rafalarnir: samfellt f(y) og samfellt f(x, y) eins og á prófinu (20% samanlagt). Leystu á blað og gefðu þér stig.",
+            "go": {
+              "v": "practice",
+              "topics": [
+                "L04",
+                "L06"
+              ],
+              "kind": "gen"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "label": "Föstudagur 27. nóv.",
+        "cal": "Upptekið kvöld",
+        "note": "Heilt próf að degi til, svo kvöldið er frítt.",
+        "items": [
+          {
+            "at": "09:00",
+            "m": 180,
+            "h": "Lokapróf desember 2025 á tíma, á pappír",
+            "p": "3 klst., reiknivél, Blaðið og töflurnar. Sími í annað herbergi.",
+            "go": {
+              "v": "exam",
+              "start": "D25"
+            },
+            "exam": true
+          },
+          {
+            "at": "12:00",
+            "m": 45,
+            "h": "Hádegismatur",
+            "brk": true
+          },
+          {
+            "at": "12:45",
+            "m": 40,
+            "h": "Gefa sér stig",
+            "p": "Skref fyrir skref, heiðarlega: rétt aðferð með reikningsvillu fær stig fyrir fyrri skrefin.",
+            "go": {
+              "v": "exam"
+            }
+          },
+          {
+            "at": "13:25",
+            "m": 10,
+            "h": "Hlé",
+            "brk": true
+          },
+          {
+            "at": "13:35",
+            "m": 35,
+            "h": "Æfa villurnar strax",
+            "go": {
+              "v": "practice",
+              "review": true
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "label": "Laugardagur 28. nóv.",
+        "cal": "Engir tímar",
+        "note": "Dæmi 9–11 eru 30% af prófinu. HAG103G-áætlunin hefur líka 60 mín. í dag.",
+        "items": [
+          {
+            "at": "10:00",
+            "m": 50,
+            "h": "Öryggisbil og tilgátupróf (dæmi 9–10)",
+            "p": "t-bil, einhliða t-próf, Welch og F-próf. Gáðu alltaf hvort T fer í átt að H₁ áður en þú berð saman við t-gildið.",
+            "go": {
+              "v": "practice",
+              "topics": [
+                "L09"
+              ],
+              "kind": "gen"
+            }
+          },
+          {
+            "at": "10:50",
+            "m": 10,
+            "h": "Hlé",
+            "brk": true
+          },
+          {
+            "at": "11:00",
+            "m": 45,
+            "h": "Metlar (dæmi 11)",
+            "p": "Sennileikamat á Poisson og Bernoulli, minnstu kvaðröt með t-prófi á β (df = n − 2).",
+            "go": {
+              "v": "practice",
+              "topics": [
+                "L08"
+              ]
+            }
+          },
+          {
+            "at": "14:00",
+            "m": 40,
+            "h": "R (dæmi 12–15)",
+            "p": "Gömlu R-dæmin: gildi eftir keyrslu, if/else, library og úttak t.test. 10% af prófinu fyrir lítinn tíma.",
+            "go": {
+              "v": "practice",
+              "topics": [
+                "L00"
+              ],
+              "kind": "old"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29",
+        "label": "Sunnudagur 29. nóv.",
+        "cal": "Engir tímar",
+        "items": [
+          {
+            "at": "10:00",
+            "m": 180,
+            "h": "Endurtökupróf janúar 2026 á tíma, á pappír",
+            "p": "Nýjasta prófið. Sömu reglur og á föstudag.",
+            "go": {
+              "v": "exam",
+              "start": "J26"
+            },
+            "exam": true
+          },
+          {
+            "at": "13:00",
+            "m": 45,
+            "h": "Hádegismatur",
+            "brk": true
+          },
+          {
+            "at": "13:45",
+            "m": 40,
+            "h": "Gefa sér stig",
+            "go": {
+              "v": "exam"
+            }
+          },
+          {
+            "at": "14:25",
+            "m": 10,
+            "h": "Hlé",
+            "brk": true
+          },
+          {
+            "at": "14:35",
+            "m": 40,
+            "h": "Veikustu fyrirlestrarnir",
+            "p": "Það sem prófin tvö sýndu að vantar.",
+            "go": {
+              "v": "weak"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "label": "Mánudagur 30. nóv.",
+        "cal": "Upptekið kvöld",
+        "note": "Léttur dagur: ekkert nýtt efni eftir hádegi.",
+        "items": [
+          {
+            "at": "09:00",
+            "m": 45,
+            "h": "Dæmi 1–3 og 5–7 úr gömlu prófunum",
+            "p": "Bayes, PMF og CDF, staðlaðar dreifingar og samdreifingartafla. Eitt dæmi úr hverju, ekki fleiri.",
+            "go": {
+              "v": "practice",
+              "topics": [
+                "L01",
+                "L02",
+                "L03",
+                "L05"
+              ],
+              "kind": "old"
+            }
+          },
+          {
+            "at": "09:45",
+            "m": 10,
+            "h": "Hlé",
+            "brk": true
+          },
+          {
+            "at": "09:55",
+            "m": 35,
+            "h": "Villubankinn",
+            "go": {
+              "v": "wrong"
+            }
+          },
+          {
+            "at": "10:30",
+            "m": 20,
+            "h": "Formúlublaðið og töflurnar",
+            "p": "Farðu yfir blaðið sem þú tekur með þér og hvar t-, χ²- og F-gildin eru í töflunum.",
+            "go": {
+              "v": "sheet"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "label": "Þriðjudagur 1. des.",
+        "cal": "Lokapróf HAG108G kl. 13:30",
+        "items": [
+          {
+            "at": "10:00",
+            "m": 25,
+            "h": "Gildrurnar, einu sinni enn",
+            "p": "Aðeins lestur: einhliða próf í öfuga átt, df = n − 2, dreifnir leggjast saman.",
+            "go": {
+              "v": "sheet",
+              "sec": "hag108g-P"
+            }
+          },
+          {
+            "at": "13:30",
+            "m": 180,
+            "h": "Lokapróf HAG108G",
+            "exam": true
+          }
+        ]
+      }
+    ]
+  },
   "extraItems": [
     {
       "id": "D24-1",
@@ -716,7 +984,7 @@ export const meta = {
         },
         {
           "h": "c) P(3 < T < 6)",
-          "body": "\\[P(3<T<6)=e^{-1{,}5}-e^{-3}\\approx 0{,}2231-0{,}0498=0{,}173\\]",
+          "body": "\\[P(3&lt;T<6)=e^{-1{,}5}-e^{-3}\\approx 0{,}2231-0{,}0498=0{,}173\\]",
           "p": 1
         }
       ],
@@ -803,12 +1071,12 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Lokapróf desember 2024, dæmi 8 (10%)",
-      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}\\tfrac18(x+y) & 0<x<2,\\;0<y<2\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(P(1<X<2)\\).</li><li>Finnið skilyrta þéttleikafallið \\(f_{X|Y}(x\\mid y)\\).</li><li>Finnið \\(P(1<X<2\\mid Y=1)\\).</li><li>Út frá b) og d), eru \\(X\\) og \\(Y\\) háðar eða óháðar?</li></ol>",
+      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}\\tfrac18(x+y) & 0&lt;x<2,\\;0&lt;y<2\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(P(1&lt;X<2)\\).</li><li>Finnið skilyrta þéttleikafallið \\(f_{X|Y}(x\\mid y)\\).</li><li>Finnið \\(P(1&lt;X<2\\mid Y=1)\\).</li><li>Út frá b) og d), eru \\(X\\) og \\(Y\\) háðar eða óháðar?</li></ol>",
       "type": "steps",
       "steps": [
         {
           "h": "a) Jaðarþéttleikar",
-          "body": "\\[f_X(x)=\\int_0^2 \\tfrac18(x+y)\\,dy=\\tfrac18(2x+2)=\\tfrac{x+1}{4},\\quad 0<x<2\\]<p>Eins (samhverft): \\(f_Y(y)=\\tfrac{y+1}{4},\\; 0<y<2\\).</p>",
+          "body": "\\[f_X(x)=\\int_0^2 \\tfrac18(x+y)\\,dy=\\tfrac18(2x+2)=\\tfrac{x+1}{4},\\quad 0&lt;x<2\\]<p>Eins (samhverft): \\(f_Y(y)=\\tfrac{y+1}{4},\\; 0&lt;y<2\\).</p>",
           "p": 2
         },
         {
@@ -818,7 +1086,7 @@ export const meta = {
         },
         {
           "h": "c) f(x | y)",
-          "body": "\\[f_{X|Y}(x\\mid y)=\\frac{f(x,y)}{f_Y(y)}=\\frac{(x+y)/8}{(y+1)/4}=\\frac{x+y}{2(y+1)},\\quad 0<x<2\\]",
+          "body": "\\[f_{X|Y}(x\\mid y)=\\frac{f(x,y)}{f_Y(y)}=\\frac{(x+y)/8}{(y+1)/4}=\\frac{x+y}{2(y+1)},\\quad 0&lt;x<2\\]",
           "p": 2
         },
         {
@@ -1097,7 +1365,7 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Endurtökupróf janúar 2025, dæmi 3 (5%)",
-      "q": "Slembibreytan \\(X\\) hefur líkindamassafallið\\[P(X=k)=\\begin{cases}0{,}2 & \\text{ef } k=-1\\\\0{,}1 & \\text{ef } k=3\\\\0{,}4 & \\text{ef } k=5\\\\0{,}2 & \\text{ef } k=6\\\\0{,}1 & \\text{ef } k=7\\\\0 & \\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið dreifingarfall \\(X\\).</li><li>Reiknið væntigildi \\(X\\).</li><li>Hverjar eru líkurnar \\(P(3<X\\le 6)\\)?</li></ol>",
+      "q": "Slembibreytan \\(X\\) hefur líkindamassafallið\\[P(X=k)=\\begin{cases}0{,}2 & \\text{ef } k=-1\\\\0{,}1 & \\text{ef } k=3\\\\0{,}4 & \\text{ef } k=5\\\\0{,}2 & \\text{ef } k=6\\\\0{,}1 & \\text{ef } k=7\\\\0 & \\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið dreifingarfall \\(X\\).</li><li>Reiknið væntigildi \\(X\\).</li><li>Hverjar eru líkurnar \\(P(3&lt;X\\le 6)\\)?</li></ol>",
       "type": "steps",
       "steps": [
         {
@@ -1112,7 +1380,7 @@ export const meta = {
         },
         {
           "h": "c) P(3 < X ≤ 6)",
-          "body": "\\[P(3<X\\le 6)=0{,}4+0{,}2=0{,}6=F(6)-F(3)\\]<p class=\"trap\"><b>Gildra.</b> Strangt < útilokar X = 3.</p>",
+          "body": "\\[P(3&lt;X\\le 6)=0{,}4+0{,}2=0{,}6=F(6)-F(3)\\]<p class=\"trap\"><b>Gildra.</b> Strangt < útilokar X = 3.</p>",
           "p": 1
         }
       ],
@@ -1267,7 +1535,7 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Endurtökupróf janúar 2025, dæmi 8 (10%)",
-      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}6x^2y & 0\\le x\\le 1,\\;0\\le y\\le 1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(P(0{,}25<X<0{,}5)\\).</li><li>Finnið \\(f_{X|Y}(x\\mid y)\\).</li><li>Eru \\(X\\) og \\(Y\\) háðar eða óháðar?</li></ol>",
+      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}6x^2y & 0\\le x\\le 1,\\;0\\le y\\le 1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(P(0{,}25&lt;X<0{,}5)\\).</li><li>Finnið \\(f_{X|Y}(x\\mid y)\\).</li><li>Eru \\(X\\) og \\(Y\\) háðar eða óháðar?</li></ol>",
       "type": "steps",
       "steps": [
         {
@@ -1575,7 +1843,7 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Lokapróf desember 2025, dæmi 4 (vægi ekki gefið, um 10%)",
-      "q": "Slembibreytan \\(Y\\) hefur þéttleikafallið \\[f(y)=\\begin{cases}\\tfrac65(y+y^2) & 0\\le y\\le 1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Hvert er dreifingarfall \\(Y\\)?</li><li>Finnið væntigildi \\(Y\\).</li><li>Finnið dreifni \\(Y\\).</li><li>Finnið staðalfrávik \\(Y\\).</li><li>Hverjar eru líkurnar \\(P(0{,}5<Y<0{,}8)\\)?</li></ol>",
+      "q": "Slembibreytan \\(Y\\) hefur þéttleikafallið \\[f(y)=\\begin{cases}\\tfrac65(y+y^2) & 0\\le y\\le 1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Hvert er dreifingarfall \\(Y\\)?</li><li>Finnið væntigildi \\(Y\\).</li><li>Finnið dreifni \\(Y\\).</li><li>Finnið staðalfrávik \\(Y\\).</li><li>Hverjar eru líkurnar \\(P(0{,}5&lt;Y<0{,}8)\\)?</li></ol>",
       "type": "steps",
       "steps": [
         {
@@ -1706,17 +1974,17 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Lokapróf desember 2025, dæmi 8 (vægi ekki gefið, um 10%)",
-      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}\\tfrac14(x+2y) & 0<x<2,\\;0<y<1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(f_{X|Y}(x\\mid y)\\).</li><li>Reiknið \\(\\operatorname{Cov}[X,Y]\\). Gefið: \\(E[XY]=\\tfrac23\\).</li><li>Hvað segir c) um samband breytanna? Eru þær háðar eða óháðar?</li></ol>",
+      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}\\tfrac14(x+2y) & 0&lt;x<2,\\;0&lt;y<1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(f_{X|Y}(x\\mid y)\\).</li><li>Reiknið \\(\\operatorname{Cov}[X,Y]\\). Gefið: \\(E[XY]=\\tfrac23\\).</li><li>Hvað segir c) um samband breytanna? Eru þær háðar eða óháðar?</li></ol>",
       "type": "steps",
       "steps": [
         {
           "h": "a) Jaðarþéttleikar",
-          "body": "\\[f_X(x)=\\int_0^1\\tfrac14(x+2y)\\,dy=\\tfrac{x+1}{4},\\;0<x<2\\qquad f_Y(y)=\\int_0^2\\tfrac14(x+2y)\\,dx=\\tfrac{1+2y}{2},\\;0<y<1\\]",
+          "body": "\\[f_X(x)=\\int_0^1\\tfrac14(x+2y)\\,dy=\\tfrac{x+1}{4},\\;0&lt;x<2\\qquad f_Y(y)=\\int_0^2\\tfrac14(x+2y)\\,dx=\\tfrac{1+2y}{2},\\;0&lt;y<1\\]",
           "p": 2
         },
         {
           "h": "b) f(x | y)",
-          "body": "\\[f_{X|Y}(x\\mid y)=\\frac{(x+2y)/4}{(1+2y)/2}=\\frac{x+2y}{2(1+2y)},\\quad 0<x<2\\]",
+          "body": "\\[f_{X|Y}(x\\mid y)=\\frac{(x+2y)/4}{(1+2y)/2}=\\frac{x+2y}{2(1+2y)},\\quad 0&lt;x<2\\]",
           "p": 2
         },
         {
@@ -2019,7 +2287,7 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Endurtökupróf janúar 2026, dæmi 4 (vægi ekki gefið, um 10%)",
-      "q": "Slembibreytan \\(Y\\) hefur þéttleikafallið \\[f(y)=\\begin{cases}2(1-y) & 0\\le y\\le 1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Hvert er dreifingarfall \\(Y\\)?</li><li>Finnið væntigildi \\(Y\\).</li><li>Finnið dreifni \\(Y\\).</li><li>Finnið staðalfrávik \\(Y\\).</li><li>Hverjar eru líkurnar \\(P(0{,}1<Y<0{,}2)\\)?</li></ol>",
+      "q": "Slembibreytan \\(Y\\) hefur þéttleikafallið \\[f(y)=\\begin{cases}2(1-y) & 0\\le y\\le 1\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Hvert er dreifingarfall \\(Y\\)?</li><li>Finnið væntigildi \\(Y\\).</li><li>Finnið dreifni \\(Y\\).</li><li>Finnið staðalfrávik \\(Y\\).</li><li>Hverjar eru líkurnar \\(P(0{,}1&lt;Y<0{,}2)\\)?</li></ol>",
       "type": "steps",
       "steps": [
         {
@@ -2150,17 +2418,17 @@ export const meta = {
       "level": 2,
       "source": "old",
       "src": "Endurtökupróf janúar 2026, dæmi 8 (vægi ekki gefið, um 10%)",
-      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}\\tfrac14xy & 0<x<2,\\;0<y<2\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(f_{X|Y}(x\\mid y)\\).</li><li>Reiknið \\(\\operatorname{Cov}[X,Y]\\). Gefið: \\(E[XY]=\\tfrac{16}{9}\\).</li><li>Eru \\(X\\) og \\(Y\\) háðar eða óháðar?</li></ol>",
+      "q": "\\([X,Y]\\) hefur samþéttleikafallið \\[f(x,y)=\\begin{cases}\\tfrac14xy & 0&lt;x<2,\\;0&lt;y<2\\\\0&\\text{annars}\\end{cases}\\]<ol type=\"a\"><li>Finnið jaðarþéttleikaföllin \\(f_X(x)\\) og \\(f_Y(y)\\).</li><li>Finnið \\(f_{X|Y}(x\\mid y)\\).</li><li>Reiknið \\(\\operatorname{Cov}[X,Y]\\). Gefið: \\(E[XY]=\\tfrac{16}{9}\\).</li><li>Eru \\(X\\) og \\(Y\\) háðar eða óháðar?</li></ol>",
       "type": "steps",
       "steps": [
         {
           "h": "a) Jaðarþéttleikar",
-          "body": "\\[f_X(x)=\\int_0^2\\tfrac14xy\\,dy=\\tfrac x2,\\;0<x<2,\\qquad f_Y(y)=\\tfrac y2,\\;0<y<2\\]",
+          "body": "\\[f_X(x)=\\int_0^2\\tfrac14xy\\,dy=\\tfrac x2,\\;0&lt;x<2,\\qquad f_Y(y)=\\tfrac y2,\\;0&lt;y<2\\]",
           "p": 2
         },
         {
           "h": "b) f(x | y)",
-          "body": "\\[f_{X|Y}(x\\mid y)=\\frac{xy/4}{y/2}=\\frac x2,\\quad 0<x<2\\]",
+          "body": "\\[f_{X|Y}(x\\mid y)=\\frac{xy/4}{y/2}=\\frac x2,\\quad 0&lt;x<2\\]",
           "p": 2
         },
         {
@@ -2262,7 +2530,7 @@ export const meta = {
         },
         {
           "h": "c) t-próf á β",
-          "body": "\\[T=\\frac{-0{,}25}{\\sqrt{400}}=-0{,}0125,\\qquad |T|<t_{1;\\,0{,}025}=12{,}706\\]<p><b>Ekki hægt að hafna</b> \\(H_0\\).</p>",
+          "body": "\\[T=\\frac{-0{,}25}{\\sqrt{400}}=-0{,}0125,\\qquad |T|&lt;t_{1;\\,0{,}025}=12{,}706\\]<p><b>Ekki hægt að hafna</b> \\(H_0\\).</p>",
           "p": 3
         },
         {
@@ -2379,4 +2647,4 @@ export const meta = {
 };
 
 /** @type {import('../schema.js').Course} */
-export default adapt(meta, L);
+export default adapt(meta, L, GENS);

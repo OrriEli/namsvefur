@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { loadLegacy, renderToHtml, inlineScripts, clickApp } from './lib/load-legacy.js';
 import hag101gUpdates from '../src/courses/updates/hag101g.js';
 import hag108gUpdates from '../src/courses/updates/hag108g.js';
+import hag106gUpdates from '../src/courses/updates/hag106g.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src', 'courses');
@@ -147,13 +148,15 @@ function planDay(d) {
 }
 
 // ---------- breytingar ofan á gömlu síðurnar (src/courses/updates/) ----------
-export const UPDATES = { hag101g: hag101gUpdates, hag108g: hag108gUpdates };
+export const UPDATES = { hag101g: hag101gUpdates, hag108g: hag108gUpdates, hag106g: hag106gUpdates };
+// Fög með viðbótarrafölum í src/courses/gens/<fag>.js (föll, svo þeir fara ekki í gagnaskrána heldur eru fluttir inn)
+export const EXTRA_GENS = ['hag108g'];
 function applyUpdates(id, course) {
   const u = UPDATES[id]; if (!u) return course;
   const out = { ...course };
   if (u.self) out.self = u.self;
   if (u.examWeights) out.examWeights = u.examWeights;
-  if (u.plan) out.plan = { ...course.plan, eyebrow: u.plan.eyebrow, intro: u.plan.intro, days: u.plan.days.map(planDay) };
+  if (u.plan) out.plan = { ...course.plan, eyebrow: u.plan.eyebrow, title: u.plan.title || (course.plan || {}).title, intro: u.plan.intro, days: u.plan.days.map(planDay) };
   if (u.noteInsert) {
     const note = must(course.examInfo.note && course.examInfo.note.includes(u.noteInsert.before) && course.examInfo.note, 'staðinn fyrir nýju setninguna í skýringunni');
     out.examInfo = { ...course.examInfo, note: note.replace(u.noteInsert.before, u.noteInsert.text + u.noteInsert.before) };
@@ -162,6 +165,8 @@ function applyUpdates(id, course) {
   if (u.items) out.extraItems = u.items;
   if (u.examFormats) out.examFormats = [...u.examFormats.prepend, ...course.examFormats.map(f => ({ ...f, ...(u.examFormats.edit || {})[f.id] }))];
   if (u.examInfo) out.examInfo = { ...out.examInfo, ...u.examInfo };
+  if (u.cases) out.cases = u.cases;
+  if (u.sourceLabels) out.sourceLabels = { ...out.sourceLabels, ...u.sourceLabels };
   if (u.sheetSections) out.sheet = { ...course.sheet, sections: [...u.sheetSections.prepend, ...course.sheet.sections] };
   for (const r of u.replace || []) {
     must(out.examInfo.callout.includes(r.from) && out.sheet.foot.includes(r.from), `„${r.from}“ í prófupplýsingum og á Blaðinu`);
@@ -264,12 +269,12 @@ export function extract(id) {
 export function courseModule(id, meta, course) {
   return `// Búið til af scripts/extract-legacy.js úr legacy/${meta.file}. Ekki breyta í höndunum.
 import * as L from './legacy/${id}.js';
-import adapt from './adapters/${meta.engine}.js';
+import adapt from './adapters/${meta.engine}.js';${EXTRA_GENS.includes(id) ? `\nimport { GENS } from './gens/${id}.js';` : ''}
 
 export const meta = ${JSON.stringify(course, null, 2)};
 
 /** @type {import('../schema.js').Course} */
-export default adapt(meta, L);
+export default adapt(meta, L${EXTRA_GENS.includes(id) ? ', GENS' : ''});
 `;
 }
 

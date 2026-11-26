@@ -11,6 +11,13 @@ export function topicLabel(c, id) {
   return c.engine === 'lecture' ? (t.label || t.id) : t.name;
 }
 
+/** Sameiginlegar upplýsingar sem spurningin byggir á (hlutar 1 og 2 á lokaprófi HAG106G). Tómt ef engar. */
+export function caseHTML(c, it, { open = true } = {}) {
+  const k = it.case && c.cases && c.cases[it.case];
+  if (!k) return '';
+  return `<details class="case"${open ? ' open' : ''}><summary><span class="eyebrow">Upplýsingar</span> <b>${esc(k.title)}</b></summary><div class="case-body">${k.html}</div></details>`;
+}
+
 export function itemMeta(c, it, num) {
   const typ = it.pts !== undefined && TY[it.type] ? ' · ' + TY[it.type] : '';
   const pts = it.pts !== undefined ? ` · ${ptsTxt(it.pts)} st.` : '';

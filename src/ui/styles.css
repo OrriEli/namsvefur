@@ -346,3 +346,13 @@ kbd{border-radius:var(--radius-sm)}
 }
 @keyframes dayfill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes calmin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Sameiginlegar upplýsingar hluta (HAG106G): kassi ofan við spurninguna, lokanlegur */
+details.case{border:1px solid var(--rule);border-left:3px solid var(--course-accent, var(--action));border-radius:var(--radius-md);background:var(--surface-sunken);padding:10px 14px}
+details.case>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+details.case>summary::-webkit-details-marker{display:none}
+details.case>summary::after{content:'Fela';margin-left:auto;font-size:var(--fs-sm);color:var(--ink-3)}
+details.case:not([open])>summary::after{content:'Sýna'}
+.case-body{margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:var(--fs-sm);line-height:1.55}
+.case-body p{margin:0}
+.case-body .tt{font-size:var(--fs-sm)}

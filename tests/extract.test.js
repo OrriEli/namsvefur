@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { extract, stylesheets, UPDATES } from '../scripts/extract-legacy.js';
+import { GENS as EXTRA108 } from '../src/courses/gens/hag108g.js';
 import { renderToHtml } from '../scripts/lib/load-legacy.js';
 import { entriesOf } from '../src/engine/practice.js';
 import { courses, legacy, inventoryCounts, squash, tally, ROOT } from './helpers.js';
@@ -13,7 +14,10 @@ const SOURCE_OF = { old: 'old', new: 'new', blad: 'sheet', db: 'sheet', hv: 'she
 
 // Gömlu síðurnar + breytingarnar í src/courses/updates/ = fögin. Hér er borið saman við gömlu síðurnar, svo það
 // sem breytingarnar bæta við (HAG108G: gömlu prófin og kaflinn um snið prófsins) er tekið frá.
-describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !i.paper), sheet: { ...c.sheet, sections: c.sheet.sections.filter(s => !((UPDATES[c.id] || {}).sheetSections || { prepend: [] }).prepend.some(p => p.id === s.id)) } }]))('%s', (id, c) => {
+// Viðbætur úr src/courses/updates/ (atriði, rafalar úr src/courses/gens/ og nýir kaflar) eru ekki á gömlu síðunum.
+const added = id => new Set(((UPDATES[id] || {}).items || []).map(i => i.id));
+const addedGens = { hag108g: new Set(EXTRA108.map(g => g.id)) };
+describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(c.id).has(i.id)), gens: c.gens.filter(g => !(addedGens[c.id] || new Set()).has(g.id)), sheet: { ...c.sheet, sections: c.sheet.sections.filter(s => !((UPDATES[c.id] || {}).sheetSections || { prepend: [] }).prepend.some(p => p.id === s.id)) } }]))('%s', (id, c) => {
   const V = legacy(id).vars;
 
   it('fjöldi atriða, rafala, færslna og kafla = úttektin', () => {

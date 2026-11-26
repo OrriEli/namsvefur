@@ -5,6 +5,8 @@
 //   3. Sniðið er ekki lengur óstaðfest: upplýsingar um prófið og nýr kafli fremst á Blaðinu.
 // Prófin 2025–26 gefa ekki vægi dæma; þar er notað vægi desemberprófsins 2024 (sama snið).
 
+import { ltSafe } from '../html.js';
+
 const R = String.raw;
 
 const W24 = [5, 5, 5, 10, 5, 10, 10, 10, 5, 15, 10, 2, 2, 2, 4];
@@ -624,9 +626,12 @@ mean of x mean of y
 const ids = paper => ITEMS.filter(i => i.paper === paper).map(i => i.id);
 const NOTICE = 'Skrifaðu allar lausnir á blað með millireikningum. Reiknivél, formúlublað og töflur fyrir N, t, χ² og F eru leyfð (töflurnar eru á Blaðinu).';
 
+// Rafalar í src/courses/gens/hag108g.js sem búa til sama dæmi með nýjum tölum (lykill = rafall@stig)
+const SLOT_GENS = { 4: ['g-pdf4@2', 'g-pdf4@3'], 8: ['g-joint8@2', 'g-joint8@3'] };
+
 const FORMATS = [
-  { id: 'mix', name: 'Blandað lokapróf', desc: 'Sama snið og vægi og síðustu fjögur próf: 15 dæmi, hvert dregið úr einu prófanna fjögurra, svo samsetningin er ný í hvert sinn.', style: 'written', minutes: 180, notice: NOTICE,
-    pick: { by: 'blueprint', sections: W24.map((w, i) => ({ ids: ['D24', 'J25', 'D25', 'J26'].map(p => `${p}-${i + 1}`), weight: w })) } },
+  { id: 'mix', name: 'Blandað lokapróf', desc: 'Sama snið og vægi og síðustu fjögur próf: 15 dæmi, hvert dregið úr einu prófanna fjögurra, svo samsetningin er ný í hvert sinn. Dæmi 4 og 8 geta líka komið með nýjum tölum úr rafala.', style: 'written', minutes: 180, notice: NOTICE,
+    pick: { by: 'blueprint', sections: W24.map((w, i) => ({ ids: [...['D24', 'J25', 'D25', 'J26'].map(p => `${p}-${i + 1}`), ...(SLOT_GENS[i + 1] || [])], weight: w })) } },
   { id: 'D25', name: 'Lokapróf desember 2025', desc: 'Nýjasta lokaprófið: Bayes, jafndreifing, normaldreifing, samdreifni, minnstu kvaðröt og Jarque–Bera í R. Vægi dæma er ekki gefið; notað er vægi 2024.', style: 'written', minutes: 180, notice: NOTICE, pick: { by: 'fixed', ids: ids('D25') } },
   { id: 'J26', name: 'Endurtökupróf janúar 2026', desc: 'Summa óháðra normalbreyta, óháðar samfelldar breytur, minnstu kvaðröt og Welch í R. Vægi dæma er ekki gefið; notað er vægi 2024.', style: 'written', minutes: 180, notice: NOTICE, pick: { by: 'fixed', ids: ids('J26') } },
   { id: 'D24', name: 'Lokapróf desember 2024', desc: 'Veldis- og tvíkostadreifing, skilyrtar dreifingar, hlutföll með F-prófi og sennileikamat á Poisson.', style: 'written', minutes: 180, notice: NOTICE, pick: { by: 'fixed', ids: ids('D24') } },
@@ -653,8 +658,44 @@ const SLOTS = [
 
 const SECTION_HTML = `<section><h2><span class="n">P</span>Snið lokaprófsins</h2><p class="hint">Fjögur síðustu prófin (des. 2024, jan. 2025, des. 2025, jan. 2026) hafa öll sama snið: 15 skrifleg dæmi í 8 hlutum á 3 klst. Sama spurningin kemur aftur með nýjum tölum.</p><div class="scroll"><table class="tt"><thead><tr><th>Dæmi</th><th>Alltaf spurt um</th><th>Vægi %</th></tr></thead><tbody>${SLOTS.map(r => `<tr><td class="mono">${r[0]}</td><td>${r[4]}<div class="hint">${r[1]} · ${r[3]}</div></td><td class="mono">${r[2]}</td></tr>`).join('')}</tbody></table></div><h3>Vægi eftir fyrirlestrum</h3><p>L06 marvíðar og skilyrtar dreifingar 20% · L09 öryggisbil og tilgátupróf 20% · L00 R 10% · L01 líkindi 10% · L04 samfelldar breytur 10% · L08 metlar 10% · L03 og L05 staðlaðar dreifingar 15% saman · L02 strjálar breytur 5%. L07 (úrtaksdreifing X̄) er grunnurinn að dæmum 9 og 10.</p><h3>Gildrur úr gömlu prófunum</h3><ul><li>Einhliða próf þar sem T fer í öfuga átt (jan. 2025 10a, jan. 2026 10b): H₀ er ekki hafnað, hversu stórt sem |T| er.</li><li>Sama tala í tveimur liðum sannar ekki óhæði (des. 2024, 8e): berðu f(x | y) saman við f<sub>X</sub>(x) fyrir öll y.</li><li>Minnstu kvaðröt með þremur athugunum: df = n − 2 = 1 og t = 12,706.</li><li>Summa óháðra normalbreyta: dreifnirnar leggjast saman, ekki staðalfrávikin.</li><li>R: fall sem endar á úthlutun skilar gildinu ósýnilega; <code>print()</code> birtir það. <code>read.csv()</code> án <code>&lt;-</code> geymir ekkert.</li><li>R: <code>c("a", "b", "c", "2")[4]</code> er strengurinn "2", ekki talan.</li></ul></section>`;
 
+// Áætlun 26. nóv. – 1. des.: tvö heil próf á tíma (D25 og J26, nýjustu prófin), þyngstu dæmin (6, 8, 10) með rafölum
+// og R, léttur dagur fyrir prófið. Mán., mið. og fös. eru upptekin kvöld (config.js), svo þá er unnið að degi til.
+const PLAN = [
+  {d:'2026-11-26', h:'Fimmtudagur 26. nóv.', cal:'Daginn eftir HAG101G', note:'Létt kvöld eftir prófið. Áætlun HAG103G setur líka fullt próf í dag; HAG108G er á undan (1. des.), svo það má bíða.', items:[
+   {at:'19:30', m:25, h:'Snið lokaprófsins', p:'Lestu kaflann fremst á Blaðinu: hvað er alltaf spurt um í dæmum 1–15 og gildrurnar úr gömlu prófunum.', go:{v:'sheet', sec:'hag108g-P'}},
+   {at:'19:55', m:5, h:'Hlé', brk:true},
+   {at:'20:00', m:40, h:'Dæmi 4 og 8 með nýjum tölum', p:'Nýju rafalarnir: samfellt f(y) og samfellt f(x, y) eins og á prófinu (20% samanlagt). Leystu á blað og gefðu þér stig.', go:{v:'practice', topics:['L04', 'L06'], kind:'gen'}}]},
+  {d:'2026-11-27', h:'Föstudagur 27. nóv.', cal:'Upptekið kvöld', note:'Heilt próf að degi til, svo kvöldið er frítt.', items:[
+   {at:'09:00', m:180, h:'Lokapróf desember 2025 á tíma, á pappír', p:'3 klst., reiknivél, Blaðið og töflurnar. Sími í annað herbergi.', go:{v:'exam', start:'D25'}, exam:true},
+   {at:'12:00', m:45, h:'Hádegismatur', brk:true},
+   {at:'12:45', m:40, h:'Gefa sér stig', p:'Skref fyrir skref, heiðarlega: rétt aðferð með reikningsvillu fær stig fyrir fyrri skrefin.', go:{v:'exam'}},
+   {at:'13:25', m:10, h:'Hlé', brk:true},
+   {at:'13:35', m:35, h:'Æfa villurnar strax', go:{v:'practice', review:true}}]},
+  {d:'2026-11-28', h:'Laugardagur 28. nóv.', cal:'Engir tímar', note:'Dæmi 9–11 eru 30% af prófinu. HAG103G-áætlunin hefur líka 60 mín. í dag.', items:[
+   {at:'10:00', m:50, h:'Öryggisbil og tilgátupróf (dæmi 9–10)', p:'t-bil, einhliða t-próf, Welch og F-próf. Gáðu alltaf hvort T fer í átt að H₁ áður en þú berð saman við t-gildið.', go:{v:'practice', topics:['L09'], kind:'gen'}},
+   {at:'10:50', m:10, h:'Hlé', brk:true},
+   {at:'11:00', m:45, h:'Metlar (dæmi 11)', p:'Sennileikamat á Poisson og Bernoulli, minnstu kvaðröt með t-prófi á β (df = n − 2).', go:{v:'practice', topics:['L08']}},
+   {at:'14:00', m:40, h:'R (dæmi 12–15)', p:'Gömlu R-dæmin: gildi eftir keyrslu, if/else, library og úttak t.test. 10% af prófinu fyrir lítinn tíma.', go:{v:'practice', topics:['L00'], kind:'old'}}]},
+  {d:'2026-11-29', h:'Sunnudagur 29. nóv.', cal:'Engir tímar', items:[
+   {at:'10:00', m:180, h:'Endurtökupróf janúar 2026 á tíma, á pappír', p:'Nýjasta prófið. Sömu reglur og á föstudag.', go:{v:'exam', start:'J26'}, exam:true},
+   {at:'13:00', m:45, h:'Hádegismatur', brk:true},
+   {at:'13:45', m:40, h:'Gefa sér stig', go:{v:'exam'}},
+   {at:'14:25', m:10, h:'Hlé', brk:true},
+   {at:'14:35', m:40, h:'Veikustu fyrirlestrarnir', p:'Það sem prófin tvö sýndu að vantar.', go:{v:'weak'}}]},
+  {d:'2026-11-30', h:'Mánudagur 30. nóv.', cal:'Upptekið kvöld', note:'Léttur dagur: ekkert nýtt efni eftir hádegi.', items:[
+   {at:'09:00', m:45, h:'Dæmi 1–3 og 5–7 úr gömlu prófunum', p:'Bayes, PMF og CDF, staðlaðar dreifingar og samdreifingartafla. Eitt dæmi úr hverju, ekki fleiri.', go:{v:'practice', topics:['L01', 'L02', 'L03', 'L05'], kind:'old'}},
+   {at:'09:45', m:10, h:'Hlé', brk:true},
+   {at:'09:55', m:35, h:'Villubankinn', go:{v:'wrong'}},
+   {at:'10:30', m:20, h:'Formúlublaðið og töflurnar', p:'Farðu yfir blaðið sem þú tekur með þér og hvar t-, χ²- og F-gildin eru í töflunum.', go:{v:'sheet'}}]},
+  {d:'2026-12-01', h:'Þriðjudagur 1. des.', cal:'Lokapróf HAG108G kl. 13:30', items:[
+   {at:'10:00', m:25, h:'Gildrurnar, einu sinni enn', p:'Aðeins lestur: einhliða próf í öfuga átt, df = n − 2, dreifnir leggjast saman.', go:{v:'sheet', sec:'hag108g-P'}},
+   {at:'13:30', m:180, h:'Lokapróf HAG108G', exam:true}]}
+];
+
 export default {
-  items: ITEMS,
+  // „<“ í stærðfræði varið svo vafrinn lesi það ekki sem HTML-merki (sjá ../html.js)
+  items: ITEMS.map(it => ({ ...it, q: ltSafe(it.q), e: ltSafe(it.e), steps: it.steps.map(s => ({ ...s, body: ltSafe(s.body) })) })),
+  plan: { eyebrow: '26. nóv. – 1. des.', title: 'Áætlun fram að lokaprófi', intro: 'Fimm dagar. Tvö nýjustu prófin á tíma (des. 2025 og jan. 2026), þyngstu dæmin (8, 9–10 og 11) með nýjum tölum, R-dæmin því þau eru ódýr stig, og léttur dagur fyrir prófið. Mán., mið. og fös. eru upptekin kvöld, svo þá er unnið að degi til.', days: PLAN },
   examFormats: {
     prepend: FORMATS,
     edit: { blandad: { name: 'Sérsniðið æfingapróf', desc: 'Krossar, tölusvör og skrifleg dæmi úr glærum, dæmablöðum og nýjum spurningum. Þú velur fyrirlestra, blöndu og lengd. Gömlu prófin eru ekki með hér.' } }

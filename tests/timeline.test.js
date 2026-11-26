@@ -8,7 +8,9 @@ import { EXAMS } from '../src/config.js';
 
 const NOW = Date.UTC(2026, 10, 18, 11);
 const M = 60e3;
-const strip = (S = fresh(), now = NOW) => buildStrip(courses, S, { now, exams: EXAMS });
+// Prófin eins og þegar dagaröðin var smíðuð: HAG106G án dagsetningar (prófar að óstaðfest próf sé utan raðarinnar).
+const UNDATED = EXAMS.map(x => x.course === 'hag106g' ? { ...x, at: null } : x);
+const strip = (S = fresh(), now = NOW, exams = UNDATED) => buildStrip(courses, S, { now, exams });
 const day = (s, d) => s.days.find(x => x.date === d);
 
 describe('dagaröðin', () => {
@@ -19,6 +21,12 @@ describe('dagaröðin', () => {
       ['2026-11-25', 'hag101g'], ['2026-12-01', 'hag108g'], ['2026-12-04', 'hag107g'], ['2026-12-07', 'hag103g']]);
     expect(s.days.some(d => d.course === 'hag106g')).toBe(false);   // óstaðfest próf er utan raðarinnar
     expect(day(s, '2026-11-18').today).toBe(true);
+  });
+
+  it('með staðfestum degi HAG106G (9. des.) nær röðin til hans: 23 dagar', () => {
+    const s = strip(fresh(), NOW, EXAMS);
+    expect([s.days.at(-1).date, s.days.at(-1).course, s.days.at(-1).exam, s.total]).toEqual(['2026-12-09', 'hag106g', true, 23]);
+    expect(day(s, '2026-12-08').course).toBe('hag106g');
   });
 
   it('dagur í áætlun fær fagið með flestar mínútur; hitt fagið er rönd', () => {

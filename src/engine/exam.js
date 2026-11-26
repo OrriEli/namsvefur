@@ -17,18 +17,13 @@ export function pointsOf(it, format) {
 export function pickExam(course, format, state, opts = {}, rnd = Math.random) {
   const all = entriesOf(course).filter(e => inMode(e, { quick: false }));
   const p = format.pick;
-  if (p.by === 'quota') {
-    const out = [];
-    for (const t of Object.keys(p.quota)) {
-      const pool = all.filter(e => e.topic === t && (!p.sources || p.sources.includes(e.source)));
-      const chosen = [];
-      while (chosen.length < p.quota[t] && chosen.length < pool.length) {
-        const e = weightedPick(pool, chosen, state, rnd);
-        if (!chosen.includes(e.gid)) chosen.push(e.gid);
-      }
-      out.push(...chosen);
-    }
-    return shuffle(out, rnd).map(gid => ({ gid }));
+  if (p.by === 'quota') return shuffle(pickQuota(all, p, state, rnd), rnd).map(gid => ({ gid }));
+  if (p.by === 'parts') {
+    // HAG106G: hlutar 1 og 2 eru heilir hlutar (upplýsingar + spurningar í röð), hluti 3 sjálfstæðar spurningar eftir kvóta
+    const seen = k => course.items.filter(it => it.case === k).reduce((s, it) => s + (state.items[`${course.id}:${it.id}`] ? 1 : 0), 0);
+    const keys = shuffle(Object.keys(course.cases), rnd).sort((a, b) => seen(a) - seen(b)).slice(0, p.cases);
+    const out = keys.flatMap(k => course.items.filter(it => it.case === k).map(it => `${course.id}:${it.id}`));
+    return [...out, ...shuffle(pickQuota(all.filter(e => !e.case), p, state, rnd), rnd)].map(gid => ({ gid }));
   }
   if (p.by === 'fixed') {
     return p.ids.map(id => { const it = course.items.find(x => x.id === id); return { gid: `${course.id}:${id}`, w: format.style === 'written' ? it.examWeight : undefined }; });
@@ -48,6 +43,21 @@ export function pickExam(course, format, state, opts = {}, rnd = Math.random) {
   throw new Error(`Óþekkt prófsnið ${p.by}`);
 }
 
+// Kvóti á hvern flokk; `sources` og `types` þrengja pottinn (HAG106G: aðeins krossar, eins og á prófinu).
+function pickQuota(all, p, state, rnd) {
+  const out = [];
+  for (const t of Object.keys(p.quota)) {
+    const pool = all.filter(e => e.topic === t && (!p.sources || p.sources.includes(e.source)) && (!p.types || p.types.includes(e.type)));
+    const chosen = [];
+    while (chosen.length < p.quota[t] && chosen.length < pool.length) {
+      const e = weightedPick(pool, chosen, state, rnd);
+      if (!chosen.includes(e.gid)) chosen.push(e.gid);
+    }
+    out.push(...chosen);
+  }
+  return out;
+}
+
 // Sérsniðið æfingapróf (HAG106G, HAG108G): skipting á stig, dreift á fyrirlestra í hring, mest ⌈n₃/3⌉ skrifleg dæmi á
 // stigi 3, lágmark R-spurninga ef R-fyrirlesturinn er valinn, og skýringarspjöld aftast.
 function pickLevels(course, p, state, opts, rnd) {
@@ -55,7 +65,7 @@ function pickLevels(course, p, state, opts, rnd) {
   const len = p.lengths.find(l => l.id === (opts.len || p.defaultLength)) || p.lengths[0];
   const w = (p.mixes.find(m => m.id === opts.mix) || p.mixes[0]).w;
   const per = w.map(x => Math.round(len.n * x)); per[1] += len.n - per.reduce((a, b) => a + b, 0);
-  const all = entriesOf(course).filter(e => e.type !== 'card' && !e.paper && groups.includes(e.topic));   // heil gömul prófdæmi eru í eigin prófsniðum
+  const all = entriesOf(course).filter(e => e.type !== 'card' && !e.paper && !e.case && groups.includes(e.topic));   // heil gömul prófdæmi og hlutar eru í eigin prófsniðum
   const byGid = Object.fromEntries(all.map(e => [e.gid, e]));
   const isStep = e => e.type === 'steps';
   let keys = [];

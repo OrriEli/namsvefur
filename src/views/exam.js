@@ -6,7 +6,7 @@ import { buildExam, finishExam, timeLeft, needsGrading, toGrade, scoreExam, brea
 import { answered, renderAnswer, renderSteps, verdictHTML, clickAnswer, inputAnswer, keyToIndex, stepTotal, ptsTxt } from '../engine/items/index.js';
 import { fmtDur, grade10, fmtWhen, durText, plural } from '../ui/format.js';
 import { esc, plain, clip, barCls, setTopH, setFocus } from '../ui/dom.js';
-import { itemMeta, topicLabel } from './itemmeta.js';
+import { itemMeta, topicLabel, caseHTML } from './itemmeta.js';
 
 const results = new Map();   // nýjasta niðurstaða hvers fags, sýnd þar til nýtt próf hefst
 const setups = new Map();    // val í blönduðu prófi: fyrirlestrar, blanda, lengd, skýringar
@@ -14,6 +14,10 @@ const setups = new Map();    // val í blönduðu prófi: fyrirlestrar, blanda, 
 /** „6 dæmi · 3 klst.“ eða „50 spurningar · 3 klst.“: fjöldi og lengd prófsniðs. */
 export function formatMeta(c, f) {
   const p = f.pick;
+  if (p.by === 'parts') {   // HAG106G: hlutarnir eru misstórir, svo fjöldinn er meðaltal
+    const per = c.items.filter(i => i.case).length / Object.keys(c.cases).length;
+    return `um ${Math.round(Object.values(p.quota).reduce((a, b) => a + b, 0) + p.cases * per)} spurningar · ${durText(f.minutes)}`;
+  }
   const n = p.by === 'quota' ? Object.values(p.quota).reduce((a, b) => a + b, 0) : p.by === 'fixed' ? p.ids.length : p.by === 'blueprint' ? p.sections.length : p.by === 'levels' ? p.lengths.find(l => l.id === p.defaultLength).n : p.n;
   const min = f.minutes || (p.lengths && p.lengths.find(l => l.id === p.defaultLength).minutes);
   return `${c.engine === 'written' || f.style === 'written' ? `${n} dæmi` : plural(n, 'spurning', 'spurningar')} · ${durText(min)}`;
@@ -111,7 +115,7 @@ export function render(ctx) {
     let main;
     if (it.type === 'steps') main = `<div class="qtext">${it.q}</div><textarea class="scratch" data-txt placeholder="Skrifaðu lausnina hér eða á blað (valfrjálst)">${esc(r.txt || '')}</textarea><p class="hint">Skriflegt dæmi (${stepTotal(it)} stig í lausn, ${fmtPts(pointsOf(it, fmt))} á prófinu). Leystu á blað eða í reitinn; þú metur lausnina sjálfur eftir skil.</p>`;
     else if (it.type === 'card') main = `${renderAnswer(it, r, { exam: true })}<p class="hint">Skýringarspurning: telur ekki í einkunn. Fyrirmyndarsvarið birtist í yfirferðinni.</p>`;
-    else main = `<div class="qtext">${it.q}</div>${renderAnswer(it, r, { exam: true })}`;
+    else main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { exam: true })}`;
     el.innerHTML = `<div class="stack">
       ${timerBar(x, `<span class="hint mono">${nAns}/${x.items.length} svarað</span>`)}
       <div class="qcard">${itemMeta(c, it, `${x.style === 'inspera' ? 'Spurning' : 'Dæmi'} ${x.cur + 1} af ${x.items.length}`)}${main}
@@ -200,7 +204,7 @@ export function render(ctx) {
       let body;
       if (it.type === 'steps') body = `<div class="qtext">${it.q}</div>${renderSteps(it, a, { reveal: true, noMark: true })}`;
       else if (it.type === 'card') body = renderAnswer(it, a, { reveal: true, exam: true });
-      else body = `<div class="qtext">${it.q}</div>${renderAnswer(it, a, { reveal: true })}<div class="expl">${verdictHTML(it, a, s.max !== 1 ? s.max : undefined)}${it.e ? `<div>${it.e}</div>` : ''}</div>`;
+      else body = `${caseHTML(c, it, { open: false })}<div class="qtext">${it.q}</div>${renderAnswer(it, a, { reveal: true })}<div class="expl">${verdictHTML(it, a, s.max !== 1 ? s.max : undefined)}${it.e ? `<div>${it.e}</div>` : ''}</div>`;
       return `<details class="rv" ${dot === 'b' || (it.type === 'steps' && s.frac < 0.999) ? 'open' : ''}><summary><span class="dot ${dot}"></span><span class="mono">${i + 1}.</span><span style="min-width:0">${esc(clip(plain(it.q), 90))}</span><span class="tag" style="margin-left:auto">${it.type === 'card' ? 'skýring' : `${fmtPts(s.pts)}/${fmtPts(s.max)}`}</span></summary><div>${body}</div></details>`;
     }).join('');
     el.innerHTML = `<div class="stack calm">

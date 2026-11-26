@@ -77,9 +77,47 @@ describe('gömlu prófin í HAG108G', () => {
     expect(c.examInfo.facts[1]).toEqual({ value: '15 dæmi', label: 'sama snið á fjórum síðustu prófum' });
   });
 
-  it('HAG106G er óbreytt: eitt sérsniðið prófsnið, engin gömul próf', () => {
-    const h = byId.hag106g;
-    expect(h.examFormats.map(f => [f.id, f.name])).toEqual([['blandad', 'Próf á tíma']]);
-    expect(h.items.some(i => i.paper)).toBe(false);
+  it('HAG106G hefur engin heil skrifleg prófdæmi (paper); gömlu prófin þar eru krossar', () => {
+    expect(byId.hag106g.items.some(i => i.paper)).toBe(false);
+  });
+});
+
+describe('HAG108G: dæmi 4 og 8 með nýjum tölum og áætlun að prófi', () => {
+  const g = id => c.gens.find(x => x.id === id);
+
+  it('rafalarnir skila heilu skriflegu dæmi með liðum a)–e) og 7–9 stigum', () => {
+    for (const id of ['g-pdf4', 'g-joint8']) for (const l of [2, 3]) for (let i = 0; i < 50; i++) {
+      const out = g(id).f(l);
+      expect(validateItem(out, { generated: true })).toEqual([]);
+      expect(out.type).toBe('steps');
+      expect(out.steps.map(s => s.h[0])).toEqual(['a', 'b', 'c', 'd', 'e']);
+      expect(out.steps.reduce((s, x) => s + x.p, 0)).toBeGreaterThanOrEqual(7);
+    }
+  });
+
+  it('samþéttleikinn x + y á [0, 1]²: Cov = −1/144, og þáttanlegur þéttleiki gefur Cov = 0', () => {
+    let lin = null, prod = null;
+    for (let i = 0; i < 2000 && !(lin && prod); i++) {
+      const out = g('g-joint8').f(2);
+      if (!lin && out.q.includes('{cases}x + y & 0&lt;x<1,\\;0&lt;y<1')) lin = out;
+      if (!prod && /Óháðar/.test(out.steps[4].h)) prod = out;
+    }
+    expect(lin.x).toBeCloseTo(-1 / 144, 10);
+    expect(prod.x).toBe(0);
+  });
+
+  it('blandaða prófið getur dregið dæmi 4 og 8 úr rafölunum', () => {
+    const mix = c.examFormats.find(f => f.id === 'mix');
+    expect(mix.pick.sections[3].ids).toEqual(expect.arrayContaining(['g-pdf4@2', 'g-pdf4@3']));
+    expect(mix.pick.sections[7].ids).toEqual(expect.arrayContaining(['g-joint8@2', 'g-joint8@3']));
+    expect(validateCourse(c)).toEqual([]);
+    let seen = false;
+    for (let i = 0; i < 60 && !seen; i++) seen = buildExam(c, 'mix', fresh(), { now: 0 }).items[3].source === 'gen';
+    expect(seen).toBe(true);
+  });
+
+  it('áætlun frá 26. nóv. til prófdags með tveimur heilum prófum á tíma', () => {
+    expect(c.plan.days.map(d => d.date)).toEqual(['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01']);
+    expect(c.plan.days.flatMap(d => d.items).filter(s => s.go && s.go.start).map(s => s.go.start)).toEqual(['D25', 'J26']);
   });
 });

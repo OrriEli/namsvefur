@@ -93,9 +93,148 @@ export const meta = {
   ],
   "examFormats": [
     {
+      "id": "lok",
+      "name": "Eins og lokaprófið",
+      "desc": "Tveir hlutar með sameiginlegum upplýsingum, síðan 21 sjálfstæður kross. Sama snið og 9. des.",
+      "style": "inspera",
+      "minutes": 180,
+      "pick": {
+        "by": "parts",
+        "cases": 2,
+        "types": [
+          "mc"
+        ],
+        "quota": {
+          "F1": 1,
+          "F2": 2,
+          "F3": 3,
+          "F4": 3,
+          "F5": 3,
+          "F6": 2,
+          "F7": 3,
+          "F9": 2,
+          "F10": 2
+        }
+      }
+    },
+    {
+      "id": "l20",
+      "name": "Lokapróf 2020",
+      "desc": "Allar 43 spurningarnar í réttri röð; spurningar með fleiri liðum eru klofnar, svo þær verða 50 (eitt stig hver, eins og á prófinu). Engir hlutar með sameiginlegum upplýsingum þá.",
+      "style": "inspera",
+      "minutes": 180,
+      "pick": {
+        "by": "fixed",
+        "ids": [
+          "L20-1",
+          "L20-2",
+          "L20-3",
+          "L20-4",
+          "L20-5",
+          "L20-6",
+          "L20-7",
+          "L20-8",
+          "L20-9a",
+          "L20-9b",
+          "L20-10",
+          "L20-11",
+          "L20-12",
+          "L20-13",
+          "L20-14",
+          "L20-15",
+          "L20-16",
+          "L20-17",
+          "L20-18a",
+          "L20-18b",
+          "L20-19",
+          "L20-20a",
+          "L20-20b",
+          "L20-21",
+          "L20-22",
+          "L20-23",
+          "L20-24",
+          "L20-25a",
+          "L20-25b",
+          "L20-25c",
+          "L20-26",
+          "L20-27",
+          "L20-28",
+          "L20-29",
+          "L20-30",
+          "L20-31",
+          "L20-32",
+          "L20-33",
+          "L20-34",
+          "L20-35",
+          "L20-36",
+          "L20-37",
+          "L20-38",
+          "L20-39",
+          "L20-40",
+          "L20-41a",
+          "L20-41b",
+          "L20-41c",
+          "L20-42",
+          "L20-43"
+        ]
+      }
+    },
+    {
+      "id": "m26",
+      "name": "Miðannarprófið",
+      "desc": "Prófið 6. okt. í réttri röð og á sama tíma (110 mín.). Spurningu 26 er sleppt því tveir valkostir eru réttir.",
+      "style": "inspera",
+      "minutes": 110,
+      "pick": {
+        "by": "fixed",
+        "ids": [
+          "M26-1",
+          "M26-2",
+          "M26-3",
+          "M26-4",
+          "M26-5",
+          "M26-6",
+          "M26-7",
+          "M26-8",
+          "M26-9",
+          "M26-10",
+          "M26-11",
+          "M26-12",
+          "M26-13",
+          "M26-14",
+          "M26-15",
+          "M26-16",
+          "M26-17",
+          "M26-18",
+          "M26-19",
+          "M26-20",
+          "M26-21",
+          "M26-22",
+          "M26-23",
+          "M26-24",
+          "M26-25",
+          "M26-27",
+          "M26-28",
+          "M26-29",
+          "M26-30"
+        ]
+      }
+    },
+    {
+      "id": "gen",
+      "name": "Reikningapróf",
+      "desc": "15 reikningsdæmi með nýjum tölum: tímavirði, vextir, skuldabréf, arðgreiðslulíkön, CAPM, NPV og IRR, WACC og beta.",
+      "style": "inspera",
+      "minutes": 45,
+      "pick": {
+        "by": "gens",
+        "n": 15
+      }
+    },
+    {
       "id": "blandad",
-      "name": "Próf á tíma",
-      "desc": "Skriflegt lokapróf, 50% af einkunn. Snið óstaðfest.",
+      "name": "Sérsniðið æfingapróf",
+      "desc": "Veldu fyrirlestra, lengd og erfiðleika.",
       "style": "mixed",
       "pick": {
         "by": "levels",
@@ -148,6 +287,12 @@ export const meta = {
   "sheet": {
     "head": "\n    <div class=\"stack\" style=\"gap:6px\"><span class=\"eyebrow\">Formúlublað · sérvenjur · gildrur</span><h1>Blaðið</h1><p class=\"muted\" style=\"max-width:64ch\">Allt sem þarf að muna, eftir fyrirlestrum. Sérvenjur námskeiðsins eru efst því þær kosta flest stig.</p></div>\n    ",
     "sections": [
+      {
+        "id": "hag106g-P",
+        "n": "P",
+        "title": "Snið lokaprófsins",
+        "html": "<section><h2><span class=\"n\">P</span>Snið lokaprófsins</h2><div class=\"scroll\">\n<p>Úr fyrirlestri 12 (17. nóv.): krossapróf 9. des., 40–50 krossar í þremur hlutum. Hlutar 1 og 2 byrja á upplýsingum (t.d. sjóðstreymi verkefnis, markaðsgögnum eða sviðsmyndum) og síðan koma 10–15 spurningar sem byggja á þeim. Hluti 3 eru sjálfstæðar spurningar. „Kunna vel allar glærur og kunna mjög vel öll dæmi sem þið hafið séð í áfanganum.“</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Fyrirlestur</th><th>Lokapróf 2020</th><th>Miðannarpróf 2026</th></tr></thead><tbody><tr><th>F1 Fjármálaumhverfið</th><td class=\"mono\">1</td><td class=\"mono\">–</td></tr><tr><th>F2 Markaðir og stofnanir</th><td class=\"mono\">4</td><td class=\"mono\">–</td></tr><tr><th>F3 Vextir</th><td class=\"mono\">8</td><td class=\"mono\">10</td></tr><tr><th>F4 Tímavirði</th><td class=\"mono\">5</td><td class=\"mono\">11</td></tr><tr><th>F5 Skuldabréf og hlutabréf</th><td class=\"mono\">9</td><td class=\"mono\">9</td></tr><tr><th>F6 Útboð, viðskipti og afleiður</th><td class=\"mono\">5</td><td class=\"mono\">–</td></tr><tr><th>F7–F8 Ávöxtun og áhætta</th><td class=\"mono\">11</td><td class=\"mono\">–</td></tr><tr><th>F9 Arðsemismat</th><td class=\"mono\">4</td><td class=\"mono\">–</td></tr><tr><th>F10 Fjármagnsskipan</th><td class=\"mono\">3</td><td class=\"mono\">–</td></tr></tbody></table></div>\n<p class=\"hint\">Fjöldi spurninga (liðir taldir sér). Miðannarprófið náði aðeins yfir F3–F5.</p>\n<h3>Kemur aftur og aftur</h3>\n<ul><li>EAR og vextir m sinnum á ári; samfelldir vextir (e<sup>rt</sup> og ln(1 + r)).</li><li>Nákvæm Fisher fyrir raunvexti; einfaldur frádráttur fyrir RIKB − RIKS.</li><li>Álagsjafnan r = RR + IP + DRP + MRP + LP: leysa fyrir einn lið.</li><li>Verð skuldabréfs, íslenska leiðin við tvær greiðslur á ári (2020: 1.029,7 kr.).</li><li>Ávöxtun á tímabili og á ári: (1 + R)<sup>1/T</sup> − 1.</li><li>Tveggja þrepa arðgreiðslulíkan; líka með neikvæðum eða engum vexti í síðara þrepi.</li><li>CAPM, WACC eftir skatt og beta safns.</li><li>NPV, IRR á móti WACC, endurgreiðslutími og MIRR.</li><li>Sviðsmyndir: E(R) og σ; safn tveggja eigna og áhrif fylgni.</li><li>Valréttir með kostnaði og gíruð ávöxtun eigin fjár (lán með vöxtum).</li><li>Skilvirkir markaðir: hvaða upplýsingar hver útgáfa útilokar.</li></ul>\n<h3>Á prófinu</h3>\n<ul><li>Í hlutum 1 og 2 eru spurningarnar tengdar: rangt k<sub>e</sub> smitast í WACC og NPV. Reiknaðu millistigin vandlega og skrifaðu þau niður.</li><li>Valkostirnir eru oft algengar villur: gleymdur skattur, ónúvirt P<sub>n</sub>, einföld deiling í stað (1 + R)<sup>1/T</sup>, dreifni í stað staðalfráviks.</li><li>IRR og n: prófaðu valkostina í stað þess að leysa jöfnuna.</li><li>Ekkert Excel: æfðu útreikningana á Casio-vélinni (ln, e<sup>x</sup>, veldi og brotin veldi).</li></ul>\n</div></section>"
+      },
       {
         "id": "hag106g-!",
         "n": "!",
@@ -228,35 +373,2130 @@ export const meta = {
   },
   "examInfo": {
     "title": "Lokaprófið",
-    "format": "Skriflegt lokapróf, 50% af einkunn. Snið óstaðfest.",
-    "aids": "Reiknivél og formúlublað (líklegt, óstaðfest)",
+    "format": "Krossapróf í Inspera, 40–50 spurningar í þremur hlutum. Í hlutum 1 og 2 eru fyrst gefnar upplýsingar og síðan 10–15 spurningar sem byggja á þeim; hluti 3 eru sjálfstæðar spurningar. Lokað umhverfi.",
+    "aids": "Vasareiknir (Casio fx-350ES PLUS) og eitt A4 formúlublað, skrifað báðum megin. Ekki Excel.",
     "facts": [
       {
-        "value": "3 klst.",
-        "label": "líkleg lengd, óstaðfest"
+        "value": "9. des.",
+        "label": "lokapróf í Inspera; klukkan óstaðfest"
+      },
+      {
+        "value": "40–50",
+        "label": "krossar í þremur hlutum"
+      },
+      {
+        "value": "A4",
+        "label": "eitt formúlublað báðum megin og Casio fx-350ES PLUS"
       },
       {
         "value": "50%",
         "label": "af einkunn; þarf að standast"
-      },
-      {
-        "value": "F1–F10",
-        "label": "9 fyrirlestrahópar"
-      },
-      {
-        "value": "+ blað",
-        "label": "Reiknivél og formúlublað (líklegt, óstaðfest)"
       }
     ]
   },
   "passScore": 0.7,
   "sourceLabels": {
     "slides": "Glærur og próf",
-    "old": "Miðannarpróf"
+    "old": "Gömul próf",
+    "new": "Nýjar og hlutar"
   },
   "legacy": {
     "key": "hag106g-profaefing-v1",
     "file": "HAG106G prófæfing.html"
+  },
+  "extraItems": [
+    {
+      "id": "L20-1",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 1",
+      "q": "Hvert er framtíðarvirði eftir 4 ár ef lagðar eru 10.000.000 kr. inn á bankareikning sem ber 2,5% ársvexti og greiðir vexti þrisvar sinnum á ári?",
+      "type": "mc",
+      "o": [
+        "11.047.131 kr.",
+        "10.768.906 kr.",
+        "10.083.333 kr.",
+        "10.252.089 kr.",
+        "13.448.888 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>FV</td><td class=\"eq\">=</td><td>10.000.000 · (1 + 0,025/3)<sup>3·4</sup></td><td class=\"eq\">=</td><td>10.000.000 · 1,008333<sup>12</sup></td><td class=\"eq\">=</td><td>11.047.131 kr.</td></tr></table></div><ul class=\"traps\"><li><b>13.448.888</b> notar 2,5% á hvert tímabil í stað 2,5%/3.</li><li><b>10.252.089</b> reiknar aðeins eitt ár (3 tímabil).</li></ul>"
+    },
+    {
+      "id": "L20-2",
+      "topic": "F2",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 2",
+      "q": "Hver eftirfarandi fjármálastofnana flokkast sem innlánsstofnun?",
+      "type": "mc",
+      "o": [
+        "Sparisjóðir",
+        "Lífeyrissjóðir",
+        "Verðbréfafyrirtæki",
+        "Fjárfestingarbankar",
+        "Tryggingafélög"
+      ],
+      "a": 0,
+      "e": "Innlánsstofnanir taka við innlánum og lána til einstaklinga og fyrirtækja: viðskiptabankar og sparisjóðir. Lífeyrissjóðir og tryggingafélög eru samningsbundnir sparnaðaraðilar; fjárfestingarbankar og verðbréfafyrirtæki gefa út, selja og miðla verðbréfum (fyrirlestur 12, glæra 9)."
+    },
+    {
+      "id": "L20-3",
+      "topic": "F2",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 3",
+      "q": "Hver eftirtalinna fjármálagerninga hefur <b>ekki</b> ákveðinn líftíma?",
+      "type": "mc",
+      "o": [
+        "Hlutabréf fyrirtækja",
+        "Framvirkur samningur",
+        "Skuldabréf sveitarfélaga",
+        "Ríkisskuldabréf",
+        "Ríkisvíxlar"
+      ],
+      "a": 0,
+      "e": "Hlutabréf hafa engan gjalddaga: félagið greiðir hlutaféð aldrei til baka. Víxlar og skuldabréf hafa lokagjalddaga og framvirkur samningur hefur lokadag."
+    },
+    {
+      "id": "L20-4",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 4",
+      "q": "Hvað af eftirfarandi er <b>ekki</b> uppspretta lánsfjár samkvæmt klassískum kenningum um samband vaxta og framboðs lánsfjár?",
+      "type": "mc",
+      "o": [
+        "Sala seðlabanka á ríkisskuldabréfum",
+        "Kaup seðlabanka á ríkisskuldabréfum",
+        "Aukning á innlánum hjá innlánsstofnunum",
+        "Núverandi sparnaður",
+        "Allir möguleikar réttir"
+      ],
+      "a": 0,
+      "e": "Framboð lánsfjár kemur úr sparnaði, úr minni peningaeign og úr aukningu peningamagns (innlánsstofnanir lána út innlán, seðlabanki kaupir bréf og setur fé í umferð). Þegar seðlabankinn <b>selur</b> bréf dregur hann fé úr umferð og framboð lánsfjár minnkar."
+    },
+    {
+      "id": "L20-5",
+      "topic": "F2",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 5",
+      "q": "Hvert er hlutverk peningakerfisins (e. monetary system) í skilvirku fjármálakerfi?",
+      "type": "mc",
+      "o": [
+        "Búa til og flytja peninga",
+        "Safna fjármagni og lána eða fjárfesta sparnaði",
+        "Allir möguleikar réttir",
+        "Markaðssetja og greiða fyrir flutningi á fjármálagerningum"
+      ],
+      "a": 0,
+      "e": "Fjórir þættir kerfisins hafa hver sitt hlutverk: peningakerfið býr til og flytur peninga, fjármálastofnanir safna sparnaði og lána hann, fjármálamarkaðir greiða fyrir viðskiptum með gerninga, og löggjöf og eftirlit setja leikreglurnar."
+    },
+    {
+      "id": "L20-6",
+      "topic": "F1",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 6",
+      "q": "Hvað af eftirfarandi er raunveruleg eign (e. real asset)?",
+      "type": "mc",
+      "o": [
+        "Góðmálmar (e. precious metals)",
+        "Bitcoin",
+        "Fasteignatryggð skuldabréf",
+        "Ríkisskuldabréf",
+        "Hlutabréf"
+      ],
+      "a": 0,
+      "e": "Raunverulegar eignir eru áþreifanlegar: fasteignir, vélar, hrávörur og góðmálmar. Hlutabréf og skuldabréf (líka fasteignatryggð) eru fjáreignir, þ.e. kröfur á aðra. Bitcoin er ekki áþreifanleg eign."
+    },
+    {
+      "id": "L20-7",
+      "topic": "F3",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 7",
+      "q": "Áhættulausa vexti (e. risk-free interest rate) má rita sem fall af hverju eftirfarandi?",
+      "type": "mc",
+      "o": [
+        "Áhættulausum raunvöxtum og verðbólguálagi",
+        "Áhættulausum raunvöxtum, verðbólguálagi og gjaldþrotaálagi",
+        "Verðhjöðnunarálagi, raunvöxtum og gjaldþrotaálagi",
+        "Nafnvöxtum og verðbólguálagi",
+        "Gjaldþrotaálagi, markaðsálagi og lausafjárálagi"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>RFR</td><td class=\"eq\">=</td><td>RR + IP</td></tr></table></div>Ríkisbréf bera hvorki gjaldþrotaálag né seljanleikaálag (DRP = LP = 0), svo eftir standa raunvextir og verðbólguálag."
+    },
+    {
+      "id": "L20-8",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 8",
+      "q": "Áhættulausir raunvextir eru 0,35%, vænt verðbólguálag 2,8%, ávöxtunarkrafa á fyrirtækjaskuldabréfi 6,5% og lausafjárálag 1,0%. Hvert er gjaldþrotaálagið á fyrirtækjaskuldabréfinu?",
+      "type": "mc",
+      "o": [
+        "2,35%",
+        "3,15%",
+        "5,15%",
+        "7,95%",
+        "3,35%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>r</td><td class=\"eq\">=</td><td>RR + IP + DRP + LP</td></tr><tr><td>DRP</td><td class=\"eq\">=</td><td>6,5 − 0,35 − 2,8 − 1,0</td><td class=\"eq\">=</td><td>2,35%</td></tr></table></div><ul class=\"traps\"><li><b>3,35%</b> gleymir að draga lausafjárálagið frá.</li></ul>"
+    },
+    {
+      "id": "L20-9a",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 9a",
+      "q": "Ávöxtunarkrafa á 5 ára ríkisbréfi er 2,30%. Ávöxtunarkrafa fyrirtækjabréfs með sambærilegan gjalddaga og lánshæfiseinkunnina Aaa er 3,15%. Annað fyrirtækjabréf með sambærilegan gjalddaga en einkunnina Bbb hefur ávöxtunarkröfuna 6,75%, sem felur í sér lausafjárálag upp á 1,5% og seljanleikaálag upp á 0,5%.<br><br>Hvert er gjaldþrotaálagið á Aaa-fyrirtækjabréfinu?",
+      "type": "mc",
+      "o": [
+        "0,85%",
+        "0,75%",
+        "−0,25%",
+        "2,5%",
+        "−0,65%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>DRP<sub>Aaa</sub></td><td class=\"eq\">=</td><td>krafa fyrirtækjabréfs − krafa ríkisbréfs</td><td class=\"eq\">=</td><td>3,15 − 2,30</td><td class=\"eq\">=</td><td>0,85%</td></tr></table></div>Ríkisbréfið er með sama líftíma, svo gjalddagaálagið fellur út og mismunurinn er gjaldþrotaálag."
+    },
+    {
+      "id": "L20-9b",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 9b",
+      "q": "Ávöxtunarkrafa á 5 ára ríkisbréfi er 2,30%. Ávöxtunarkrafa fyrirtækjabréfs með sambærilegan gjalddaga og lánshæfiseinkunnina Aaa er 3,15%. Annað fyrirtækjabréf með sambærilegan gjalddaga en einkunnina Bbb hefur ávöxtunarkröfuna 6,75%, sem felur í sér lausafjárálag upp á 1,5% og seljanleikaálag upp á 0,5%.<br><br>Hvert er gjaldþrotaálagið á fyrirtækjabréfinu með lægri lánshæfiseinkunnina?",
+      "type": "mc",
+      "o": [
+        "2,45%",
+        "1,60%",
+        "4,45%",
+        "3,95%",
+        "2,95%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>DRP<sub>Bbb</sub></td><td class=\"eq\">=</td><td>6,75 − 2,30 − 1,5 − 0,5</td><td class=\"eq\">=</td><td>2,45%</td></tr></table></div><ul class=\"traps\"><li><b>4,45%</b> dregur aðeins ríkisbréfið frá.</li><li><b>2,95%</b> gleymir seljanleikaálaginu; <b>3,95%</b> gleymir lausafjárálaginu.</li></ul>"
+    },
+    {
+      "id": "L20-10",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 10",
+      "q": "Þú færð greiddar 1.500.000 kr. á ári (í lok hvers árs) í 3 ár og áhættulausir vextir eru 3,5% á ári. Hvert er núvirði greiðsluflæðisins? <span class=\"hint\">Námundað að heilli tölu.</span>",
+      "type": "mc",
+      "o": [
+        "4.202.455 kr.",
+        "4.822.414 kr.",
+        "4.347.826 kr.",
+        "3.707.856 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>PVA</td><td class=\"eq\">=</td><td>1.500.000 · [1 − 1,035<sup>−3</sup>] / 0,035</td><td class=\"eq\">=</td><td>1.500.000 · 2,8016</td><td class=\"eq\">=</td><td>4.202.455 kr.</td></tr></table></div><ul class=\"traps\"><li><b>4.347.826</b> núvirðir allar þrjár greiðslurnar um aðeins eitt ár (4.500.000 / 1,035).</li></ul>"
+    },
+    {
+      "id": "L20-11",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 11",
+      "q": "Ársvextir eru 9,5% (APR) og greiddir mánaðarlega. Hverjir eru virkir ársvextir (EAR)?",
+      "type": "mc",
+      "o": [
+        "9,92%",
+        "9,36%",
+        "9,17%",
+        "10,0%",
+        "9,5%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EAR</td><td class=\"eq\">=</td><td>(1 + 0,095/12)<sup>12</sup> − 1</td><td class=\"eq\">=</td><td>9,92%</td></tr></table></div>Því oftar sem vextir reiknast, því hærri eru virkir ársvextir; EAR er því alltaf ≥ APR."
+    },
+    {
+      "id": "L20-12",
+      "topic": "F4",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 12",
+      "q": "Ef vextir í dag eru 0%, þá er virði dollara í dag …",
+      "type": "mc",
+      "o": [
+        "… það sama og dollars á morgun",
+        "… ekki hægt að segja; upplýsingar vantar",
+        "… minna en dollars á morgun",
+        "… meira en dollars á morgun"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>PV</td><td class=\"eq\">=</td><td>FV / (1 + 0)<sup>t</sup></td><td class=\"eq\">=</td><td>FV</td></tr></table></div>Með 0% vöxtum er enginn afvöxtunarstuðull: dollar í dag og dollar á morgun eru jafnverðmætir."
+    },
+    {
+      "id": "L20-13",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 13",
+      "q": "Hver eftirfarandi fullyrðinga er <b>ekki</b> rétt um almenna hluthafa í fyrirtæki?",
+      "type": "mc",
+      "o": [
+        "Þeir hafa forgang umfram skuldabréfaeigendur að eignum félagsins verði það gjaldþrota",
+        "Þeir geta kosið í stjórn fyrirtækisins",
+        "Þeir eru eigendur fyrirtækisins",
+        "Þeir geta greitt atkvæði á hluthafafundum",
+        "Þeir geta fengið greitt úr fyrirtækinu í formi arðs"
+      ],
+      "a": 0,
+      "e": "Kröfuröð við gjaldþrot: skuldabréfaeigendur fyrst, svo forgangshluthafar, almennir hluthafar síðast."
+    },
+    {
+      "id": "L20-14",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 14",
+      "q": "Hver eftirfarandi fullyrðinga er rétt um forgangshlutabréf (e. preferred shares)?",
+      "type": "mc",
+      "o": [
+        "Þau veita eigendum forgang að eignum og arðgreiðslum umfram eigendur almennra hlutabréfa",
+        "Þau eru algengasta form hlutabréfaútgáfu hjá fyrirtækjum",
+        "Þau veita forgang umfram skuldabréfaeigendur að eignum félagsins komi til gjaldþrots",
+        "Þau greiða alltaf hærri arð en almenn hlutabréf"
+      ],
+      "a": 0,
+      "e": "Forgangshluthafar eru á milli skuldabréfaeigenda og almennra hluthafa: á undan almennum, á eftir skuldabréfaeigendum. Arðurinn er oft fastur en ekki endilega hærri, og þeir hafa almennt ekki atkvæðisrétt."
+    },
+    {
+      "id": "L20-15",
+      "topic": "F7",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 15",
+      "q": "Hver er heildaráhættan í vel dreifðu eignasafni?",
+      "type": "mc",
+      "o": [
+        "Kerfisáhætta (e. systematic risk)",
+        "Fyrirtækjaáhætta (e. unsystematic risk)",
+        "Fyrirtækjaáhætta, kerfisáhætta og óþekkt áhætta",
+        "Fyrirtækjaáhætta mínus kerfisáhætta",
+        "Fyrirtækjaáhætta plús kerfisáhætta"
+      ],
+      "a": 0,
+      "e": "Heildaráhætta = kerfisbundin + ókerfisbundin. Í vel dreifðu safni (20–30 ólíkar eignir) hverfur ókerfisbundna áhættan og eftir stendur aðeins kerfisáhætta. Því er aðeins hún verðlögð (β)."
+    },
+    {
+      "id": "L20-16",
+      "topic": "F5",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 16",
+      "q": "Ávöxtun af fjárfestingu er 56% yfir 1,5 ár (e. holding period return). Hver er árleg ávöxtun fjárfestingarinnar?",
+      "type": "mc",
+      "o": [
+        "34,51%",
+        "41,45%",
+        "37,33%",
+        "94,84%",
+        "56%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Árleg ávöxtun</td><td class=\"eq\">=</td><td>(1 + 0,56)<sup>1/1,5</sup> − 1</td><td class=\"eq\">=</td><td>34,51%</td></tr></table></div><ul class=\"traps\"><li><b>37,33%</b> deilir einfaldlega 56 með 1,5 og hunsar vaxtavexti.</li></ul>"
+    },
+    {
+      "id": "L20-17",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 17",
+      "q": "Hvað af eftirfarandi leiðir til hærra verðs á skuldabréfi, að öðru óbreyttu?",
+      "type": "mc",
+      "o": [
+        "Hærri nafnvextir",
+        "Bréfin eru uppgreiðanleg af útgefanda",
+        "Hærri ávöxtunarkrafa",
+        "Minni tíðni vaxtagreiðslna",
+        "Enginn valmöguleiki réttur"
+      ],
+      "a": 0,
+      "e": "Hærri nafnvextir = hærri greiðslur = hærra núvirði. Uppgreiðsluheimild er útgefandanum í hag og lækkar verðið; hærri krafa lækkar verðið; sjaldnari greiðslur koma síðar og lækka núvirðið."
+    },
+    {
+      "id": "L20-18a",
+      "topic": "F5",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 18a",
+      "q": "Skuldabréf hefur nafnverð 1.000 kr., 7,5% árlega nafnvexti og 3 ár til lokagjalddaga. Ávöxtunarkrafan er 6,5%.<br><br>Hvert er markaðsverð bréfsins ef vextir eru greiddir einu sinni á ári?",
+      "type": "mc",
+      "o": [
+        "1.026,5 kr.",
+        "1.000,0 kr.",
+        "974,0 kr.",
+        "965,7 kr.",
+        "1.150,2 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>75 · [1 − 1,065<sup>−3</sup>] / 0,065 + 1.000 / 1,065<sup>3</sup></td><td class=\"eq\">=</td><td>198,64 + 827,85</td><td class=\"eq\">=</td><td>1.026,5 kr.</td></tr></table></div>Nafnvextir (7,5%) eru hærri en krafan (6,5%), svo bréfið selst yfir pari."
+    },
+    {
+      "id": "L20-18b",
+      "topic": "F5",
+      "level": 3,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 18b",
+      "q": "Skuldabréf hefur nafnverð 1.000 kr., 7,5% árlega nafnvexti og 3 ár til lokagjalddaga. Ávöxtunarkrafan er 6,5%.<br><br>Hvert er markaðsverð bréfsins ef vextir eru greiddir tvisvar á ári?",
+      "type": "mc",
+      "o": [
+        "1.029,7 kr.",
+        "1.026,5 kr.",
+        "968,2 kr.",
+        "1.195,9 kr.",
+        "1.000,0 kr."
+      ],
+      "a": 0,
+      "e": "<p>Íslenska leiðin: 37,5 kr. á hálfs árs fresti og hver greiðsla núvirt með árlegu kröfunni, 1,065<sup>t</sup>.</p><div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>37,5/1,065<sup>0,5</sup> + 37,5/1,065<sup>1</sup> + … + 1.037,5/1,065<sup>3</sup></td><td class=\"eq\">=</td><td>1.029,7 kr.</td></tr></table></div><p>Bandaríska leiðin (3,25% á hálfu ári, 6 tímabil) gefur 1.026,9 kr., sem er ekki meðal valkostanna: prófið 2020 notaði íslensku leiðina, eins og námskeiðið kennir.</p><ul class=\"traps\"><li><b>1.026,5</b> er verðið með einni greiðslu á ári. Tíðari greiðslur koma fyrr og hækka verðið aðeins.</li></ul>"
+    },
+    {
+      "id": "L20-19",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 19",
+      "q": "Óverðtryggt ríkisskuldabréf til 5 ára (RIKB25) selst á ávöxtunarkröfunni 2,31% og 10 ára óverðtryggt (RIKB31) á 3,09%. 5 ára verðtryggt ríkisskuldabréf selst á 0,03% og 10 ára verðtryggt á 0,65%. Verðbólga síðustu 12 mánuði var 2,9% og Seðlabankinn spáir 3,8% næstu 12 mánuði. Hverjar eru verðbólguvæntingar til næstu 5 ára?",
+      "type": "mc",
+      "o": [
+        "2,28%",
+        "1,66%",
+        "2,31%",
+        "3,06%",
+        "2,44%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>π<sup>e</sup><sub>5 ár</sub></td><td class=\"eq\">=</td><td>RIKB 5 ára − RIKS 5 ára</td><td class=\"eq\">=</td><td>2,31 − 0,03</td><td class=\"eq\">=</td><td>2,28%</td></tr></table></div>Einfaldur frádráttur (sérvenja námskeiðsins); nákvæm Fisher gefur líka 2,28%. Verðbólgutölurnar eru truflun: væntingar markaðarins sjást í kröfunum.<ul class=\"traps\"><li><b>3,06%</b> blandar líftímum (10 ára óverðtryggt − 5 ára verðtryggt).</li><li><b>2,44%</b> er 10 ára væntingin (3,09 − 0,65).</li></ul>"
+    },
+    {
+      "id": "L20-20a",
+      "topic": "F6",
+      "level": 3,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 20a",
+      "q": "Fjárfestir kaupir hlutabréf í Arion banka fyrir 100.000.000 kr. Hann leggur fram 25.000.000 kr. í eigið fé og fær 75.000.000 kr. lánaðar hjá Íslandsbanka á 6,5% árlegum vöxtum. Eftir 3 ár hafa bréfin hækkað um 30% og hann selur. Hver er ávöxtun eigin fjár hans?",
+      "type": "mc",
+      "o": [
+        "57,6%",
+        "10,0%",
+        "15,6%",
+        "120,0%",
+        "30,0%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Skuld eftir 3 ár</td><td class=\"eq\">=</td><td>75 · 1,065<sup>3</sup></td><td class=\"eq\">=</td><td>90,60 m.kr.</td></tr><tr><td>Eigið fé við sölu</td><td class=\"eq\">=</td><td>130 − 90,60</td><td class=\"eq\">=</td><td>39,40 m.kr.</td></tr><tr><td>Ávöxtun</td><td class=\"eq\">=</td><td>39,40 / 25 − 1</td><td class=\"eq\">=</td><td>57,6%</td></tr></table></div><ul class=\"traps\"><li><b>120%</b> gleymir vöxtunum af láninu.</li><li><b>30%</b> er ávöxtun bréfanna sjálfra; gírunin magnar hana.</li></ul>"
+    },
+    {
+      "id": "L20-20b",
+      "topic": "F6",
+      "level": 3,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 20b",
+      "q": "Fjárfestir kaupir hlutabréf í Arion banka fyrir 100.000.000 kr. Hann leggur fram 25.000.000 kr. í eigið fé og fær 75.000.000 kr. lánaðar hjá Íslandsbanka á 6,5% árlegum vöxtum. Eftir 3 ár hafa bréfin lækkað um 5% og hann selur. Hver er ávöxtun eigin fjár hans?",
+      "type": "mc",
+      "o": [
+        "−82,4%",
+        "−11,2%",
+        "−20,0%",
+        "−5,0%",
+        "−16,4%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Eigið fé við sölu</td><td class=\"eq\">=</td><td>95 − 75 · 1,065<sup>3</sup></td><td class=\"eq\">=</td><td>95 − 90,60</td><td class=\"eq\">=</td><td>4,40 m.kr.</td></tr><tr><td>Ávöxtun</td><td class=\"eq\">=</td><td>4,40 / 25 − 1</td><td class=\"eq\">=</td><td>−82,4%</td></tr></table></div><ul class=\"traps\"><li><b>−20%</b> gleymir vöxtunum. Gírun magnar tap jafnt sem hagnað.</li></ul>"
+    },
+    {
+      "id": "L20-21",
+      "topic": "F5",
+      "level": 3,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 21",
+      "q": "Gengi hlutabréfa í TM er 47,5 kr. á hlut. Síðasti arður var 2,5 kr. á hlut og gert er ráð fyrir 8% vexti arðs næstu 2 árin og síðan 3,5% vexti til eilífðar. Ávöxtunarkrafa á eigið fé TM er 9%. Hvert er innra virði hlutarins (tveggja þrepa arðgreiðslulíkan)?",
+      "type": "mc",
+      "o": [
+        "51,1 kr.",
+        "47,3 kr.",
+        "47,5 kr.",
+        "46,2 kr.",
+        "54,9 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>D<sub>1</sub></td><td class=\"eq\">=</td><td>2,5 · 1,08</td><td class=\"eq\">=</td><td>2,700</td></tr><tr><td>D<sub>2</sub></td><td class=\"eq\">=</td><td>2,700 · 1,08</td><td class=\"eq\">=</td><td>2,916</td></tr><tr><td>D<sub>3</sub></td><td class=\"eq\">=</td><td>2,916 · 1,035</td><td class=\"eq\">=</td><td>3,018</td></tr><tr><td>P<sub>2</sub></td><td class=\"eq\">=</td><td>D<sub>3</sub> / (0,09 − 0,035)</td><td class=\"eq\">=</td><td>54,87</td></tr><tr><td>P<sub>0</sub></td><td class=\"eq\">=</td><td>2,700/1,09 + (2,916 + 54,87)/1,09<sup>2</sup></td><td class=\"eq\">=</td><td>51,1 kr.</td></tr></table></div><ul class=\"traps\"><li><b>54,9</b> er P<sub>2</sub> ónúvirt.</li><li>P<sub>n</sub> byggir á D<sub>n+1</sub> og er núvirt með (1 + r)<sup>n</sup>.</li></ul>"
+    },
+    {
+      "id": "L20-22",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 22",
+      "q": "Hver er 1 árs raunávöxtun á bankareikningi sem greiðir 3,75% nafnvexti þegar verðbólga er 2,60%?",
+      "type": "mc",
+      "o": [
+        "1,12%",
+        "1,15%",
+        "3,75%",
+        "2,60%",
+        "1,0%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>r</td><td class=\"eq\">=</td><td>1,0375 / 1,026 − 1</td><td class=\"eq\">=</td><td>1,12%</td></tr></table></div><ul class=\"traps\"><li><b>1,15%</b> er nálgunin i − π. Sérvenja námskeiðsins: raunvextir af innláni með nákvæmri Fisher.</li></ul>"
+    },
+    {
+      "id": "L20-23",
+      "topic": "F6",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 23",
+      "q": "Til hvers eru markaðsvísitölur notaðar?",
+      "type": "mc",
+      "o": [
+        "Allir valmöguleikar réttir",
+        "Til að bera saman árangur ólíkra fjárfestingarstefna",
+        "Til að fylgjast með þróun á tilteknum markaði",
+        "Til að bera saman árangur sjóða við markaðinn"
+      ],
+      "a": 0,
+      "e": "Vísitala mælir markaðinn í heild: hún sýnir þróunina og er viðmið fyrir sjóði og fjárfestingarstefnur."
+    },
+    {
+      "id": "L20-24",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 24",
+      "q": "Hver eftirfarandi fullyrðinga um þrjár útgáfur kenningarinnar um skilvirka markaði er <b>ekki</b> rétt?",
+      "type": "mc",
+      "o": [
+        "Samkvæmt sterku útgáfunni geta innherjar náð umframhagnaði vegna þeirra upplýsinga sem þeir búa yfir",
+        "Samkvæmt hálfsterku útgáfunni endurspeglast allar opinberar upplýsingar þegar í verði bréfa, þar með talið upplýsingar um framtíðarhorfur",
+        "Prófanir benda í meginatriðum til þess að markaðir séu það skilvirkir að sjóðstjórar geri almennt ekki betur en markaðurinn",
+        "Samkvæmt veiku útgáfunni er ekki hægt að ná umframhagnaði með því að rannsaka söguleg gögn, þ.e. tæknigreining virkar ekki"
+      ],
+      "a": 0,
+      "e": "Í sterku útgáfunni endurspeglar verðið <b>allar</b> upplýsingar, líka innherjaupplýsingar, svo enginn getur náð umframávöxtun. Hún stenst ekki í raun."
+    },
+    {
+      "id": "L20-25a",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 25a",
+      "q": "Hlutabréfasjóður og skuldabréfasjóður:<div class=\"scroll\"><table class=\"tt\"><thead><tr><th></th><th>Vænt ávöxtun</th><th>Staðalfrávik</th></tr></thead><tbody><tr><th>Hlutabréfasjóður</th><td class=\"mono\">16,0%</td><td class=\"mono\">18,0%</td></tr><tr><th>Skuldabréfasjóður</th><td class=\"mono\">5,5%</td><td class=\"mono\">4,5%</td></tr></tbody></table></div><p>Fylgni sjóðanna er 0,25.</p>Hver er vænt ávöxtun safns sem fjárfestir 60% í skuldabréfasjóðnum og 40% í hlutabréfasjóðnum?",
+      "type": "mc",
+      "o": [
+        "9,70%",
+        "10,23%",
+        "11,28%",
+        "10,75%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R<sub>p</sub>)</td><td class=\"eq\">=</td><td>0,6 · 5,5 + 0,4 · 16,0</td><td class=\"eq\">=</td><td>3,30 + 6,40</td><td class=\"eq\">=</td><td>9,70%</td></tr></table></div>"
+    },
+    {
+      "id": "L20-25b",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 25b",
+      "q": "Hlutabréfasjóðurinn hefur eftirfarandi sviðsmyndir:<div class=\"scroll\"><table class=\"tt\"><thead><tr><th></th><th>Niðursveifla</th><th>Venjulegt ástand</th><th>Uppsveifla</th></tr></thead><tbody><tr><th>Líkur</th><td class=\"mono\">15%</td><td class=\"mono\">60%</td><td class=\"mono\">25%</td></tr><tr><th>Ávöxtun</th><td class=\"mono\">−18%</td><td class=\"mono\">16%</td><td class=\"mono\">30%</td></tr></tbody></table></div>Hver er vænt ávöxtun hlutabréfasjóðsins?",
+      "type": "mc",
+      "o": [
+        "14,4%",
+        "9,3%",
+        "16,0%",
+        "11,5%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R)</td><td class=\"eq\">=</td><td>0,15 · (−18) + 0,60 · 16 + 0,25 · 30</td><td class=\"eq\">=</td><td>−2,7 + 9,6 + 7,5</td><td class=\"eq\">=</td><td>14,4%</td></tr></table></div><ul class=\"traps\"><li><b>9,3%</b> er einfalt meðaltal sviðsmyndanna án líkinda.</li></ul>"
+    },
+    {
+      "id": "L20-25c",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 25c",
+      "q": "Hlutabréfasjóður og skuldabréfasjóður:<div class=\"scroll\"><table class=\"tt\"><thead><tr><th></th><th>Vænt ávöxtun</th><th>Staðalfrávik</th></tr></thead><tbody><tr><th>Hlutabréfasjóður</th><td class=\"mono\">16,0%</td><td class=\"mono\">18,0%</td></tr><tr><th>Skuldabréfasjóður</th><td class=\"mono\">5,5%</td><td class=\"mono\">4,5%</td></tr></tbody></table></div><p>Fylgni sjóðanna er 0,25.</p>Hvað má fullyrða um staðalfrávik safnsins (60% skuldabréf, 40% hlutabréf) út frá þessum upplýsingum?",
+      "type": "mc",
+      "o": [
+        "Það er lægra en vegið meðaltal staðalfrávika sjóðanna",
+        "Það er hærra en vegið meðaltal staðalfrávika sjóðanna",
+        "Það er það sama og staðalfrávik skuldabréfasjóðsins",
+        "Það er það sama og staðalfrávik hlutabréfasjóðsins"
+      ],
+      "a": 0,
+      "e": "<p>Þegar fylgnin er minni en 1 er staðalfrávik safnsins alltaf minna en vegið meðaltal; það er ávinningurinn af dreifingu.</p><div class=\"f\"><table class=\"cl\"><tr><td>σ<sub>p</sub></td><td class=\"eq\">=</td><td>√(0,6²·4,5² + 0,4²·18² + 2·0,6·0,4·0,25·4,5·18)</td><td class=\"eq\">=</td><td>√68,85</td><td class=\"eq\">=</td><td>8,30%</td></tr><tr><td>Vegið meðaltal</td><td class=\"eq\">=</td><td>0,6 · 4,5 + 0,4 · 18</td><td class=\"eq\">=</td><td>9,90%</td></tr></table></div>"
+    },
+    {
+      "id": "L20-26",
+      "topic": "F7",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 26",
+      "q": "Hver eftirtalinna fullyrðinga um betu í CAPM er <b>röng</b>?",
+      "type": "mc",
+      "o": [
+        "Beta fyrirtækis er fasti yfir tíma",
+        "Beta > 1 þýðir að eignin er áhættusamari en markaðssafnið",
+        "Beta er mælikvarði á kerfisáhættu",
+        "Markaðssafnið hefur alltaf beta jafnt og 1,0",
+        "Enginn valmöguleiki réttur"
+      ],
+      "a": 0,
+      "e": "Beta er metin úr sögulegum gögnum og breytist með rekstri og skuldsetningu fyrirtækisins (gíruð beta hækkar með D/E)."
+    },
+    {
+      "id": "L20-27",
+      "topic": "F9",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 27",
+      "q": "Hvað hefur MIRR-aðferðin umfram IRR-aðferðina?",
+      "type": "mc",
+      "o": [
+        "Hún gefur aðeins eina niðurstöðu, öfugt við það sem getur gerst með IRR",
+        "Hún segir til um virðisbreytinguna fyrir hluthafa og er því betri en hlutfallslegur mælikvarði",
+        "Hún gefur nákvæmara svar en IRR",
+        "Auðveldara er að leysa hana stærðfræðilega en IRR",
+        "Hún er betur til þess fallin að raða verkefnum eftir arðsemi en IRR"
+      ],
+      "a": 0,
+      "e": "Óhefðbundið sjóðstreymi (formerki breytist oftar en einu sinni) getur gefið fleiri en eina IRR. MIRR núvirðir útflæði og færir innflæði til lokaárs á kröfunni, svo lausnin er alltaf ein. Virðisbreyting í krónum er NPV, ekki MIRR."
+    },
+    {
+      "id": "L20-28",
+      "topic": "F9",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 28",
+      "q": "Fjárfestingarverkefni kostar 20.000 kr. og skilar sjóðstreymi: ár 1: 3.000 kr., ár 2: 10.000 kr., ár 3: 3.000 kr., ár 4: 3.000 kr. og ár 5: 7.000 kr. Hver er endurgreiðslutími verkefnisins?",
+      "type": "mc",
+      "o": [
+        "4,14 ár",
+        "5,0 ár",
+        "3,27 ár",
+        "4,0 ár",
+        "4,5 ár"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Uppsafnað eftir ár 4</td><td class=\"eq\">=</td><td>3.000 + 10.000 + 3.000 + 3.000</td><td class=\"eq\">=</td><td>19.000</td></tr><tr><td>Vantar</td><td class=\"eq\">=</td><td>1.000 af 7.000 á ári 5</td><td class=\"eq\">=</td><td>0,14 ár</td></tr><tr><td>Endurgreiðslutími</td><td class=\"eq\">=</td><td>4 + 1/7</td><td class=\"eq\">=</td><td>4,14 ár</td></tr></table></div>Endurgreiðslutími notar ónúvirt flæði."
+    },
+    {
+      "id": "L20-29",
+      "topic": "F9",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 29",
+      "q": "Fjármálastjóri velur á milli tveggja fjárfestingarkosta með NPV-aðferðinni. Fjármagnskostnaður fyrirtækisins er 9% og áhætta verkefnanna sú sama og fyrirtækisins.<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>Verkefni A</th><th>Verkefni B</th></tr></thead><tbody><tr><th>0</th><td class=\"mono\">−10.000</td><td class=\"mono\">−16.000</td></tr><tr><th>1</th><td class=\"mono\">4.000</td><td class=\"mono\">8.000</td></tr><tr><th>2</th><td class=\"mono\">4.000</td><td class=\"mono\">4.000</td></tr><tr><th>3</th><td class=\"mono\">4.000</td><td class=\"mono\">8.000</td></tr></tbody></table></div>Hvort verkefnið ætti hann að velja?",
+      "type": "mc",
+      "o": [
+        "Verkefni B",
+        "Verkefni A",
+        "Ekki hægt að segja til um",
+        "Þau eru jafngóð"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>NPV<sub>A</sub></td><td class=\"eq\">=</td><td>−10.000 + 4.000 · 2,5313</td><td class=\"eq\">=</td><td>125</td></tr><tr><td>NPV<sub>B</sub></td><td class=\"eq\">=</td><td>−16.000 + 8.000/1,09 + 4.000/1,09² + 8.000/1,09³</td><td class=\"eq\">=</td><td>884</td></tr></table></div>Veljið hæsta NPV."
+    },
+    {
+      "id": "L20-30",
+      "topic": "F9",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 30",
+      "q": "Fyrirtæki íhugar þrjú verkefni með sömu áhættu og fyrirtækið. Verkefni A hefur 8,5% IRR og verður fjármagnað með skuldum á 4,5% vöxtum. Verkefni B hefur 12% IRR og verður fjármagnað með eigin fé á 14% kröfu. Verkefni C hefur 10% IRR og verður fjármagnað með eigin fé á 14% kröfu. Veginn fjármagnskostnaður fyrirtækisins er 9,5%. Hvaða verkefni á að samþykkja?",
+      "type": "mc",
+      "o": [
+        "Verkefni B og C",
+        "Verkefni A, B og C",
+        "Verkefni B",
+        "Verkefni C",
+        "Verkefni A",
+        "Verkefni A og B"
+      ],
+      "a": 0,
+      "e": "Verkefni með sömu áhættu og fyrirtækið eru metin á móti WACC (9,5%), ekki á móti þeirri fjármögnun sem verður fyrir valinu. B (12%) og C (10%) eru yfir 9,5%; A (8,5%) er undir.<ul class=\"traps\"><li>Að bera A saman við 4,5% skuldirnar og B og C við 14% kröfuna gefur „aðeins A“. Fjármögnunarleiðin breytir ekki áhættu verkefnisins.</li></ul>"
+    },
+    {
+      "id": "L20-31",
+      "topic": "F10",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 31",
+      "q": "Á hverju ætti vægi skulda og eigin fjár í WACC að byggja?",
+      "type": "mc",
+      "o": [
+        "Markaðsvirði eigin fjár og markaðsvirði vaxtaberandi skulda",
+        "Meðalhlutfalli skulda og eigin fjár hjá samanburðarfyrirtækjum",
+        "Bókfærðu virði eigin fjár og skulda",
+        "Hlutfalli eigin fjár og skulda á móti markaðsvirði hlutafjár",
+        "Langtímaskuldum og útgefnu hlutafé"
+      ],
+      "a": 0,
+      "e": "WACC notar markaðsvirðishlutföll, því krafa fjárfesta miðast við það sem þeir greiða í dag, ekki bókfært virði."
+    },
+    {
+      "id": "L20-32",
+      "topic": "F6",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 32",
+      "q": "Fjárfestir kaupir 6 mánaða sölurétt (e. put option) á hlutabréf í Símanum með samningsgengi 8,0 kr. á hlut. Samningurinn kostar 0,8 kr. á hlut og veitir rétt til að selja 10.000.000 hluti á lokadegi. Á lokadegi er gengi Símans 6,7 kr. Hver er hagnaður eða tap fjárfestisins ef hann nýtir söluréttinn?",
+      "type": "mc",
+      "o": [
+        "5.000.000 kr.",
+        "0 kr.",
+        "−13.000.000 kr.",
+        "−21.000.000 kr.",
+        "13.000.000 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Virði sölurétts</td><td class=\"eq\">=</td><td>max(K − S, 0)</td><td class=\"eq\">=</td><td>8,0 − 6,7</td><td class=\"eq\">=</td><td>1,3 kr. á hlut</td></tr><tr><td>Hagnaður</td><td class=\"eq\">=</td><td>(1,3 − 0,8) · 10.000.000</td><td class=\"eq\">=</td><td>5.000.000 kr.</td></tr></table></div><ul class=\"traps\"><li><b>13.000.000</b> gleymir kostnaðinum við samninginn.</li></ul><p class=\"hint\">Á prófinu 2020 stóð „rétt á að kaupa“; söluréttur veitir rétt til að selja.</p>"
+    },
+    {
+      "id": "L20-33",
+      "topic": "F6",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 33",
+      "q": "Hvað af eftirfarandi er forsenda þess að markaður teljist góður markaður (e. good market)?",
+      "type": "mc",
+      "o": [
+        "Allir valmöguleikar réttir",
+        "Seljanleiki (magn og dýpt)",
+        "Lítill kostnaður",
+        "Fljót og einföld framkvæmd viðskipta",
+        "Einföld og sanngjörn skilyrði fyrir skráningu á markað"
+      ],
+      "a": 0,
+      "e": "Góður markaður: seljanleiki og dýpt, hröð framkvæmd, sanngjörn skráningarskilyrði og lítill kostnaður (fyrirlestur 12, glæra 23)."
+    },
+    {
+      "id": "L20-34",
+      "topic": "F5",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 34",
+      "q": "Fjárfestir kaupir hlutabréf í Icelandair á genginu 1,4 kr. á hlut. 18 mánuðum síðar selur hann bréfin á genginu 2,3 kr. á hlut. Hver er ávöxtunin á ársgrundvelli?",
+      "type": "mc",
+      "o": [
+        "39,2%",
+        "64,3%",
+        "22,4%",
+        "110,6%",
+        "42,6%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Heildarávöxtun</td><td class=\"eq\">=</td><td>2,3 / 1,4 − 1</td><td class=\"eq\">=</td><td>64,3%</td></tr><tr><td>Á ári</td><td class=\"eq\">=</td><td>1,643<sup>1/1,5</sup> − 1</td><td class=\"eq\">=</td><td>39,2%</td></tr></table></div><ul class=\"traps\"><li><b>64,3%</b> er ávöxtun alls tímabilsins, ekki á ári.</li></ul>"
+    },
+    {
+      "id": "L20-35",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 35",
+      "q": "Fjárfestir skoðar hlutabréf í bandarísku orkufyrirtæki. Beta fyrirtækisins er 0,55, vænt ávöxtun hlutabréfamarkaðarins 8,5% og áhættulausir vextir 2,5%. Hver er vænt ávöxtun bréfanna samkvæmt CAPM?",
+      "type": "mc",
+      "o": [
+        "5,80%",
+        "3,30%",
+        "8,50%",
+        "7,18%",
+        "7,90%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R)</td><td class=\"eq\">=</td><td>2,5 + 0,55 · (8,5 − 2,5)</td><td class=\"eq\">=</td><td>5,80%</td></tr></table></div><ul class=\"traps\"><li><b>7,18%</b> notar 8,5% sem áhættuálag (2,5 + 0,55 · 8,5).</li></ul>"
+    },
+    {
+      "id": "L20-36",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 36",
+      "q": "Hvað gefur brattari, upphallandi vaxtaferill (e. steepening yield curve) til kynna?",
+      "type": "mc",
+      "o": [
+        "Væntingar um batnandi efnahagshorfur",
+        "Væntingar um lægri verðbólgu",
+        "Væntingar um lægri vexti",
+        "Enginn valmöguleiki réttur",
+        "Væntingar um versnandi efnahagshorfur"
+      ],
+      "a": 0,
+      "e": "Brattari ferill: markaðurinn væntir hærri skammtímavaxta, sem fylgja vexti og verðbólgu í uppsveiflu. Niðurhallandi ferill er oft fyrirboði samdráttar."
+    },
+    {
+      "id": "L20-37",
+      "topic": "F10",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 37",
+      "q": "Úr hvaða þáttum samanstendur fjármagnsskipan (e. capital structure) fyrirtækja?",
+      "type": "mc",
+      "o": [
+        "Langtímaskuldum og eigin fé",
+        "Veltufjármunum, fastafjármunum, skammtímaskuldum og langtímaskuldum",
+        "Veltufjármunum og fastafjármunum",
+        "Langtímaskuldum, fastafjármunum og eigin fé",
+        "Hlutafé, viðskiptaskuldum og fastafjármunum"
+      ],
+      "a": 0,
+      "e": "Fjármagnsskipan er hvernig langtímafjármögnunin skiptist á milli skulda og eigin fjár. Eignir (veltu- og fastafjármunir) eru hinum megin á efnahagsreikningnum."
+    },
+    {
+      "id": "L20-38",
+      "topic": "F10",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 38",
+      "q": "Reiknaðu veginn fjármagnskostnað Símans eftir skatt (WACC). Markaðsvirði skulda er 55% og markaðsvirði eigin fjár 45%. Ávöxtunarkrafa eigin fjár er 10,5%, ávöxtunarkrafa skulda 3,2% og tekjuskattur 22%.",
+      "type": "mc",
+      "o": [
+        "6,10%",
+        "6,49%",
+        "6,90%",
+        "6,50%",
+        "6,85%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>WACC</td><td class=\"eq\">=</td><td>0,55 · 3,2 · (1 − 0,22) + 0,45 · 10,5</td><td class=\"eq\">=</td><td>1,37 + 4,73</td><td class=\"eq\">=</td><td>6,10%</td></tr></table></div><ul class=\"traps\"><li><b>6,49%</b> gleymir skattaskildinum á skuldunum.</li></ul>"
+    },
+    {
+      "id": "L20-39",
+      "topic": "F2",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 39",
+      "q": "Hvað af eftirfarandi telst <b>ekki</b> hlutverk Seðlabanka Íslands?",
+      "type": "mc",
+      "o": [
+        "Að leggja fram fjármálastefnu ríkisins",
+        "Að varðveita gjaldeyrisforðann",
+        "Að gefa út peningaseðla og mynt",
+        "Að stuðla að stöðugu verðlagi",
+        "Að vera lánveitandi til þrautavara"
+      ],
+      "a": 0,
+      "e": "Fjármálastefnan (ríkisfjármálin) er á hendi ríkisstjórnar og Alþingis. Seðlabankinn sér um peningastefnu, verðstöðugleika, gjaldeyrisforða, útgáfu seðla og myntar og er lánveitandi til þrautavara."
+    },
+    {
+      "id": "L20-40",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 40",
+      "q": "Jón og Gunna leggja 7.000.000 kr. inn á sparnaðarreikning með 2,5% samfelldum vöxtum (e. continuous compounding). Hve mikið eiga þau á reikningnum eftir 5 ár?",
+      "type": "mc",
+      "o": [
+        "7.932.039 kr.",
+        "7.875.000 kr.",
+        "7.698.714 kr.",
+        "7.779.532 kr.",
+        "7.919.857 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>FV</td><td class=\"eq\">=</td><td>7.000.000 · e<sup>0,025·5</sup></td><td class=\"eq\">=</td><td>7.000.000 · 1,13315</td><td class=\"eq\">=</td><td>7.932.039 kr.</td></tr></table></div><ul class=\"traps\"><li><b>7.919.857</b> notar ósamfellda árlega vexti (1,025<sup>5</sup>).</li><li><b>7.875.000</b> notar flata vexti (1 + 0,025 · 5).</li></ul>"
+    },
+    {
+      "id": "L20-41a",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 41a",
+      "q": "Ávöxtun hlutabréfa ABC og XYZ:<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>ABC</th><th>XYZ</th></tr></thead><tbody><tr><th>2014</th><td class=\"mono\">−5%</td><td class=\"mono\">7%</td></tr><tr><th>2015</th><td class=\"mono\">8%</td><td class=\"mono\">12%</td></tr><tr><th>2016</th><td class=\"mono\">19%</td><td class=\"mono\">18%</td></tr><tr><th>2017</th><td class=\"mono\">−9%</td><td class=\"mono\">−15%</td></tr><tr><th>2018</th><td class=\"mono\">3%</td><td class=\"mono\">5%</td></tr></tbody></table></div>Hver er meðalávöxtun ABC og XYZ?",
+      "type": "mc",
+      "o": [
+        "3,2% og 5,4%",
+        "8,0% og 8,70%",
+        "5,2% og 7,5%",
+        "3,5% og 9,7%",
+        "7,5% og 12,5%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>R̄<sub>ABC</sub></td><td class=\"eq\">=</td><td>(−5 + 8 + 19 − 9 + 3) / 5</td><td class=\"eq\">=</td><td>3,2%</td></tr><tr><td>R̄<sub>XYZ</sub></td><td class=\"eq\">=</td><td>(7 + 12 + 18 − 15 + 5) / 5</td><td class=\"eq\">=</td><td>5,4%</td></tr></table></div>"
+    },
+    {
+      "id": "L20-41b",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 41b",
+      "q": "Ávöxtun hlutabréfa ABC og XYZ:<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>ABC</th><th>XYZ</th></tr></thead><tbody><tr><th>2014</th><td class=\"mono\">−5%</td><td class=\"mono\">7%</td></tr><tr><th>2015</th><td class=\"mono\">8%</td><td class=\"mono\">12%</td></tr><tr><th>2016</th><td class=\"mono\">19%</td><td class=\"mono\">18%</td></tr><tr><th>2017</th><td class=\"mono\">−9%</td><td class=\"mono\">−15%</td></tr><tr><th>2018</th><td class=\"mono\">3%</td><td class=\"mono\">5%</td></tr></tbody></table></div>Hvert er staðalfrávik ávöxtunar ABC?",
+      "type": "mc",
+      "o": [
+        "11,05%",
+        "9,89%",
+        "12,14%",
+        "10,41%",
+        "9,27%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Σ(R − R̄)²</td><td class=\"eq\">=</td><td>8,2² + 4,8² + 15,8² + 12,2² + 0,2²</td><td class=\"eq\">=</td><td>488,8</td></tr><tr><td>s</td><td class=\"eq\">=</td><td>√(488,8 / (5 − 1))</td><td class=\"eq\">=</td><td>11,05%</td></tr></table></div><ul class=\"traps\"><li><b>9,89%</b> deilir með T = 5 í stað T − 1 = 4.</li></ul>"
+    },
+    {
+      "id": "L20-41c",
+      "topic": "F7",
+      "level": 3,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 41c",
+      "q": "Ávöxtun hlutabréfa ABC og XYZ:<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>ABC</th><th>XYZ</th></tr></thead><tbody><tr><th>2014</th><td class=\"mono\">−5%</td><td class=\"mono\">7%</td></tr><tr><th>2015</th><td class=\"mono\">8%</td><td class=\"mono\">12%</td></tr><tr><th>2016</th><td class=\"mono\">19%</td><td class=\"mono\">18%</td></tr><tr><th>2017</th><td class=\"mono\">−9%</td><td class=\"mono\">−15%</td></tr><tr><th>2018</th><td class=\"mono\">3%</td><td class=\"mono\">5%</td></tr></tbody></table></div>Á hvaða bili eru 95% líkur á að ávöxtun XYZ lendi, ef staðalfrávikið er 12,46% og ávöxtunin fylgir normaldreifingu?",
+      "type": "mc",
+      "o": [
+        "Frá −19,52% til 30,32%",
+        "Frá −7,06% til 17,86%",
+        "Frá −4,84% til 27,64%",
+        "Frá −17,89% til 29,87%",
+        "Frá −31,99% til 42,79%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Bil</td><td class=\"eq\">=</td><td>R̄ ± 2σ</td><td class=\"eq\">=</td><td>5,4 ± 2 · 12,46</td><td class=\"eq\">=</td><td>−19,52% til 30,32%</td></tr></table></div><p>Prófið notar þumalregluna ±2 staðalfrávik ≈ 95%. Með 1,96 fæst −19,02% til 29,82%, sem er ekki valkostur.</p><ul class=\"traps\"><li><b>−7,06% til 17,86%</b> er ±1σ (um 68%).</li></ul>"
+    },
+    {
+      "id": "L20-42",
+      "topic": "F7",
+      "level": 2,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 42",
+      "q": "Í hvaða tilviki gæti fjárfestir náð áhættuleiðréttri umframávöxtun ef hálfsterka útgáfa kenningarinnar um skilvirka markaði gildir?",
+      "type": "mc",
+      "o": [
+        "Með því að fjárfesta út frá innherjaupplýsingum sem eru ekki orðnar opinberar",
+        "Með því að greina fjárhagsgögn og uppgjör fyrirtækis og fjárfesta í samræmi við niðurstöðurnar",
+        "Með því að fjárfesta í vísitölusjóði með lágar þóknanir",
+        "Með því að greina verðgögn og skoða stefnu markaðarins"
+      ],
+      "a": 0,
+      "e": "Hálfsterk: allar <b>opinberar</b> upplýsingar eru þegar í verðinu, svo hvorki grunngreining (uppgjör) né tæknigreining (verðgögn) skilar umframávöxtun. Aðeins upplýsingar sem eru ekki opinberar geta það."
+    },
+    {
+      "id": "L20-43",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "src": "Lokapróf 2020, spurning 43",
+      "q": "Lánshæfismat á skuldabréfi er leið fyrir fjárfesta til að meta hvað?",
+      "type": "mc",
+      "o": [
+        "Gjaldþrotaáhættu (e. credit risk) bréfsins",
+        "Hvort skuldabréfið sé góð fjárfesting",
+        "Lánshæfismat á útgefanda skuldabréfsins",
+        "Gæði fyrirtækisins sem gefur út bréfið"
+      ],
+      "a": 0,
+      "e": "Lánshæfiseinkunn mælir líkurnar á að útgefandi standi ekki í skilum. BBB−/Baa3 og hærra er fjárfestingarflokkur, lægra eru ruslbréf; lægri einkunn → hærra gjaldþrotaálag."
+    },
+    {
+      "id": "M26-1",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 1",
+      "q": "Verðbólga síðustu 12 mánaða er 8,0%. Vara kostaði 10.000 kr. fyrir ári og hefur síðan hækkað um 2,5% að raunvirði. Hvað kostar hún í dag?",
+      "type": "mc",
+      "o": [
+        "11.070 kr.",
+        "10.250 kr.",
+        "10.930 kr.",
+        "11.180 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Verð í dag</td><td class=\"eq\">=</td><td>10.000 · 1,08 · 1,025</td><td class=\"eq\">=</td><td>11.070 kr.</td></tr></table></div>Raunhækkun kemur ofan á verðbólguna (Fisher margfaldar, leggur ekki saman).<ul class=\"traps\"><li><b>10.250</b> gleymir verðbólgunni.</li></ul>"
+    },
+    {
+      "id": "M26-2",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 2",
+      "q": "Ávöxtunarkrafa skuldabréfs er:",
+      "type": "mc",
+      "o": [
+        "Vextirnir sem gera núvirt greiðsluflæði bréfsins jafnt verði þess",
+        "Nafnvextirnir sem tilgreindir eru á bréfinu við útgáfu",
+        "Sú sama og verðbólga á hverjum tíma",
+        "Föst stærð sem breytist aldrei yfir líftíma bréfsins"
+      ],
+      "a": 0,
+      "e": "Ávöxtunarkrafan (YTM) er innri ávöxtun bréfsins á markaðsverði. Nafnvextir eru fastir; krafan breytist með markaðnum."
+    },
+    {
+      "id": "M26-3",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 3",
+      "q": "Af hverju er núllvaxtabréf (e. zero-coupon bond) sagt algjörlega laust við endurfjárfestingaráhættu, ólíkt vaxtaberandi skuldabréfi með sama gjalddaga?",
+      "type": "mc",
+      "o": [
+        "Því enga vaxtagreiðslu þarf að endurfjárfesta á leiðinni",
+        "Því núllvaxtabréf hafa alltaf ríkisábyrgð",
+        "Því núllvaxtabréf hafa enga vaxtanæmni",
+        "Því ávöxtunarkrafa núllvaxtabréfa breytist aldrei eftir kaup"
+      ],
+      "a": 0,
+      "e": "Endurfjárfestingaráhætta: vaxtagreiðslur þarf að endurfjárfesta á óþekktum vöxtum. Núllvaxtabréf greiðir ekkert fyrr en á gjalddaga. Það hefur hins vegar <b>mesta</b> vaxtanæmni allra bréfa með sama líftíma."
+    },
+    {
+      "id": "M26-4",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 4",
+      "q": "Fjárfesting kostar 2.500.000 kr. í dag og greiðir 1.000.000 kr. í lok hvers árs næstu 3 árin. Hver er árleg ávöxtunarkrafa (innri ávöxtun) fjárfestingarinnar?",
+      "type": "mc",
+      "o": [
+        "9,70%",
+        "8,00%",
+        "10,50%",
+        "9,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>2.500.000</td><td class=\"eq\">=</td><td>1.000.000 · [1 − (1 + r)<sup>−3</sup>] / r</td></tr><tr><td>r = 9,70%</td><td class=\"eq\">=</td><td>1.000.000 · 2,5000</td><td class=\"eq\">=</td><td>2.500.000 ✓</td></tr></table></div>Á prófi er fljótlegast að prófa valkostina: setja hvern inn í núvirðisstuðulinn og sjá hver gefur 2,5."
+    },
+    {
+      "id": "M26-5",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 5",
+      "q": "Á skuldabréfamarkaði eru í boði: verðtryggt ríkisskuldabréf til 10 ára með ávöxtunarkröfuna 3,00%, óverðtryggt ríkisskuldabréf til 7 ára með 7,00% og óverðtryggt ríkisskuldabréf til 11 ára með 8,00%. Hverjar eru verðbólguvæntingar markaðarins til næstu 10 ára?",
+      "type": "mc",
+      "o": [
+        "4,75%",
+        "4,25%",
+        "5,00%",
+        "4,50%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Óverðtryggt 10 ára (brúað)</td><td class=\"eq\">=</td><td>7,00 + (10 − 7)/(11 − 7) · (8,00 − 7,00)</td><td class=\"eq\">=</td><td>7,75%</td></tr><tr><td>π<sup>e</sup><sub>10 ár</sub></td><td class=\"eq\">=</td><td>7,75 − 3,00</td><td class=\"eq\">=</td><td>4,75%</td></tr></table></div>Ekkert óverðtryggt 10 ára bréf er til, svo krafan er brúuð línulega milli 7 og 11 ára. Síðan einfaldur frádráttur (sérvenja námskeiðsins um RIKB og RIKS)."
+    },
+    {
+      "id": "M26-6",
+      "topic": "F5",
+      "level": 3,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 6",
+      "q": "Skuldabréf greiðir 3% vexti árlega til lokadags. Reiknaðu hreint verð (e. clean price) bréfsins miðað við 5,0% ávöxtunarkröfu. Hreint verð = óhreint verð − áfallnir vextir.<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Tími til greiðslu (ár)</th><th>Vextir</th><th>Höfuðstóll</th><th>Greiðsluflæði</th></tr></thead><tbody><tr><th>0,4</th><td class=\"mono\">3</td><td class=\"mono\"></td><td class=\"mono\">3</td></tr><tr><th>1,4</th><td class=\"mono\">3</td><td class=\"mono\"></td><td class=\"mono\">3</td></tr><tr><th>2,4</th><td class=\"mono\">3</td><td class=\"mono\"></td><td class=\"mono\">3</td></tr><tr><th>3,4</th><td class=\"mono\">3</td><td class=\"mono\">100</td><td class=\"mono\">103</td></tr></tbody></table></div>",
+      "type": "mc",
+      "o": [
+        "93,87",
+        "94,47",
+        "95,67",
+        "91,11"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Óhreint verð</td><td class=\"eq\">=</td><td>3/1,05<sup>0,4</sup> + 3/1,05<sup>1,4</sup> + 3/1,05<sup>2,4</sup> + 103/1,05<sup>3,4</sup></td><td class=\"eq\">=</td><td>95,67</td></tr><tr><td>Áfallnir vextir</td><td class=\"eq\">=</td><td>3 · (1 − 0,4)</td><td class=\"eq\">=</td><td>1,80</td></tr><tr><td>Hreint verð</td><td class=\"eq\">=</td><td>95,67 − 1,80</td><td class=\"eq\">=</td><td>93,87</td></tr></table></div><ul class=\"traps\"><li><b>95,67</b> er óhreina verðið.</li><li>Áfallnir vextir eru fyrir þann hluta tímabilsins sem er <b>liðinn</b> (0,6 ár), ekki þann sem er eftir.</li></ul>"
+    },
+    {
+      "id": "M26-7",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 7",
+      "q": "Ávöxtunarkrafa 1 árs ríkisbréfs er 4,0% en 2 ára ríkisbréfs 5,0%. Hverjir eru innbyggðir 1 árs framvirkir vextir frá ári 1 til árs 2?",
+      "type": "mc",
+      "o": [
+        "6,01%",
+        "5,50%",
+        "6,50%",
+        "4,50%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>f<sub>1,2</sub></td><td class=\"eq\">=</td><td>1,05² / 1,04 − 1</td><td class=\"eq\">=</td><td>6,01%</td></tr></table></div>Væntingakenningin: að binda í 2 ár á 5% á að gefa það sama og 1 ár á 4% og síðan 1 ár á framvirku vöxtunum."
+    },
+    {
+      "id": "M26-8",
+      "topic": "F4",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 8",
+      "q": "Lánveitandi auglýsir „aðeins 1% vexti á mánuði“ á neysluláni. Margir túlka þetta sem 12% ársvexti. Hverjir eru raunverulegir virkir ársvextir (EAR)?",
+      "type": "mc",
+      "o": [
+        "12,68%",
+        "13,00%",
+        "11,50%",
+        "12,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EAR</td><td class=\"eq\">=</td><td>1,01<sup>12</sup> − 1</td><td class=\"eq\">=</td><td>12,68%</td></tr></table></div><ul class=\"traps\"><li><b>12,00%</b> er APR, ekki EAR.</li></ul>"
+    },
+    {
+      "id": "M26-9",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 9",
+      "q": "Notaðu r = RR + IP + DRP + MRP. Ávöxtunarkrafan á 30 ára ríkisskuldabréfi er 4,5% og á 10 ára ríkisskuldabréfi 3,0%. MRP er 0,1% fyrir 10 ára bréfið og 0,5% fyrir 30 ára bréfið. Verðbólguvæntingar (IP) til 10 ára eru 2,5%. a) Hver er vænt raunávöxtun (RR) 10 ára bréfsins? b) Ef RR er sú sama fyrir bæði bréfin, hvert er verðbólguálagið á 30 ára bréfið?",
+      "type": "mc",
+      "o": [
+        "0,4% og 3,6%",
+        "−0,4% og 3,6%",
+        "0,6% og 3,2%",
+        "0,6% og 3,4%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>RR</td><td class=\"eq\">=</td><td>3,0 − 2,5 − 0,1</td><td class=\"eq\">=</td><td>0,4%</td></tr><tr><td>IP<sub>30</sub></td><td class=\"eq\">=</td><td>4,5 − 0,4 − 0,5</td><td class=\"eq\">=</td><td>3,6%</td></tr></table></div>Ríkisbréf: DRP = 0."
+    },
+    {
+      "id": "M26-10",
+      "topic": "F4",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 10",
+      "q": "Tveir fjárfestar fá sama greiðsluflæði (10 árlegar greiðslur af 1.000.000 kr.), en fjárfestir A notar 5% ávöxtunarkröfu og B 9%. Hvor reiknar hærra núvirði?",
+      "type": "mc",
+      "o": [
+        "Fjárfestir A",
+        "Fjárfestir B",
+        "Þeir fá sama svar",
+        "Ekki eru nægar upplýsingar gefnar"
+      ],
+      "a": 0,
+      "e": "Lægri krafa = minni afvöxtun = hærra núvirði."
+    },
+    {
+      "id": "M26-11",
+      "topic": "F5",
+      "level": 3,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 11",
+      "q": "Fyrirtæki er nýbúið að greiða 1.500.000.000 kr. í arð. Gert er ráð fyrir að arður hækki um 5% á ári næstu 5 árin en haldist eftir það <b>óbreyttur</b> til eilífðar. Ávöxtunarkrafan er 15%. Hvert er innra virði fyrirtækisins?",
+      "type": "mc",
+      "o": [
+        "12.101.409.372 kr.",
+        "12.000.000.000 kr.",
+        "12.105.550.000 kr.",
+        "12.220.259.245 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>NV arðs ár 1–5</td><td class=\"eq\">=</td><td>Σ 1,5 · 1,05<sup>t</sup> / 1,15<sup>t</sup></td><td class=\"eq\">=</td><td>5,756 ma.kr.</td></tr><tr><td>P<sub>5</sub></td><td class=\"eq\">=</td><td>D<sub>5</sub> / r</td><td class=\"eq\">=</td><td>1,9144 / 0,15</td><td class=\"eq\">=</td><td>12,763 ma.kr.</td></tr><tr><td>NV P<sub>5</sub></td><td class=\"eq\">=</td><td>12,763 / 1,15<sup>5</sup></td><td class=\"eq\">=</td><td>6,345 ma.kr.</td></tr><tr><td>Innra virði</td><td class=\"eq\">=</td><td>5,756 + 6,345</td><td class=\"eq\">=</td><td>12,101 ma.kr.</td></tr></table></div>Óbreyttur arður eftir ár 5: g = 0, svo P<sub>5</sub> = D<sub>6</sub>/r með D<sub>6</sub> = D<sub>5</sub>."
+    },
+    {
+      "id": "M26-12",
+      "topic": "F4",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 12",
+      "q": "Fjórir bankar bjóða allir 8,0% vexti (APR) en með mismunandi vaxtatímabilum: A (árlega), B (hálfsárslega), C (ársfjórðungslega) og D (mánaðarlega). Hver gefur hæstu virku ársvextina (EAR)?",
+      "type": "mc",
+      "o": [
+        "Banki D",
+        "Banki A",
+        "Banki B",
+        "Banki C",
+        "Ekki eru nægar upplýsingar gefnar"
+      ],
+      "a": 0,
+      "e": "Sama APR: því oftar sem vextir reiknast, því hærri EAR. D: 1,00667<sup>12</sup> − 1 = 8,30%."
+    },
+    {
+      "id": "M26-13",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 13",
+      "q": "Hvað af eftirtöldu leiðir til hærra verðs skuldabréfs, að öðru óbreyttu?",
+      "type": "mc",
+      "o": [
+        "Hærri nafnvextir",
+        "Minni seljanleiki bréfanna",
+        "Hærri ávöxtunarkrafa",
+        "Uppgreiðsluheimild útgefanda"
+      ],
+      "a": 0,
+      "e": "Hærri nafnvextir hækka greiðslurnar. Minni seljanleiki og uppgreiðsluheimild hækka kröfuna og lækka verðið."
+    },
+    {
+      "id": "M26-14",
+      "topic": "F5",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 14",
+      "q": "Hlutabréf er metið á 40 kr. í dag. Væntur arður næsta árs (D<sub>1</sub>) er 2 kr. og ávöxtunarkrafa fjárfesta 10%. Hver er vöxtur arðs til framtíðar samkvæmt Gordon-líkaninu?",
+      "type": "mc",
+      "o": [
+        "5,0%",
+        "3,0%",
+        "6,5%",
+        "Ekki eru gefnar nægar upplýsingar"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P<sub>0</sub></td><td class=\"eq\">=</td><td>D<sub>1</sub> / (r − g)</td></tr><tr><td>g</td><td class=\"eq\">=</td><td>r − D<sub>1</sub>/P<sub>0</sub></td><td class=\"eq\">=</td><td>10% − 2/40</td><td class=\"eq\">=</td><td>5,0%</td></tr></table></div>"
+    },
+    {
+      "id": "M26-15",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 15",
+      "q": "Í dag er fjárfest fyrir 100.000 kr. Fyrstu 5 árin eru vextir 5,5% árlegir vaxtavextir. Næstu 5 ár þar á eftir eru vextir 6,5% árlegir flatir vextir. Hvert er framtíðarvirðið eftir 10 ár?",
+      "type": "mc",
+      "o": [
+        "173.172 kr.",
+        "174.186 kr.",
+        "170.814 kr.",
+        "171.129 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Eftir 5 ár</td><td class=\"eq\">=</td><td>100.000 · 1,055<sup>5</sup></td><td class=\"eq\">=</td><td>130.696 kr.</td></tr><tr><td>Eftir 10 ár</td><td class=\"eq\">=</td><td>130.696 · (1 + 0,065 · 5)</td><td class=\"eq\">=</td><td>173.172 kr.</td></tr></table></div>Flatir vextir reiknast aðeins af upphæðinni í upphafi tímabilsins: 1 + r · t."
+    },
+    {
+      "id": "M26-16",
+      "topic": "F4",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 16",
+      "q": "Núvirði (e. present value) fjárfestingar lýsir:",
+      "type": "mc",
+      "o": [
+        "Virði fjárfestingarinnar í dag",
+        "Heildarupphæð allra greiðslna án tillits til vaxta",
+        "Ávöxtunarkröfu fjárfestingarinnar",
+        "Virði fjárfestingarinnar á ákveðnum tímapunkti í framtíðinni"
+      ],
+      "a": 0,
+      "e": "Núvirði = framtíðargreiðslur afvaxtaðar til dagsins í dag. Virði í framtíðinni er framtíðarvirði."
+    },
+    {
+      "id": "M26-17",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 17",
+      "q": "Skuldabréf selst nákvæmlega á nafnverði (100 kr.) og ávöxtunarkrafan er 6,5%. Hverjir eru nafnvextirnir?",
+      "type": "mc",
+      "o": [
+        "Nákvæmlega 6,5%",
+        "Lægri en 6,5%",
+        "Hærri en 6,5%",
+        "Ekki eru gefnar nægar upplýsingar"
+      ],
+      "a": 0,
+      "e": "Á pari eru nafnvextir = krafa. Yfir pari: nafnvextir > krafa. Undir pari: nafnvextir < krafa."
+    },
+    {
+      "id": "M26-18",
+      "topic": "F4",
+      "level": 3,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 18",
+      "q": "Árleg leiga á búnaði er 900.000 kr. og greidd í upphafi hvers árs. Núvirði leigusamningsins er metið 3.199.857 kr. og ávöxtunarkrafan er 8,47%. Hve langur er leigusamningurinn?",
+      "type": "mc",
+      "o": [
+        "4,00 ár",
+        "5,00 ár",
+        "4,41 ár",
+        "3,56 ár"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>PVAD</td><td class=\"eq\">=</td><td>900.000 · [1 − 1,0847<sup>−n</sup>] / 0,0847 · 1,0847</td></tr><tr><td>n = 4</td><td class=\"eq\">=</td><td>900.000 · 3,2776 · 1,0847</td><td class=\"eq\">=</td><td>3.199.857 kr. ✓</td></tr></table></div>Greitt í upphafi tímabils: PVAD = PVA · (1 + r). Fljótlegast er að prófa heilu árin."
+    },
+    {
+      "id": "M26-19",
+      "topic": "F5",
+      "level": 3,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 19",
+      "q": "Fyrirtæki í fjárhagslegri endurskipulagningu greiddi síðast 2,00 kr. í arð á hlut. Vænt er að arður lækki um 5% á ári næstu 3 árin en vaxi svo um 4% á ári til frambúðar. Ávöxtunarkrafan er 11%. Hvert er innra virði hlutarins?",
+      "type": "mc",
+      "o": [
+        "23,06 kr.",
+        "20,15 kr.",
+        "25,40 kr.",
+        "18,20 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>D<sub>1</sub>, D<sub>2</sub>, D<sub>3</sub></td><td class=\"eq\">=</td><td>1,900; 1,805; 1,715</td></tr><tr><td>D<sub>4</sub></td><td class=\"eq\">=</td><td>1,715 · 1,04</td><td class=\"eq\">=</td><td>1,783</td></tr><tr><td>P<sub>3</sub></td><td class=\"eq\">=</td><td>1,783 / (0,11 − 0,04)</td><td class=\"eq\">=</td><td>25,48</td></tr><tr><td>P<sub>0</sub></td><td class=\"eq\">=</td><td>1,900/1,11 + 1,805/1,11² + (1,715 + 25,48)/1,11³</td><td class=\"eq\">=</td><td>23,06 kr.</td></tr></table></div>Neikvæður vöxtur fyrst: sama tveggja þrepa aðferð, g<sub>1</sub> = −5%."
+    },
+    {
+      "id": "M26-20",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 20",
+      "q": "Reiknaðu framtíðarvirði 100.000 kr. greiðslu í dag eftir 5 ár miðað við 8% samfellda ársvexti (e. continuously compounded).",
+      "type": "mc",
+      "o": [
+        "149.182 kr.",
+        "149.188 kr.",
+        "146.182 kr.",
+        "140.000 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>FV</td><td class=\"eq\">=</td><td>100.000 · e<sup>0,08·5</sup></td><td class=\"eq\">=</td><td>100.000 · 1,49182</td><td class=\"eq\">=</td><td>149.182 kr.</td></tr></table></div><ul class=\"traps\"><li><b>140.000</b> notar flata vexti. 149.188 er rúnunarvilla í e<sup>0,4</sup>.</li></ul>"
+    },
+    {
+      "id": "M26-21",
+      "topic": "F5",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 21",
+      "q": "Skuldabréf X er til þriggja ára með 2% árlega vexti og nafnverð 100 kr. Skuldabréf Y er til þriggja ára með 8% árlega vexti og nafnverð 100 kr. Bæði seljast á 5% ávöxtunarkröfu. Krafan hækkar svo í 6% á báðum. Hvort bréfið lækkar hlutfallslega meira og hvers vegna?",
+      "type": "mc",
+      "o": [
+        "Skuldabréf X, því lægri vaxtagreiðslur þýða að meira af virði bréfsins er bundið í fjarlægu höfuðstólsgreiðslunni",
+        "Skuldabréf Y, því hærri vextir þýða hærra verð sem hefur meira að tapa",
+        "Skuldabréf Y, því hærri vextir þýða meiri endurfjárfestingaráhættu",
+        "Þau lækka jafnmikið, því bæði eru til þriggja ára"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>X</td><td class=\"eq\">=</td><td>91,83 → 89,31</td><td class=\"eq\">=</td><td>−2,75%</td></tr><tr><td>Y</td><td class=\"eq\">=</td><td>108,17 → 105,35</td><td class=\"eq\">=</td><td>−2,61%</td></tr></table></div>Lægri nafnvextir og lengri líftími auka vaxtanæmni."
+    },
+    {
+      "id": "M26-22",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 22",
+      "q": "Seðlabankinn tilkynnir að hann muni hækka stýrivexti verulega næstu 2 árin til að kveða niður verðbólgu, en markaðurinn væntir þess að vextir verði lækkaðir hratt árin þar á eftir. Hvernig lítur vaxtarófið út samkvæmt væntingakenningunni?",
+      "type": "mc",
+      "o": [
+        "Kúpt: markaðurinn verðleggur hækkandi skammtímavexti fyrstu 2 árin og lækkandi vexti eftir það",
+        "Fullkomlega flatt, því markaðurinn verðleggur nú þegar allar væntar breytingar",
+        "Upphallandi, því fjárfestar krefjast meiri áhættuþóknunar eftir því sem líftími lengist",
+        "Ekki hægt að spá fyrir um lögunina, því aðskildir fjárfestahópar ráða hverjum líftíma"
+      ],
+      "a": 0,
+      "e": "Væntingakenningin: langtímavextir eru meðaltal væntra skammtímavaxta. Hækkun fyrst og lækkun síðan gefur róf sem rís og fellur. Hinir valkostirnir lýsa seljanleikakenningunni og kenningunni um aðskilda markaði."
+    },
+    {
+      "id": "M26-23",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 23",
+      "q": "Íslenskir lífeyrissjóðir selja mikið magn hlutabréfa og kaupa í staðinn íslensk ríkisskuldabréf. Hver verða áhrifin á ávöxtunarkröfu ríkisskuldabréfanna, að öðru óbreyttu?",
+      "type": "mc",
+      "o": [
+        "Krafan lækkar því verð bréfanna hækkar",
+        "Krafan breytist ekki því verð bréfanna breytist ekki",
+        "Krafan lækkar en verð bréfanna hvorki hækkar né lækkar",
+        "Krafan hækkar því verð bréfanna hækkar"
+      ],
+      "a": 0,
+      "e": "Meiri eftirspurn hækkar verðið; verð og krafa hreyfast alltaf í öfuga átt."
+    },
+    {
+      "id": "M26-24",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 24",
+      "q": "Á sama tíma og vaxtaróf ríkisskuldabréfa verður flatara breikkar vaxtaálag (e. credit spread) fyrirtækjabréfa með lakari lánshæfiseinkunn verulega. Hvað bendir þessi samsetning líklegast til um væntingar markaðarins?",
+      "type": "mc",
+      "o": [
+        "Minnkandi hagvaxtar og aukins greiðslufalls",
+        "Aukins hagvaxtar og lægri verðbólgu samtímis",
+        "Hærri stýrivaxta til lengri tíma",
+        "Þetta er tilviljanakennd samsetning sem gefur enga vísbendingu"
+      ],
+      "a": 0,
+      "e": "Flatara (eða niðurhallandi) róf: væntingar um lægri vexti, oft fyrirboði samdráttar. Breiðara álag á lakari bréf: meiri líkur á greiðslufalli. Saman: samdráttur."
+    },
+    {
+      "id": "M26-25",
+      "topic": "F3",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 25",
+      "q": "Vara kostaði 80.000 kr. fyrir hálfu ári. Síðan hefur vísitala neysluverðs hækkað um 5,0%. Í dag kostar varan 81.000 kr. Hver er verðhækkun vörunnar í prósentum a) að nafnvirði og b) að raunvirði?",
+      "type": "mc",
+      "o": [
+        "a) 1,25% og b) −3,57%",
+        "a) 1,25% og b) −3,75%",
+        "a) 2,52% og b) −7,02%",
+        "a) 3,57% og b) 1,25%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Nafnvirði</td><td class=\"eq\">=</td><td>81.000 / 80.000 − 1</td><td class=\"eq\">=</td><td>1,25%</td></tr><tr><td>Raunvirði</td><td class=\"eq\">=</td><td>1,0125 / 1,05 − 1</td><td class=\"eq\">=</td><td>−3,57%</td></tr></table></div><ul class=\"traps\"><li><b>−3,75%</b> er nálgunin 1,25 − 5,0. Nákvæm Fisher er sérvenja námskeiðsins.</li></ul>"
+    },
+    {
+      "id": "M26-27",
+      "topic": "F5",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 27",
+      "q": "Skuldabréf selst á yfirverði (e. premium). Hvað segir það um samband nafnvaxta og ávöxtunarkröfu?",
+      "type": "mc",
+      "o": [
+        "Nafnvextir eru hærri en ávöxtunarkrafan",
+        "Nafnvextir eru jafnháir ávöxtunarkröfunni",
+        "Nafnvextir eru lægri en ávöxtunarkrafan",
+        "Ekki eru gefnar nægar upplýsingar"
+      ],
+      "a": 0,
+      "e": "Yfir pari: bréfið greiðir meira en markaðurinn krefst, svo fjárfestar greiða meira en 100 fyrir það."
+    },
+    {
+      "id": "M26-28",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 28",
+      "q": "1.000.000 kr. innstæða ávaxtast með 5,0% árlegum vaxtavöxtum og er 1.102.500 kr. eftir 2 ár. Hvaða samfelldu ársvextir jafngilda þessum vöxtum?",
+      "type": "mc",
+      "o": [
+        "4,879%",
+        "5,017%",
+        "4,909%",
+        "4,891%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>r<sub>s</sub></td><td class=\"eq\">=</td><td>ln(1 + r)</td><td class=\"eq\">=</td><td>ln(1,05)</td><td class=\"eq\">=</td><td>4,879%</td></tr></table></div>Samfelldir vextir eru alltaf aðeins lægri en ósamfelldir sem gefa sömu lokastöðu."
+    },
+    {
+      "id": "M26-29",
+      "topic": "F4",
+      "level": 2,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 29",
+      "q": "Ef 500.000 kr. eru lagðar inn á reikning með 7% ársvöxtum, eftir hve mörg ár verður upphæðin orðin 1.200.000 kr.?",
+      "type": "mc",
+      "o": [
+        "12,9 ár",
+        "11,5 ár",
+        "14,0 ár",
+        "20,0 ár"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>1,07<sup>t</sup></td><td class=\"eq\">=</td><td>1.200.000 / 500.000</td><td class=\"eq\">=</td><td>2,4</td></tr><tr><td>t</td><td class=\"eq\">=</td><td>ln 2,4 / ln 1,07</td><td class=\"eq\">=</td><td>12,9 ár</td></tr></table></div><ul class=\"traps\"><li><b>20,0 ár</b> notar flata vexti (1,4 / 0,07).</li></ul>"
+    },
+    {
+      "id": "M26-30",
+      "topic": "F4",
+      "level": 1,
+      "source": "old",
+      "origin": "mid",
+      "src": "Miðannarpróf okt. 2026, spurning 30",
+      "q": "Virkir ársvextir (EAR) eru hærri en nafnvextir (APR) þegar:",
+      "type": "mc",
+      "o": [
+        "Vextir eru reiknaðir oftar en einu sinni á ári",
+        "Verðbólga er neikvæð",
+        "Vextir eru reiknaðir sjaldnar en einu sinni á ári",
+        "EAR og nafnvextir eru alltaf jafnháir"
+      ],
+      "a": 0,
+      "e": "EAR = (1 + APR/m)<sup>m</sup> − 1 > APR þegar m > 1."
+    },
+    {
+      "id": "K1-1",
+      "topic": "F10",
+      "level": 1,
+      "source": "new",
+      "src": "Fjörður hf., spurning 1",
+      "q": "Hver er kostnaður skulda Fjarðar eftir skatt?",
+      "type": "mc",
+      "o": [
+        "6,0%",
+        "7,5%",
+        "1,5%",
+        "9,4%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>k<sub>d</sub> eftir skatt</td><td class=\"eq\">=</td><td>7,5% · (1 − 0,20)</td><td class=\"eq\">=</td><td>6,0%</td></tr></table></div>Vaxtagjöld eru frádráttarbær frá skatti: skattaskjöldurinn lækkar kostnaðinn.",
+      "case": "K1"
+    },
+    {
+      "id": "K1-2",
+      "topic": "F7",
+      "level": 1,
+      "source": "new",
+      "src": "Fjörður hf., spurning 2",
+      "q": "Hver er ávöxtunarkrafa eigin fjár Fjarðar samkvæmt CAPM?",
+      "type": "mc",
+      "o": [
+        "11,00%",
+        "7,50%",
+        "6,63%",
+        "9,50%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>k<sub>e</sub></td><td class=\"eq\">=</td><td>RFR + β · ERP</td><td class=\"eq\">=</td><td>3,5% + 1,25 · 6%</td><td class=\"eq\">=</td><td>11,00%</td></tr></table></div><ul class=\"traps\"><li><b>6,63%</b> dregur RFR frá áhættuálaginu, en 6% er þegar álagið (ekki markaðsávöxtunin).</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-3",
+      "topic": "F10",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 3",
+      "q": "Hver er veginn fjármagnskostnaður Fjarðar (WACC)?",
+      "type": "mc",
+      "o": [
+        "9,00%",
+        "9,60%",
+        "8,00%",
+        "9,25%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>WACC</td><td class=\"eq\">=</td><td>0,40 · 6,0% + 0,60 · 11,0%</td><td class=\"eq\">=</td><td>2,40% + 6,60%</td><td class=\"eq\">=</td><td>9,00%</td></tr></table></div><ul class=\"traps\"><li><b>9,60%</b> notar kostnað skulda fyrir skatt.</li><li><b>8,00%</b> víxlar vægjunum.</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-4",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 4",
+      "q": "Hvert er núvirði (NPV) verkefnisins?",
+      "type": "mc",
+      "o": [
+        "4,66 m.kr.",
+        "1,96 m.kr.",
+        "9,14 m.kr.",
+        "20,00 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>NPV</td><td class=\"eq\">=</td><td>−50 + 12/1,09 + 15/1,09² + 18/1,09³ + 15/1,09⁴ + 10/1,09⁵</td><td class=\"eq\">=</td><td>−50 + 54,66</td><td class=\"eq\">=</td><td>4,66 m.kr.</td></tr></table></div>Verkefni með sömu áhættu og fyrirtækið er núvirt með WACC.<ul class=\"traps\"><li><b>1,96</b> núvirðir með kröfu eigin fjár (11%).</li><li><b>20,00</b> er ónúvirt summa.</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-5",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 5",
+      "q": "Hver er arðsemisvísitala (PI) verkefnisins?",
+      "type": "mc",
+      "o": [
+        "1,09",
+        "1,40",
+        "0,09",
+        "0,91"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>PI</td><td class=\"eq\">=</td><td>PV innflæðis / upphafsfjárfesting</td><td class=\"eq\">=</td><td>54,66 / 50</td><td class=\"eq\">=</td><td>1,09</td></tr></table></div>PI > 1 ⇔ NPV > 0.<ul class=\"traps\"><li><b>1,40</b> notar ónúvirt innflæði (70 / 50).</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-6",
+      "topic": "F9",
+      "level": 3,
+      "source": "new",
+      "src": "Fjörður hf., spurning 6",
+      "q": "Hver er innri ávöxtun (IRR) verkefnisins?",
+      "type": "mc",
+      "o": [
+        "12,6%",
+        "9,0%",
+        "15,6%",
+        "8,0%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>0</td><td class=\"eq\">=</td><td>−50 + 12/(1 + IRR) + … + 10/(1 + IRR)⁵</td></tr><tr><td>IRR</td><td class=\"eq\">=</td><td>12,6%</td></tr></table></div><p>Á prófi: NPV við 9% er jákvætt (4,66), svo IRR er yfir 9%. Prófaðu valkostina: NPV við 12,6% er um 0.</p>IRR > WACC ⇔ NPV > 0.",
+      "case": "K1"
+    },
+    {
+      "id": "K1-7",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 7",
+      "q": "Hver er endurgreiðslutími verkefnisins?",
+      "type": "mc",
+      "o": [
+        "3,33 ár",
+        "4,00 ár",
+        "3,00 ár",
+        "2,78 ár"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Uppsafnað eftir ár 3</td><td class=\"eq\">=</td><td>12 + 15 + 18</td><td class=\"eq\">=</td><td>45 m.kr.</td></tr><tr><td>Vantar</td><td class=\"eq\">=</td><td>5 af 15 á ári 4</td><td class=\"eq\">=</td><td>0,33 ár</td></tr><tr><td>Endurgreiðslutími</td><td class=\"eq\">=</td><td>3 + 5/15</td><td class=\"eq\">=</td><td>3,33 ár</td></tr></table></div>Notar ónúvirt flæði og hunsar allt eftir endurgreiðslu.",
+      "case": "K1"
+    },
+    {
+      "id": "K1-8",
+      "topic": "F9",
+      "level": 3,
+      "source": "new",
+      "src": "Fjörður hf., spurning 8",
+      "q": "Hver er breytt innri ávöxtun (MIRR) verkefnisins, ef innflæði er endurfjárfest á WACC?",
+      "type": "mc",
+      "o": [
+        "11,0%",
+        "12,6%",
+        "68,2%",
+        "9,0%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>TV</td><td class=\"eq\">=</td><td>12·1,09⁴ + 15·1,09³ + 18·1,09² + 15·1,09 + 10</td><td class=\"eq\">=</td><td>84,10 m.kr.</td></tr><tr><td>MIRR</td><td class=\"eq\">=</td><td>(84,10 / 50)<sup>1/5</sup> − 1</td><td class=\"eq\">=</td><td>11,0%</td></tr></table></div>MIRR liggur alltaf á milli WACC og IRR þegar IRR > WACC, því innflæðið ávaxtast aðeins á WACC.<ul class=\"traps\"><li><b>68,2%</b> er heildarávöxtun yfir 5 ár, ekki á ári.</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-9",
+      "topic": "F10",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 9",
+      "q": "Hver er ógíruð beta Fjarðar?",
+      "type": "mc",
+      "o": [
+        "0,815",
+        "0,750",
+        "0,947",
+        "1,917"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>D/E</td><td class=\"eq\">=</td><td>40 / 60</td><td class=\"eq\">=</td><td>0,667</td></tr><tr><td>β<sub>Ó</sub></td><td class=\"eq\">=</td><td>β<sub>G</sub> / [1 + (1 − T) · D/E]</td><td class=\"eq\">=</td><td>1,25 / [1 + 0,8 · 0,667]</td><td class=\"eq\">=</td><td>0,815</td></tr></table></div><ul class=\"traps\"><li><b>0,750</b> gleymir skattinum.</li><li><b>0,947</b> notar D/V = 0,40 í stað D/E.</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-10",
+      "topic": "F10",
+      "level": 3,
+      "source": "new",
+      "src": "Fjörður hf., spurning 10",
+      "q": "Fjörður hækkar skuldahlutfallið í 60% (40% eigið fé) án þess að reksturinn breytist. Hver verður ný ávöxtunarkrafa eigin fjár?",
+      "type": "mc",
+      "o": [
+        "14,26%",
+        "11,00%",
+        "15,73%",
+        "8,39%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>β<sub>Ó</sub></td><td class=\"eq\">=</td><td>0,8152</td></tr><tr><td>Nýtt D/E</td><td class=\"eq\">=</td><td>60 / 40</td><td class=\"eq\">=</td><td>1,5</td></tr><tr><td>β<sub>G</sub></td><td class=\"eq\">=</td><td>0,8152 · [1 + 0,8 · 1,5]</td><td class=\"eq\">=</td><td>1,793</td></tr><tr><td>k<sub>e</sub></td><td class=\"eq\">=</td><td>3,5% + 1,793 · 6%</td><td class=\"eq\">=</td><td>14,26%</td></tr></table></div>Tvö skref: afgíra með gamla D/E, gíra aftur með nýja.<ul class=\"traps\"><li><b>8,39%</b> er krafan án skulda (ógíruð).</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-11",
+      "topic": "F10",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 11",
+      "q": "Vaxtaberandi skuldir Fjarðar eru 200 m.kr. Hver er árlegur skattaskjöldur vaxtanna?",
+      "type": "mc",
+      "o": [
+        "3,0 m.kr.",
+        "15,0 m.kr.",
+        "40,0 m.kr.",
+        "12,0 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Vaxtagjöld</td><td class=\"eq\">=</td><td>200 · 7,5%</td><td class=\"eq\">=</td><td>15,0 m.kr.</td></tr><tr><td>Skattaskjöldur</td><td class=\"eq\">=</td><td>15,0 · 20%</td><td class=\"eq\">=</td><td>3,0 m.kr.</td></tr></table></div><ul class=\"traps\"><li><b>12,0</b> eru vaxtagjöldin eftir skatt, ekki skjöldurinn.</li></ul>",
+      "case": "K1"
+    },
+    {
+      "id": "K1-12",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Fjörður hf., spurning 12",
+      "q": "Fjörður getur aðeins ráðist í annað af tveimur verkefnum (ósamrýmanleg). Hitt verkefnið hefur IRR 18% og NPV 3 m.kr. við WACC. Hvort á að velja?",
+      "type": "mc",
+      "o": [
+        "Framleiðslulínuna, því NPV hennar (4,66 m.kr.) er hærra",
+        "Hitt verkefnið, því IRR þess (18%) er hærri",
+        "Bæði, því bæði hafa NPV > 0",
+        "Hvorugt, því IRR framleiðslulínunnar er undir 18%"
+      ],
+      "a": 0,
+      "e": "Ósamrýmanleg verkefni: veljið hæsta NPV, því það mælir virðisaukningu hluthafa í krónum. IRR segir til um hlutfall, ekki stærð. Óháð verkefni: öll með NPV > 0.",
+      "case": "K1"
+    },
+    {
+      "id": "K2-1",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 1",
+      "q": "Hverjar eru verðbólguvæntingar markaðarins til næstu 5 ára?",
+      "type": "mc",
+      "o": [
+        "3,80%",
+        "3,71%",
+        "3,50%",
+        "3,90%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>π<sup>e</sup><sub>5</sub></td><td class=\"eq\">=</td><td>RIKB 5 ára − RIKS 5 ára</td><td class=\"eq\">=</td><td>6,2 − 2,4</td><td class=\"eq\">=</td><td>3,80%</td></tr></table></div>Sérvenja námskeiðsins: verðbólguvæntingar úr RIKB og RIKS með einföldum frádrætti. Spá Seðlabankans er aðeins til 12 mánaða.",
+      "case": "K2"
+    },
+    {
+      "id": "K2-2",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 2",
+      "q": "Hverjir eru innbyggðir 1 árs framvirkir vextir frá ári 1 til árs 2?",
+      "type": "mc",
+      "o": [
+        "6,20%",
+        "6,80%",
+        "6,60%",
+        "7,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>f<sub>1,2</sub></td><td class=\"eq\">=</td><td>1,066² / 1,07 − 1</td><td class=\"eq\">=</td><td>6,20%</td></tr></table></div><ul class=\"traps\"><li><b>6,80%</b> er einfalt meðaltal 1 og 2 ára vaxta, ekki framvirkir vextir.</li></ul>",
+      "case": "K2"
+    },
+    {
+      "id": "K2-3",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 3",
+      "q": "Krafan lækkar frá 1 ári (7,0%) til 5 ára (6,2%). Hvað segir væntingakenningin um það?",
+      "type": "mc",
+      "o": [
+        "Markaðurinn væntir þess að skammtímavextir lækki, t.d. að Seðlabankinn lækki stýrivexti",
+        "Fjárfestar krefjast lægra álags fyrir löng bréf en stutt",
+        "Lífeyrissjóðir kaupa aðeins stutt bréf",
+        "Verðbólga verður hærri eftir 5 ár en næsta árið"
+      ],
+      "a": 0,
+      "e": "Væntingakenningin: langir vextir endurspegla vænta skammtímavexti. Niðurhallandi stuttur endi = væntingar um lægri vexti, oft fyrirboði hægari hagvaxtar.",
+      "case": "K2"
+    },
+    {
+      "id": "K2-4",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 4",
+      "q": "Hvert er gjaldþrotaálag (DRP) Hraunsbréfsins?",
+      "type": "mc",
+      "o": [
+        "1,20%",
+        "1,70%",
+        "0,90%",
+        "5,50%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>DRP</td><td class=\"eq\">=</td><td>krafa Hrauns − krafa ríkisbréfs (sami líftími) − LP</td><td class=\"eq\">=</td><td>7,9 − 6,2 − 0,5</td><td class=\"eq\">=</td><td>1,20%</td></tr></table></div><ul class=\"traps\"><li><b>1,70%</b> gleymir seljanleikaálaginu.</li><li><b>0,90%</b> notar 10 ára ríkisbréfið.</li><li><b>5,50%</b> notar verðtryggða bréfið.</li></ul>",
+      "case": "K2"
+    },
+    {
+      "id": "K2-5",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 5",
+      "q": "Hvert er verð Hraunsbréfsins?",
+      "type": "mc",
+      "o": [
+        "100,40",
+        "100,00",
+        "107,54",
+        "98,42"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>8 · [1 − 1,079<sup>−5</sup>] / 0,079 + 100 / 1,079<sup>5</sup></td><td class=\"eq\">=</td><td>100,40</td></tr></table></div><ul class=\"traps\"><li><b>107,54</b> núvirðir með kröfu ríkisbréfsins; áhættuálögin eiga heima í kröfunni.</li></ul>",
+      "case": "K2"
+    },
+    {
+      "id": "K2-6",
+      "topic": "F5",
+      "level": 1,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 6",
+      "q": "Selst Hraunsbréfið yfir, á eða undir pari?",
+      "type": "mc",
+      "o": [
+        "Yfir pari, því nafnvextirnir (8%) eru hærri en krafan (7,9%)",
+        "Á pari, því bréfið er nýútgefið",
+        "Undir pari, því bréfið ber gjaldþrotaáhættu",
+        "Undir pari, því krafan er yfir verðbólgunni"
+      ],
+      "a": 0,
+      "e": "Nafnvextir > krafa → yfir pari; nafnvextir = krafa → á pari; nafnvextir < krafa → undir pari.",
+      "case": "K2"
+    },
+    {
+      "id": "K2-7",
+      "topic": "F5",
+      "level": 3,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 7",
+      "q": "Ef Hraun greiddi 4 kr. í vexti á hálfs árs fresti í stað 8 kr. einu sinni á ári (sama krafa, 7,9%), hvert væri verð bréfsins samkvæmt íslensku leiðinni?",
+      "type": "mc",
+      "o": [
+        "101,02",
+        "100,40",
+        "100,41",
+        "102,52"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>4/1,079<sup>0,5</sup> + 4/1,079<sup>1</sup> + … + 104/1,079<sup>5</sup></td><td class=\"eq\">=</td><td>101,02</td></tr></table></div><p>Íslenska leiðin: hver greiðsla núvirt með árlegu kröfunni í brotnu veldi. Bandaríska leiðin (3,95% á hálfu ári, 10 tímabil) gæfi 100,41.</p><ul class=\"traps\"><li><b>100,41</b> er bandaríska leiðin; hún á aðeins við ef beðið er um hana.</li></ul>",
+      "case": "K2"
+    },
+    {
+      "id": "K2-8",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 8",
+      "q": "Á bandarískum markaði er krafa bréfs með greiðslum tvisvar á ári gefin upp sem 7,9% (bond equivalent yield). Hverjir eru samsvarandi virkir ársvextir (EAY)?",
+      "type": "mc",
+      "o": [
+        "8,06%",
+        "7,90%",
+        "7,75%",
+        "15,80%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EAY</td><td class=\"eq\">=</td><td>(1 + 0,079/2)² − 1</td><td class=\"eq\">=</td><td>8,06%</td></tr></table></div>EAY-brúin tengir bandarísku leiðina við árlega vaxtavexti.",
+      "case": "K2"
+    },
+    {
+      "id": "K2-9",
+      "topic": "F5",
+      "level": 3,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 9",
+      "q": "Krafan á Hraunsbréfið hækkar úr 7,9% í 8,9%. Hver er hlutfallsleg breyting á verði bréfsins (ein greiðsla á ári)?",
+      "type": "mc",
+      "o": [
+        "−3,89%",
+        "−1,00%",
+        "3,89%",
+        "−10,13%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Verð við 7,9%</td><td class=\"eq\">=</td><td>100,40</td></tr><tr><td>Verð við 8,9%</td><td class=\"eq\">=</td><td>96,49</td></tr><tr><td>Breyting</td><td class=\"eq\">=</td><td>96,49 / 100,40 − 1</td><td class=\"eq\">=</td><td>−3,89%</td></tr></table></div>Verð og krafa hreyfast alltaf í öfuga átt; 5 ára bréf lækkar um nær 4% við 1 prósentustigs hækkun.",
+      "case": "K2"
+    },
+    {
+      "id": "K2-10",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 10",
+      "q": "Hverjir eru væntir raunvextir á 1 árs innláni með sömu vöxtum og 1 árs ríkisbréfið, miðað við spá Seðlabankans?",
+      "type": "mc",
+      "o": [
+        "3,38%",
+        "3,50%",
+        "10,75%",
+        "7,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>r</td><td class=\"eq\">=</td><td>1,07 / 1,035 − 1</td><td class=\"eq\">=</td><td>3,38%</td></tr></table></div><ul class=\"traps\"><li><b>3,50%</b> er nálgunin 7,0 − 3,5. Sérvenja námskeiðsins: raunvextir af innláni með nákvæmri Fisher.</li></ul>",
+      "case": "K2"
+    },
+    {
+      "id": "K2-11",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 11",
+      "q": "Hvert eftirfarandi bréfa ber mesta vaxtaáhættu?",
+      "type": "mc",
+      "o": [
+        "10 ára núllvaxtabréf",
+        "10 ára RIKB með 6,5% nafnvöxtum",
+        "Hraunsbréfið (5 ár, 8% nafnvextir)",
+        "1 árs ríkisvíxill"
+      ],
+      "a": 0,
+      "e": "Vaxtanæmni eykst með lengri líftíma og lægri nafnvöxtum. Núllvaxtabréfið hefur allt sitt virði bundið í einni greiðslu eftir 10 ár.",
+      "case": "K2"
+    },
+    {
+      "id": "K2-12",
+      "topic": "F3",
+      "level": 1,
+      "source": "new",
+      "src": "Skuldabréfamarkaðurinn, spurning 12",
+      "q": "10 ára krafan (6,5%) er hærri en 5 ára krafan (6,2%), þótt verðbólguvæntingar til 5 og 10 ára séu nánast þær sömu. Hvaða kenning um vaxtarófið skýrir það best?",
+      "type": "mc",
+      "o": [
+        "Seljanleikakenningin: fjárfestar krefjast álags fyrir lengri bréf",
+        "Væntingakenningin: markaðurinn væntir hærri verðbólgu eftir 5 ár",
+        "Kenningin um aðskilda markaði: bankar kaupa aðeins löng bréf",
+        "Engin: vaxtaróf á alltaf að vera flatt"
+      ],
+      "a": 0,
+      "e": "Seljanleikakenningin: lengri bréf bera meiri vaxtaáhættu og minni seljanleika, svo rófið hallar almennt upp. Allar þrjár kenningarnar geta átt við samtímis.",
+      "case": "K2"
+    },
+    {
+      "id": "K3-1",
+      "topic": "F7",
+      "level": 1,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 1",
+      "q": "Hver er ávöxtunarkrafa á hlutabréf Jökuls samkvæmt CAPM?",
+      "type": "mc",
+      "o": [
+        "11,2%",
+        "16,0%",
+        "12,0%",
+        "10,0%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R)</td><td class=\"eq\">=</td><td>4% + 1,2 · (10% − 4%)</td><td class=\"eq\">=</td><td>11,2%</td></tr></table></div><ul class=\"traps\"><li><b>16,0%</b> notar markaðsávöxtunina sem áhættuálag; álagið er E(R<sub>m</sub>) − RFR.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-2",
+      "topic": "F5",
+      "level": 3,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 2",
+      "q": "Hvert er innra virði hlutar í Jökli samkvæmt tveggja þrepa arðgreiðslulíkani?",
+      "type": "mc",
+      "o": [
+        "64,41 kr.",
+        "69,91 kr.",
+        "57,78 kr.",
+        "62,23 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>D<sub>1</sub>, D<sub>2</sub></td><td class=\"eq\">=</td><td>4,40; 4,84</td></tr><tr><td>D<sub>3</sub></td><td class=\"eq\">=</td><td>4,84 · 1,04</td><td class=\"eq\">=</td><td>5,0336</td></tr><tr><td>P<sub>2</sub></td><td class=\"eq\">=</td><td>D<sub>3</sub> / (11,2% − 4%)</td><td class=\"eq\">=</td><td>69,91</td></tr><tr><td>P<sub>0</sub></td><td class=\"eq\">=</td><td>4,40/1,112 + (4,84 + 69,91)/1,112²</td><td class=\"eq\">=</td><td>64,41 kr.</td></tr></table></div><ul class=\"traps\"><li><b>69,91 kr.</b> er P<sub>2</sub> ónúvirt.</li><li><b>62,23 kr.</b> byggir P<sub>2</sub> á D<sub>2</sub> í stað D<sub>3</sub>.</li><li><b>57,78 kr.</b> er Gordon með 4% vexti frá byrjun.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-3",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 3",
+      "q": "Hvað segir verðmatið um gengi Jökuls í Kauphöllinni (60 kr.)?",
+      "type": "mc",
+      "o": [
+        "Bréfið er vanmetið: innra virði er hærra en gengið, svo kaupa",
+        "Bréfið er ofmetið: innra virði er lægra en gengið, svo selja",
+        "Bréfið er rétt verðlagt",
+        "Ekki er hægt að bera innra virði saman við gengi"
+      ],
+      "a": 0,
+      "e": "Innra virði (64,41 kr.) > markaðsverð (60 kr.) → vanmetið. Á skilvirkum markaði myndi gengið hækka þar til munurinn hverfur, nema markaðurinn noti aðrar forsendur.",
+      "case": "K3"
+    },
+    {
+      "id": "K3-4",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 4",
+      "q": "Hver var ávöxtun hluthafa í Jökli síðasta árið?",
+      "type": "mc",
+      "o": [
+        "23,08%",
+        "15,38%",
+        "20,00%",
+        "7,69%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>R</td><td class=\"eq\">=</td><td>(P<sub>1</sub> − P<sub>0</sub> + D) / P<sub>0</sub></td><td class=\"eq\">=</td><td>(60 − 52 + 4) / 52</td><td class=\"eq\">=</td><td>23,08%</td></tr></table></div><ul class=\"traps\"><li><b>15,38%</b> gleymir arðinum.</li><li><b>20,00%</b> deilir með verðinu í lok tímabils.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-5",
+      "topic": "F5",
+      "level": 1,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 5",
+      "q": "Hvert er V/H-hlutfall (P/E) Jökuls?",
+      "type": "mc",
+      "o": [
+        "7,5",
+        "15,0",
+        "6,5",
+        "0,13"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>V/H</td><td class=\"eq\">=</td><td>gengi / hagnaður á hlut</td><td class=\"eq\">=</td><td>60 / 8</td><td class=\"eq\">=</td><td>7,5</td></tr></table></div><ul class=\"traps\"><li><b>15,0</b> deilir með arðinum (60 / 4).</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-6",
+      "topic": "F5",
+      "level": 1,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 6",
+      "q": "Hver er arðgreiðsluávöxtun Jökuls miðað við síðasta arð og núverandi gengi?",
+      "type": "mc",
+      "o": [
+        "6,67%",
+        "7,69%",
+        "50,00%",
+        "7,33%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Arðgreiðsluávöxtun</td><td class=\"eq\">=</td><td>arður / markaðsverð</td><td class=\"eq\">=</td><td>4 / 60</td><td class=\"eq\">=</td><td>6,67%</td></tr></table></div><ul class=\"traps\"><li><b>50,00%</b> er útborgunarhlutfallið (arður / hagnaður = 4 / 8).</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-7",
+      "topic": "F5",
+      "level": 3,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 7",
+      "q": "Hvaða fasta vöxt arðs til eilífðar (Gordon) verðleggur markaðurinn inn, miðað við gengið 60 kr. og 11,2% ávöxtunarkröfu?",
+      "type": "mc",
+      "o": [
+        "4,25%",
+        "4,53%",
+        "4,00%",
+        "6,67%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>60</td><td class=\"eq\">=</td><td>4 · (1 + g) / (0,112 − g)</td></tr><tr><td>g</td><td class=\"eq\">=</td><td>(60 · 0,112 − 4) / (60 + 4)</td><td class=\"eq\">=</td><td>4,25%</td></tr></table></div><ul class=\"traps\"><li><b>4,53%</b> notar D<sub>0</sub> sem D<sub>1</sub>: g = r − D/P á aðeins við þegar arður næsta árs er gefinn.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-8",
+      "topic": "F7",
+      "level": 1,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 8",
+      "q": "Hver er vænt ávöxtun Jökuls samkvæmt sviðsmyndunum?",
+      "type": "mc",
+      "o": [
+        "10,5%",
+        "10,0%",
+        "12,0%",
+        "11,2%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R)</td><td class=\"eq\">=</td><td>0,25 · (−12) + 0,50 · 12 + 0,25 · 30</td><td class=\"eq\">=</td><td>−3 + 6 + 7,5</td><td class=\"eq\">=</td><td>10,5%</td></tr></table></div><ul class=\"traps\"><li><b>10,0%</b> er einfalt meðaltal án líkinda.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-9",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 9",
+      "q": "Hvert er staðalfrávik ávöxtunar Jökuls samkvæmt sviðsmyndunum?",
+      "type": "mc",
+      "o": [
+        "14,92%",
+        "222,75",
+        "21,07%",
+        "18,25%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>σ²</td><td class=\"eq\">=</td><td>0,25 · (−22,5)² + 0,50 · 1,5² + 0,25 · 19,5²</td><td class=\"eq\">=</td><td>222,75</td></tr><tr><td>σ</td><td class=\"eq\">=</td><td>√222,75</td><td class=\"eq\">=</td><td>14,92%</td></tr></table></div><ul class=\"traps\"><li><b>222,75</b> er dreifnin, ekki staðalfrávikið.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-10",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 10",
+      "q": "Hver er fráviksstuðull (CV) Jökuls samkvæmt sviðsmyndunum?",
+      "type": "mc",
+      "o": [
+        "1,42",
+        "0,70",
+        "21,21",
+        "1,33"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>CV</td><td class=\"eq\">=</td><td>σ / E(R)</td><td class=\"eq\">=</td><td>14,92 / 10,5</td><td class=\"eq\">=</td><td>1,42</td></tr></table></div>Áhætta á hverja einingu ávöxtunar: lægra er betra.",
+      "case": "K3"
+    },
+    {
+      "id": "K3-11",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 11",
+      "q": "Fjárfestir setur 60% í Jökul og 40% í skuldabréfasjóðinn. Hver er vænt ávöxtun safnsins (sviðsmyndirnar fyrir Jökul)?",
+      "type": "mc",
+      "o": [
+        "8,30%",
+        "7,75%",
+        "8,72%",
+        "7,20%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R<sub>p</sub>)</td><td class=\"eq\">=</td><td>0,6 · 10,5 + 0,4 · 5</td><td class=\"eq\">=</td><td>8,30%</td></tr></table></div>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-12",
+      "topic": "F7",
+      "level": 3,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 12",
+      "q": "Hvert er staðalfrávik safnsins (60% Jökull, 40% skuldabréfasjóður)?",
+      "type": "mc",
+      "o": [
+        "9,41%",
+        "10,55%",
+        "9,10%",
+        "8,30%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>σ<sub>p</sub>²</td><td class=\"eq\">=</td><td>0,6² · 222,75 + 0,4² · 4² + 2 · 0,6 · 0,4 · 0,2 · 14,92 · 4</td><td class=\"eq\">=</td><td>88,48</td></tr><tr><td>σ<sub>p</sub></td><td class=\"eq\">=</td><td>9,41%</td></tr></table></div><ul class=\"traps\"><li><b>10,55%</b> er vegið meðaltal staðalfrávikanna, sem á aðeins við ef fylgnin er 1.</li><li><b>9,10%</b> sleppir fylgniliðnum.</li></ul>",
+      "case": "K3"
+    },
+    {
+      "id": "K3-13",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Jökull hf. og eignasafnið, spurning 13",
+      "q": "Hver er beta safnsins (60% Jökull, 40% skuldabréfasjóður)?",
+      "type": "mc",
+      "o": [
+        "0,80",
+        "0,70",
+        "1,40",
+        "0,72"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>β<sub>p</sub></td><td class=\"eq\">=</td><td>Σ w<sub>i</sub>β<sub>i</sub></td><td class=\"eq\">=</td><td>0,6 · 1,2 + 0,4 · 0,2</td><td class=\"eq\">=</td><td>0,80</td></tr></table></div>Beta safns er vegið meðaltal, ólíkt staðalfrávikinu.",
+      "case": "K3"
+    }
+  ],
+  "cases": {
+    "K1": {
+      "title": "Fjörður hf.",
+      "html": "<p>Fjörður hf. íhugar nýja framleiðslulínu. Hún kostar 50 m.kr. í dag og skilar eftirfarandi sjóðstreymi eftir skatt:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>m.kr.</th><td class=\"mono\">−50</td><td class=\"mono\">12</td><td class=\"mono\">15</td><td class=\"mono\">18</td><td class=\"mono\">15</td><td class=\"mono\">10</td></tr></tbody></table></div>\n<p>Fjármagnsskipan Fjarðar á markaðsvirði er 40% vaxtaberandi skuldir og 60% eigið fé. Ávöxtunarkrafa skulda fyrir skatt er 7,5% og tekjuskattur 20%. Áhættulausir vextir eru 3,5%, áhættuálag markaðarins 6% og beta hlutabréfa Fjarðar (gíruð) 1,25. Verkefnið hefur sömu áhættu og fyrirtækið í heild.</p>"
+    },
+    "K2": {
+      "title": "Skuldabréfamarkaðurinn",
+      "html": "<p>Í dag er ávöxtunarkrafa ríkisbréfa eftirfarandi:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Líftími</th><th>Óverðtryggt (RIKB)</th><th>Verðtryggt (RIKS)</th></tr></thead><tbody><tr><th>1 ár</th><td class=\"mono\">7,0%</td><td class=\"mono\">–</td></tr><tr><th>2 ár</th><td class=\"mono\">6,6%</td><td class=\"mono\">–</td></tr><tr><th>5 ár</th><td class=\"mono\">6,2%</td><td class=\"mono\">2,4%</td></tr><tr><th>10 ár</th><td class=\"mono\">6,5%</td><td class=\"mono\">2,6%</td></tr></tbody></table></div>\n<p>Hraun hf. hefur gefið út óverðtryggt skuldabréf til 5 ára, nafnverð 100, með 8% árlegum nafnvöxtum (ein greiðsla á ári). Ávöxtunarkrafa markaðarins á bréfið er 7,9%, þar af er seljanleikaálag 0,5%. Seðlabankinn spáir 3,5% verðbólgu næstu 12 mánuði.</p>\n<p>Nema annað sé tekið fram gilda sérvenjur námskeiðsins: árlegir vaxtavextir og íslenska leiðin.</p>"
+    },
+    "K3": {
+      "title": "Jökull hf. og eignasafnið",
+      "html": "<p>Jökull hf. greiddi nýlega 4,00 kr. í arð á hlut. Greiningaraðilar vænta 10% vaxtar arðs næstu tvö árin og 4% árlegs vaxtar eftir það til frambúðar. Beta Jökuls er 1,2, áhættulausir vextir 4% og vænt ávöxtun markaðarins 10%.</p>\n<p>Gengi Jökuls í Kauphöllinni er 60 kr. á hlut. Fyrir ári var það 52 kr. og arðurinn (4 kr.) var greiddur á árinu. Hagnaður á hlut síðustu 12 mánuði var 8 kr.</p>\n<p>Sviðsmyndir fyrir ávöxtun Jökuls næsta árið:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Sviðsmynd</th><th>Líkur</th><th>Ávöxtun</th></tr></thead><tbody><tr><th>Samdráttur</th><td class=\"mono\">0,25</td><td class=\"mono\">−12%</td></tr><tr><th>Venjulegt árferði</th><td class=\"mono\">0,50</td><td class=\"mono\">12%</td></tr><tr><th>Uppsveifla</th><td class=\"mono\">0,25</td><td class=\"mono\">30%</td></tr></tbody></table></div>\n<p>Skuldabréfasjóður: vænt ávöxtun 5%, staðalfrávik 4% og beta 0,2. Fylgni milli Jökuls og sjóðsins er 0,2.</p>"
+    }
   }
 };
 

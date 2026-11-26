@@ -537,6 +537,7 @@ Orri uppfærði allar fimm gömlu síðurnar fyrir lokaprófin og bað um að ve
 | `gens` | `n` | 103, 107 (*Reikningapróf* 15) |
 | `blueprint` | `sections: [{topics, weight}]` eða `[{ids, weight}]`, `minPoints`, `gensOnly?` | 101 (*Blandað*, *Rafalapróf*: 7 hlutar, 100 stig), 108 (*Blandað lokapróf*: 15 sæti, hvert með sama dæmi úr fjórum gömlum prófum) |
 | `levels` | `mixes`, `lengths`, `defaultLength`, `explain`, `stepCapL3`, `points`, `rShare?` | 106, 108 |
+| `parts` | `cases` (fjöldi hluta), `quota`, `types?` | 106 (*Eins og lokaprófið*: tveir heilir hlutar í röð, síðan 21 sjálfstæður kross) |
 
 Samsetning, fjöldi og tími hvers prófsniðs eru lesin með því að keyra `buildExam()` gömlu síðunnar í útdrættinum; `tests/exam.test.js` ber hvert snið saman við hana.
 
@@ -664,3 +665,23 @@ Fjögur gömul próf voru birt: lokapróf des. 2024 og des. 2025 og endurtökupr
 | `examInfo`, Blaðið | Sniðið er ekki lengur óstaðfest; nýr kafli fremst á Blaðinu (`hag108g-P`) með sætunum 15, vægi eftir fyrirlestrum og gildrum úr prófunum. |
 
 Tölurnar í lausnunum voru staðfestar í R. `tests/extract.test.js` ber fagið saman við gömlu síðuna að frádregnum þessum viðbótum; `tests/hag108g-old.test.js` prófar viðbæturnar.
+
+## HAG106G fyrir lokaprófið og viðbætur í HAG108G (26. nóv. 2026)
+
+Úr fyrirlestri 12: lokapróf HAG106G 9. des. er krossapróf í Inspera, 40–50 krossar í þremur hlutum. Hlutar 1 og 2 byrja á
+sameiginlegum upplýsingum og síðan koma 10–15 spurningar sem byggja á þeim. Til að æfa það bættust við tvö svið:
+
+| Svið | Merking |
+| --- | --- |
+| `Course.cases` | `{K1: {title, html}}`: upplýsingar hluta. `caseHTML()` í `views/itemmeta.js` sýnir þær ofan við spurninguna í æfingu og prófi (lokanlegur kassi; lokaður í yfirferð). |
+| `Item.case` | lykill í `cases`. Spurningar hluta eru í röð í `items`; `parts` dregur þær allar saman. `levels` og `quota` taka þær ekki stakar. |
+| `pick.by: 'parts'` | `cases` heilir hlutar (þeir sem minnst hafa sést fyrst) og síðan `quota` úr spurningum utan hluta; `types: ['mc']` heldur hluta 3 við krossa. |
+
+`src/courses/updates/hag106g.js`: Lokapróf 2020 (43 spurningar, 50 krossar eftir klofningu liða), miðannarprófið 6. okt. 2026
+(29 krossar), hlutarnir K1–K3 (37 spurningar; tölurnar reiknaðar í skránni) og prófsniðin *Eins og lokaprófið*, *Lokapróf 2020*,
+*Miðannarprófið* og *Reikningapróf*. Prófdagurinn er í `config.js`; klukkan er óstaðfest.
+
+Viðbótarrafalar (föll, svo þeir fara ekki í gagnaskrána): `src/courses/gens/<fag>.js` flytur út `GENS` á sniði vefsins og
+`EXTRA_GENS` í `scripts/extract-legacy.js` lætur fagskrána flytja þá inn. HAG108G: `g-pdf4` og `g-joint8` búa til dæmi 4 og 8
+með nýjum tölum (nákvæm brot). Sæti í `blueprint` og `fixed` mega vísa í rafal á stigi, t.d. `'g-pdf4@2'`. HAG108G fékk líka
+áætlun 26. nóv. – 1. des. (`plan` í uppfærsluskránni; `title` má nú koma þaðan).
