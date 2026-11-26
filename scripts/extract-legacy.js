@@ -186,8 +186,17 @@ function applyUpdates(id, course) {
   }
   if (u.topicNoun) out.topicNoun = u.topicNoun;
   if (u.sourceLabels) out.sourceLabels = { ...out.sourceLabels, ...u.sourceLabels };
-  if (u.sheetSections) out.sheet = { ...course.sheet, sections: [...u.sheetSections.prepend, ...course.sheet.sections] };
+  if (u.sheetSections) {
+    const S = u.sheetSections;
+    // `replace`: kafla skipt út eftir auðkenni; `after`: nýir kaflar settir á eftir tilteknum kafla
+    for (const id of Object.keys(S.replace || {})) must(course.sheet.sections.some(s => s.id === id), `kafli ${id} á Blaðinu`);
+    for (const a of S.after || []) must(course.sheet.sections.some(s => s.id === a.after), `kafli ${a.after} á Blaðinu`);
+    const sections = course.sheet.sections.flatMap(s => [S.replace && S.replace[s.id] ? { ...s, ...S.replace[s.id] } : s, ...(S.after || []).filter(a => a.after === s.id).map(a => a.section)]);
+    out.sheet = { ...course.sheet, sections: [...(S.prepend || []), ...sections] };
+  }
   for (const r of u.replace || []) {
+    // `in: 'head'`: aðeins í inngangi Blaðsins; annars bæði í prófupplýsingum og neðst á Blaðinu
+    if (r.in === 'head') { must(out.sheet.head.includes(r.from), `„${r.from}“ í inngangi Blaðsins`); out.sheet = { ...out.sheet, head: out.sheet.head.replace(r.from, r.to) }; continue; }
     must(out.examInfo.callout.includes(r.from) && out.sheet.foot.includes(r.from), `„${r.from}“ í prófupplýsingum og á Blaðinu`);
     out.examInfo = { ...out.examInfo, callout: out.examInfo.callout.replace(r.from, r.to) };
     out.sheet = { ...out.sheet, foot: out.sheet.foot.replace(r.from, r.to) };
@@ -288,12 +297,12 @@ export function extract(id) {
 export function courseModule(id, meta, course) {
   return `// Búið til af scripts/extract-legacy.js úr legacy/${meta.file}. Ekki breyta í höndunum.
 import * as L from './legacy/${id}.js';
-import adapt from './adapters/${meta.engine}.js';${EXTRA_GENS.includes(id) ? `\nimport { GENS } from './gens/${id}.js';` : ''}
+import adapt from './adapters/${meta.engine}.js';${EXTRA_GENS.includes(id) ? `\nimport { GENS, WRAPS } from './gens/${id}.js';` : ''}
 
 export const meta = ${JSON.stringify(course, null, 2)};
 
 /** @type {import('../schema.js').Course} */
-export default adapt(meta, L${EXTRA_GENS.includes(id) ? ', GENS' : ''});
+export default adapt(meta, L${EXTRA_GENS.includes(id) ? ', [...GENS, ...WRAPS]' : ''});
 `;
 }
 

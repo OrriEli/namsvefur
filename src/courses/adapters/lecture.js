@@ -35,7 +35,13 @@ export default function adapt(meta, L, extraGens = []) {
     f: l => genBody(retry(() => g.f(l)))
   }));
   // viðbótarrafalar úr src/courses/gens/ (HAG108G: skrifleg dæmi 4 og 8 með nýjum tölum) eru þegar á sniði vefsins
-  gens.push(...extraGens.map(g => ({ ...g, topic: topicOf(g.id, g.topic) })));
+  // rafall með `wrap` kemur í stað samnefnds rafals úr gömlu síðunni og fær gamla f(lvl) til að byggja á
+  for (const x of extraGens.filter(g => g.wrap)) {
+    const i = gens.findIndex(g => g.id === x.id);
+    if (i < 0) throw new Error(`${meta.id}: wrap vísar í óþekktan rafal ${x.id}`);
+    gens[i] = { ...gens[i], f: x.wrap(gens[i].f) };
+  }
+  gens.push(...extraGens.filter(g => !g.wrap).map(g => ({ ...g, topic: topicOf(g.id, g.topic) })));
 
   const { extraItems = [], retopic, ...rest } = meta;   // dæmi úr src/courses/updates/ (HAG108G: gömlu prófin)
   const extra = extraItems.map(it => ({ ...it, topic: topicOf(it.id, it.topic) }));

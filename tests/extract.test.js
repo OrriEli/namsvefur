@@ -17,7 +17,14 @@ const SOURCE_OF = { old: 'old', new: 'new', blad: 'sheet', db: 'sheet', hv: 'she
 // Viðbætur úr src/courses/updates/ (atriði, rafalar úr src/courses/gens/ og nýir kaflar) eru ekki á gömlu síðunum.
 const added = id => new Set(((UPDATES[id] || {}).items || []).map(i => i.id));
 const addedGens = { hag108g: new Set(EXTRA108.map(g => g.id)) };
-describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(c.id).has(i.id)), gens: c.gens.filter(g => !(addedGens[c.id] || new Set()).has(g.id)), sheet: { ...c.sheet, sections: c.sheet.sections.filter(s => !((UPDATES[c.id] || {}).sheetSections || { prepend: [] }).prepend.some(p => p.id === s.id)) } }]))('%s', (id, c) => {
+const sheetU = id => (UPDATES[id] || {}).sheetSections || {};
+const addedSections = id => new Set([...(sheetU(id).prepend || []), ...(sheetU(id).after || []).map(a => a.section)].map(s => s.id));
+/** Kaflar sem breytingarnar skipta út (HAG108G: t- og χ²-töflur prófsins) eru settir eins inn í gömlu síðuna. */
+const swapSections = (id, html) => html.replace(/<section>[\s\S]*?<\/section>/g, sec => {
+  const n = (sec.match(/<span class="n">([^<]*)<\/span>/) || [])[1], r = (sheetU(id).replace || {})[`${id}-${n}`];
+  return r ? r.html : sec;
+});
+describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(c.id).has(i.id)), gens: c.gens.filter(g => !(addedGens[c.id] || new Set()).has(g.id)), sheet: { ...c.sheet, sections: c.sheet.sections.filter(s => !addedSections(c.id).has(s.id)) } }]))('%s', (id, c) => {
   const V = legacy(id).vars;
 
   it('fjöldi atriða, rafala, færslna og kafla = úttektin', () => {
@@ -79,7 +86,7 @@ describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(
 
   it('Blaðið sett saman = það sem gamla síðan teiknaði', () => {
     const html = `<div class="sheet">${c.sheet.head}${c.sheet.sections.map(s => s.html).join('')}${c.sheet.foot || ''}</div>`;
-    const old = (UPDATES[id] && UPDATES[id].replace || []).reduce((h, r) => h.replace(r.from, r.to), renderToHtml(legacy(id), 'renderSheet'));
+    const old = (UPDATES[id] && UPDATES[id].replace || []).reduce((h, r) => h.replace(r.from, r.to), swapSections(id, renderToHtml(legacy(id), 'renderSheet')));
     expect(squash(html)).toBe(squash(old));
   });
 

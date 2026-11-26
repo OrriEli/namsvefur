@@ -6,6 +6,7 @@
 // Stig 2: einföldustu fjölskyldurnar (eins og D24, J25, J26). Stig 3: summur og stærri rétthyrningar (eins og D24-8, D25).
 
 import { ltSafe } from '../html.js';
+import { fCrit, T_TABLE } from '../tables/sbe.js';
 
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
 /** Brot {n, d} í lægstu liðum, d > 0. */
@@ -193,8 +194,84 @@ function jointProduct(level) {
 /** „<“ í stærðfræði varið (sjá ../html.js). */
 const safe = f => l => { const o = f(l); return { ...o, q: ltSafe(o.q), steps: o.steps.map(s => ({ ...s, body: ltSafe(s.body) })) }; };
 
+// ---------- F-próf og t-próf eins og með töflunum á prófinu ----------
+// Gömlu rafalarnir g-ftest (stig 2) og g-ttest (stig 2) gáfu gagnrýnigildi sem eru ekki í töflunum sem fylgja
+// prófinu (2,5%-F-gildi, t með 31–59 frígráðum). Hér eru notaðar sömu töflur og á prófinu (../tables/sbe.js).
+
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const is = (v, k = 3) => v.toFixed(k).replace('.', ',');
+/** Sama í LaTeX: komman sem {,} svo KaTeX bæti ekki við bili. */
+const isL = (v, k = 3) => v.toFixed(k).replace('.', '{,}');
+
+/** F-próf á tveimur dreifnum með 5%- og 1%-F-töflunum: stærri dreifnin í teljara, tvíhliða 10% → 5%-tafla. */
+export function genFtest() {
+  const kind = pick(['two10', 'two02', 'one05', 'one01']);
+  const two = kind.startsWith('two'), tab = kind === 'two10' || kind === 'one05' ? 0.05 : 0.01;
+  const alpha = { two10: 0.10, two02: 0.02, one05: 0.05, one01: 0.01 }[kind];
+  // frígráður: oftast innan töflunnar, stundum ν₁ > 20 eða ν₂ utan raðanna til að æfa regluna
+  const nuBig = Math.random() < 0.2 ? ri(24, 35) : ri(4, 20), nuSmall = Math.random() < 0.2 ? ri(32, 55) : ri(5, 30);
+  const crit = fCrit(nuBig, nuSmall, tab);
+  for (let tries = 0; tries < 50; tries++) {
+    const sSmall = ri(5, 30) / 10, factor = pick([0.55, 0.7, 0.8, 0.88, 1.12, 1.25, 1.45, 1.8]);
+    const sBig = Math.round(Math.sqrt(crit.v * factor) * sSmall * 100) / 100;
+    const vBig = sBig * sBig, vSmall = sSmall * sSmall, Fv = vBig / vSmall;
+    if (Fv <= 1 || Math.abs(Fv / crit.v - 1) < 0.05) continue;
+    // hópurinn með stærri dreifnina er stundum nefndur fyrst, stundum seinna
+    const bigFirst = Math.random() < 0.5;
+    const G = bigFirst ? [['A', nuBig + 1, sBig], ['B', nuSmall + 1, sSmall]] : [['A', nuSmall + 1, sSmall], ['B', nuBig + 1, sBig]];
+    const big = bigFirst ? 'A' : 'B', small = bigFirst ? 'B' : 'A';
+    // einhliða: H₁ segir að A hafi meiri dreifni; ef A er minni hópurinn er H₀ aldrei hafnað
+    const oneWrongWay = !two && !bigFirst;
+    const rej = !oneWrongWay && Fv > crit.v;
+    const H1 = two ? '\\sigma_A^2 \\neq \\sigma_B^2' : '\\sigma_A^2 > \\sigma_B^2';
+    const q = `<p>Tvö óháð úrtök úr normaldreifðum þýðum:</p><div class="scroll"><table class="tt"><thead><tr><th></th><th>n</th><th>s</th></tr></thead><tbody>${G.map(g => `<tr><th>${g[0]}</th><td class="mono">${g[1]}</td><td class="mono">${is(g[2], 2)}</td></tr>`).join('')}</tbody></table></div><p>Prófið \\(H_0: \\sigma_A^2 ${two ? '=' : '\\le'} \\sigma_B^2\\) gegn \\(H_1: ${H1}\\) með α = ${is(alpha, 2)}. Notið F-töfluna (5% og 1%) eins og á prófinu.</p>`;
+    const cTxt = `F_{${crit.nu1},${crit.nu2};\\,${isL(tab, 2)}}=${isL(crit.v)}`;
+    const Fs = is(Fv, 3), cs = is(crit.v);
+    const ok = oneWrongWay ? `Ekki hafna H₀: s²_A < s²_B, svo gögnin benda í öfuga átt við H₁` : rej ? `Hafna H₀: F = ${Fs} > ${cs}` : `Ekki hafna H₀: F = ${Fs} ≤ ${cs}`;
+    const other = fCrit(nuBig, nuSmall, tab === 0.05 ? 0.01 : 0.05), swapped = fCrit(nuSmall, nuBig, tab), Fsd = sBig / sSmall;
+    const cand = [
+      oneWrongWay ? `Hafna H₀: F = ${Fs} > ${cs}` : rej ? `Ekki hafna H₀: F = ${Fs} ≤ ${cs}` : `Hafna H₀: F = ${Fs} > ${cs}`,
+      `${Fv > other.v ? 'Hafna' : 'Ekki hafna'} H₀: borið saman við ${is(other.v)} úr ${tab === 0.05 ? '1%' : '5%'}-töflunni`,
+      `${Fv > swapped.v ? 'Hafna' : 'Ekki hafna'} H₀: borið saman við F${swapped.nu1 === crit.nu2 ? '' : '≈'} með víxluðum frígráðum (${is(swapped.v)})`,
+      `${Fsd > crit.v ? 'Hafna' : 'Ekki hafna'} H₀: F = ${is(Fsd, 3)} (hlutfall staðalfrávika)`
+    ];
+    if (new Set([ok, ...cand]).size !== 5) continue;
+    const why = [
+      'Rangur samanburður við gagnrýnigildið.',
+      two ? `Tvíhliða α = ${is(alpha, 2)} skiptist í ${is(alpha / 2, 2)} í hvorum hala; efri halinn notar því ${tab === 0.05 ? '5' : '1'}%-töfluna.` : `Einhliða próf með α = ${is(alpha, 2)} notar ${tab === 0.05 ? '5' : '1'}%-töfluna beint.`,
+      `ν₁ er frígráður teljarans (dálkar) og ν₂ nefnarans (raðir). Hér er teljarinn hópur ${big} með ${nuBig} frígráður.`,
+      'F er hlutfall dreifna (s²), ekki staðalfrávika.'
+    ];
+    const tableNote = [nuBig > 20 ? `ν₁ = ${nuBig} er ekki í töflunni (dálkar 1–20): lesið í dálki 20, sem gefur aðeins hærra og því öruggt gildi.` : '', crit.nu2 !== nuSmall ? `ν₂ = ${nuSmall} er ekki röð í töflunni: næsta lægri röð er ${crit.nu2}.` : ''].filter(Boolean).join(' ');
+    const e = `<div class="calc">\\[F=\\frac{s_${big}^2}{s_${small}^2}=\\frac{${isL(sBig, 2)}^2}{${isL(sSmall, 2)}^2}=\\frac{${isL(vBig, 4)}}{${isL(vSmall, 4)}}=${isL(Fv, 3)}\\]</div>` +
+      `<p>Stærri dreifnin fer í teljarann, svo frígráðurnar eru (${nuBig}, ${nuSmall}). ${two ? `Tvíhliða próf með α = ${is(alpha, 2)}: ${is(alpha / 2, 2)} í efri halanum, svo ${tab === 0.05 ? '5' : '1'}%-taflan.` : `Einhliða próf með α = ${is(alpha, 2)}: ${tab === 0.05 ? '5' : '1'}%-taflan.`}${tableNote ? ' ' + tableNote : ''}</p>` +
+      `<div class="calc">\\[${cTxt}\\]</div>` +
+      `<p>${oneWrongWay ? `Hér er s²<sub>A</sub> &lt; s²<sub>B</sub>, en H₁ segir að A hafi meiri dreifni: gögnin styðja ekki H₁ og <b>H₀ er ekki hafnað</b>, hvað sem F-taflan segir.` : rej ? `<b>Hafna H₀</b>: ${Fs} &gt; ${cs}.` : `<b>Ekki hafna H₀</b>: ${Fs} ≤ ${cs}.`}</p>` +
+      '<p class="note"><b>Rangir kostir</b></p><ul>' + cand.map((c, i) => `<li><b>${c.split(':')[0]}</b> (${c.split(': ')[1] || ''}): ${why[i]}</li>`).join('') + '</ul>';
+    return { type: 'mc', q, o: [ok, ...cand], a: 0, e, x: Fv };
+  }
+  return genFtest();
+}
+
+const T_DF = new Set(T_TABLE.map(r => r[0]));
+/** Endurkeyrir gamla rafalinn þar til frígráðurnar í gefnu t-gildinu eru röð í t-töflunni (1–30, 40, 60, 100). */
+const tableDf = (base, levels) => l => {
+  let o;
+  for (let i = 0; i < 60; i++) {
+    o = base(l); if (!levels.includes(l)) return o;
+    const m = String(o.q).match(/t_\{(\d+),/); if (!m || T_DF.has(+m[1])) return o;
+  }
+  return o;
+};
+
 /** @type {import('../../schema.js').Generator[]} */
 export const GENS = [
   { id: 'g-pdf4', name: 'Dæmi 4: samfellt þéttleikafall', topic: 'L04', levels: [2, 3], f: safe(genPdf) },
   { id: 'g-joint8', name: 'Dæmi 8: samfellt f(x, y)', topic: 'L06', levels: [2, 3], f: safe(genJoint) }
+];
+
+/** Gömlu rafölunum breytt svo þeir noti töflurnar sem fylgja prófinu (adapters/lecture.js: `wrap`). */
+export const WRAPS = [
+  { id: 'g-ftest', wrap: base => l => (l === 2 ? genFtest() : base(l)) },
+  { id: 'g-ttest', wrap: base => tableDf(base, [2]) }
 ];

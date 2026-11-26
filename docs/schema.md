@@ -703,3 +703,24 @@ Blaðið fylgir áfram fyrirlestrunum.
 | `topicNoun` | `{one, many, all}`: orð yfir flokka í fyrirsögnum (sjálfgefið „Fyrirlestur“). |
 
 Auðkenni dæma breytast ekki, svo framvinda, villubanki og hök í áætlun haldast. Gagnasniðið hafnar tómum og tvíteknum flokkum.
+
+## HAG108G: formúlublaðið og töflurnar á prófinu (26. nóv. 2026)
+
+Formúlublaðið hefur aðeins PMF/PDF og CDF staðlaðra dreifinga. Töflurnar eru úr viðauka SBE:
+- Φ(z);
+- χ², efri og neðri hali, báðar með P(χ² > gildið) = α;
+- t;
+- F, aðeins 5% og 1%.
+
+Tölurnar eru í `src/courses/tables/sbe.js`. Blaðið og rafalarnir lesa þær þaðan.
+
+| Svið | Lýsing |
+|---|---|
+| `sheetSections.replace` | `{ kaflaauðkenni: {title, html} }`: kafla á Blaðinu skipt út (t- og χ²-töflurnar). |
+| `sheetSections.after` | `[{ after: kaflaauðkenni, section }]`: nýr kafli á eftir tilteknum kafla (F-taflan á eftir χ²). |
+| `replace[].in = 'head'` | Textabreyting í inngangi Blaðsins í stað prófupplýsinga og fótar. |
+| `WRAPS` í `src/courses/gens/<fag>.js` | `{ id, wrap: f => f' }` kemur í stað rafals úr gömlu síðunni og fær gamla `f(lvl)` til að byggja á. |
+
+Breyttir rafalar:
+- `g-ftest`, stig 2: nýtt dæmi með 5%- og 1%-töflunum. Stærri dreifnin fer í teljarann og tvíhliða 10% notar 5%-töfluna.
+- `g-ttest`, stig 2: dregið aftur þar til frígráðurnar eru röð í t-töflunni.

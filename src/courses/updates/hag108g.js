@@ -6,6 +6,7 @@
 // Prófin 2025–26 gefa ekki vægi dæma; þar er notað vægi desemberprófsins 2024 (sama snið).
 
 import { ltSafe } from '../html.js';
+import { T_ALPHAS, T_TABLE, CHI_UPPER_ALPHAS, CHI_UPPER, CHI_LOWER_ALPHAS, CHI_LOWER, F_NU1, F05, F01 } from '../tables/sbe.js';
 
 const R = String.raw;
 
@@ -118,8 +119,8 @@ ex('D24', 10, 'L09', `Fyrirtæki kannar hvort upplifun gesta í tveimur skemmtig
   'Prófið hvort marktækur munur sé á dreifni jákvæðra skoðana miðað við 10% marktækni (notið 5% F-töfluna því 10%/2 = 5%).',
   'Hvernig túlkið þið niðurstöðurnar? Hvaða tilgátum byggja prófin á og hverjum var hafnað?')}`, [
   ['a) Einhliða próf', R`<p>\(H_0: p\le 0{,}3\) gegn \(H_1: p>0{,}3\). Með gefnu dreifninni:</p>\[T=\frac{0{,}5-0{,}3}{\sqrt{0{,}15/28}}=\frac{0{,}2}{0{,}0732}\approx 2{,}73>t_{27;\,0{,}05}=1{,}703\]<p><b>H₀ hafnað</b>: hlutfallið er marktækt hærra en 0,3. (Með dreifninni \(p_0(1-p_0)\) fæst \(z\approx 2{,}31>1{,}645\), sama niðurstaða.)</p>`, 4],
-  ['b) Munur á hlutföllum (Welch)', R`\[T=\frac{0{,}5-0{,}45}{\sqrt{\frac{0{,}15}{28}+\frac{0{,}05}{20}}}=\frac{0{,}05}{0{,}0886}\approx 0{,}56\]<p>Welch-frígráður ≈ 44, \(t_{0{,}025}\approx 2{,}02\). \(|T|<2{,}02\): <b>ekki hægt að hafna</b> \(H_0: p_1=p_2\).</p>`, 4],
-  ['c) F-próf á dreifni', R`\[F=\frac{s_1^2}{s_2^2}=\frac{0{,}15}{0{,}05}=3{,}0,\qquad F_{27,19;\,0{,}05}\approx 2{,}09\]<p>\(3{,}0>2{,}09\): <b>H₀ um jafna dreifni hafnað</b> við 10%. Stærri dreifnin fer í teljarann.</p>` + trap('F er hlutfall dreifna, ekki staðalfrávika.'), 4],
+  ['b) Munur á hlutföllum (Welch)', R`\[T=\frac{0{,}5-0{,}45}{\sqrt{\frac{0{,}15}{28}+\frac{0{,}05}{20}}}=\frac{0{,}05}{0{,}0886}\approx 0{,}56\]<p>Welch-frígráður ≈ 44; næsta lægri röð í töflunni er 40: \(t_{40;\,0{,}025}=2{,}021\). \(|T|<2{,}021\): <b>ekki hægt að hafna</b> \(H_0: p_1=p_2\).</p>`, 4],
+  ['c) F-próf á dreifni', R`\[F=\frac{s_1^2}{s_2^2}=\frac{0{,}15}{0{,}05}=3{,}0,\qquad F_{20,19;\,0{,}05}=2{,}155\]<p>ν₁ = 27 er ekki í töflunni (ν₁ nær upp í 20), svo lesið er í dálkinum ν₁ = 20; það gildi er aðeins hærra en rétta gildið (um 2,09) og því öruggt. \(3{,}0>2{,}155\): <b>H₀ um jafna dreifni hafnað</b> við 10% (tvíhliða 10% = 5% í efri halanum). Stærri dreifnin fer í teljarann.</p>` + trap('F er hlutfall dreifna, ekki staðalfrávika.'), 4],
   ['d) Túlkun', `<p>Hlutfall jákvæðra í Vesterós er marktækt yfir 0,3, en ekki er marktækur munur á görðunum tveimur. Dreifnin er marktækt meiri í Vesterós: skoðanir þar eru dreifðari. Prófin gera ráð fyrir óháðum slembiúrtökum og nálgað normaldreifðum meðaltölum; Welch-prófið gerir ekki ráð fyrir jafnri dreifni, sem er eins gott því F-prófið hafnar henni.</p>`, 3]
 ]);
 
@@ -267,8 +268,8 @@ ex('J25', 10, 'L09', `Rekstrarkostnaður tveggja bíltegunda í flota Hamingjufr
   'Prófið hvort dreifni kostnaðar Húnda sé marktækt hærri en Missan við 10% marktækni.',
   'Hvernig túlkið þið niðurstöðurnar? Hvaða ályktanir má draga?')}`, [
   ['a) Einhliða próf', R`<p>\(H_0:\mu\le 8\) gegn \(H_1:\mu>8\).</p>\[T=\frac{7{,}6-8}{\sqrt{0{,}5/23}}=\frac{-0{,}4}{0{,}147}\approx -2{,}71\]<p>T er neikvætt en \(H_1\) segir „hærra“: <b>ekki hægt að hafna</b> \(H_0\) (gagnrýnigildi \(t_{22;\,0{,}05}=1{,}717\)).</p>` + trap('Í einhliða prófi skiptir stefna T máli; |T| > 1,717 hafnar ekki H₀ þegar T er í öfuga átt.'), 4],
-  ['b) Welch-próf', R`\[T=\frac{7{,}2-7{,}6}{\sqrt{\frac{1{,}2}{19}+\frac{0{,}5}{23}}}=\frac{-0{,}4}{0{,}291}\approx -1{,}37\]<p>Welch-frígráður ≈ 29,6, \(t_{0{,}025}\approx 2{,}04\). \(|T|<2{,}04\): <b>enginn marktækur munur</b>.</p>`, 4],
-  ['c) F-próf (einhliða)', R`\[F=\frac{1{,}2}{0{,}5}=2{,}4,\qquad F_{18,22;\,0{,}10}\approx 1{,}78\]<p>\(2{,}4>1{,}78\): <b>H₀ hafnað</b>, dreifni Húnda er marktækt hærri. (Jafnvel 5%-gildið, um 2,08, er undir 2,4.)</p>`, 4],
+  ['b) Welch-próf', R`\[T=\frac{7{,}2-7{,}6}{\sqrt{\frac{1{,}2}{19}+\frac{0{,}5}{23}}}=\frac{-0{,}4}{0{,}291}\approx -1{,}37\]<p>Welch-frígráður ≈ 29,6; lesið í röð 29: \(t_{29;\,0{,}025}=2{,}045\). \(|T|<2{,}045\): <b>enginn marktækur munur</b>.</p>`, 4],
+  ['c) F-próf (einhliða)', R`\[F=\frac{1{,}2}{0{,}5}=2{,}4,\qquad F_{18,22;\,0{,}05}=2{,}098\]<p>10%-F-tafla fylgir ekki prófinu, aðeins 5% og 1%. \(2{,}4>2{,}098\): H₀ er hafnað við 5% og þar með líka við 10% (rétta 10%-gildið, um 1,78, er enn lægra). <b>Dreifni Húnda er marktækt hærri.</b></p>`, 4],
   ['d) Túlkun', '<p>Ekkert bendir til að Missan kosti meira en 8 kr. á km, og meðalkostnaður tegundanna er ekki marktækt ólíkur. Kostnaður Húnda sveiflast hins vegar meira. Með svipaðan meðalkostnað og fyrirsjáanlegri rekstur er Missan betri kostur. Prófin byggja á óháðum úrtökum og nálgað normaldreifðum kostnaði.</p>', 3]
 ]);
 
@@ -378,7 +379,7 @@ ex('D25', 5, 'L05', `Biðtíminn \\(T\\) (í mínútum) eftir staðfestingu rafr
 ex('D25', 6, 'L05', `Árlegur hagvöxtur \\(X\\) (í %) er normaldreifður með meðaltal 2% og staðalfrávik 1,5.${abc(
   'Hverjir eru stikar \\(X\\)?', 'Hverjar eru líkurnar á neikvæðum hagvexti, \\(P(X<0)\\)?', 'Hver er 5% versta sviðsmyndin, þ.e. mörk 5% neðra hlutfallsmarks?')}`, [
   ['a) Stikar', R`\[X\sim N(\mu=2,\;\sigma^2=1{,}5^2=2{,}25)\]` + trap('Seinni stikinn í N(μ, σ²) er dreifnin; pnorm og qnorm taka staðalfrávikið.')],
-  ['b) P(X < 0)', R`\[P(X<0)=\Phi\!\left(\frac{0-2}{1{,}5}\right)=\Phi(-1{,}33)\approx 0{,}091\]`, 2],
+  ['b) P(X < 0)', R`\[P(X<0)=\Phi\!\left(\frac{0-2}{1{,}5}\right)=\Phi(-1{,}33)=1-\Phi(1{,}33)=1-0{,}9082=0{,}0918\]`, 2],
   ['c) 5% hlutfallsmark', R`\[x_{0{,}05}=\mu-1{,}645\,\sigma=2-1{,}645\cdot 1{,}5\approx -0{,}47\%\]<p>Í R: <code>qnorm(0.05, 2, 1.5)</code>.</p>`, 2]
 ]);
 
@@ -409,7 +410,7 @@ ex('D25', 10, 'L09', `Óþekkt barna (á kvarðanum 1–5) í tveimur könnunum:
   'Prófið hvort börn 1980 hafi verið óþekkari en börn 2020 miðað við 10% marktækni.',
   'Hvernig túlkið þið niðurstöðurnar? Hvaða tilgátum byggja prófin á? Er fullyrðing vikublaðsins um að unga kynslóðin í dag hagi sér verr rétt?')}`, [
   ['a) Einhliða próf', R`<p>\(H_0:\mu\le 3\) gegn \(H_1:\mu>3\).</p>\[T=\frac{3{,}5-3}{\sqrt{1{,}1/19}}=\frac{0{,}5}{0{,}2406}\approx 2{,}08>t_{18;\,0{,}05}=1{,}734\]<p><b>H₀ hafnað</b>: börn voru að jafnaði óþekk 1980.</p>`, 5],
-  ['b) Welch-próf (einhliða)', R`\[T=\frac{3{,}5-3}{\sqrt{\frac{1{,}1}{19}+\frac{0{,}5}{26}}}=\frac{0{,}5}{0{,}2777}\approx 1{,}80\]<p>Welch-frígráður ≈ 29,6, \(t_{0{,}10}\approx 1{,}31\). \(1{,}80>1{,}31\): <b>H₀ hafnað</b>; börn 1980 voru marktækt óþekkari.</p>`, 5],
+  ['b) Welch-próf (einhliða)', R`\[T=\frac{3{,}5-3}{\sqrt{\frac{1{,}1}{19}+\frac{0{,}5}{26}}}=\frac{0{,}5}{0{,}2777}\approx 1{,}80\]<p>Welch-frígráður ≈ 29,6; lesið í röð 29: \(t_{29;\,0{,}10}=1{,}311\). \(1{,}80>1{,}311\): <b>H₀ hafnað</b>; börn 1980 voru marktækt óþekkari.</p>`, 5],
   ['c) Túlkun', '<p>Gögnin styðja ekki fullyrðinguna; ef eitthvað er voru börnin óþekkari 1980. Prófin gera ráð fyrir óháðum slembiúrtökum og nálgað normaldreifðum meðaltölum; Welch gerir ekki ráð fyrir jafnri dreifni.</p>', 5]
 ]);
 
@@ -515,7 +516,7 @@ ex('J26', 6, 'L05', `Áhrif tveggja <u>óháðra</u> aðgerða á verðbólgu: \
   'Hverjir eru stikar \\(X\\) og \\(Y\\)?', 'Hverjar eru líkurnar \\(P(X>0)\\)?', 'Látum \\(I=X+Y\\). Hverjar eru líkurnar \\(P(I>0{,}5)\\)?')}`, [
   ['a) Stikar', R`\[X\sim N(0{,}6;\;0{,}4^2),\qquad Y\sim N(-0{,}3;\;0{,}5^2)\]`],
   ['b) P(X > 0)', R`\[P(X>0)=1-\Phi\!\left(\frac{0-0{,}6}{0{,}4}\right)=\Phi(1{,}5)\approx 0{,}933\]`],
-  ['c) Summa óháðra', R`\[I\sim N(0{,}6-0{,}3;\;0{,}16+0{,}25)=N(0{,}3;\;0{,}41),\quad \sigma_I\approx 0{,}640\]\[P(I>0{,}5)=1-\Phi\!\left(\frac{0{,}2}{0{,}640}\right)=1-\Phi(0{,}31)\approx 0{,}377\]` + trap('Dreifnirnar leggjast saman, ekki staðalfrávikin: σ_I ≠ 0,4 + 0,5.'), 3]
+  ['c) Summa óháðra', R`\[I\sim N(0{,}6-0{,}3;\;0{,}16+0{,}25)=N(0{,}3;\;0{,}41),\quad \sigma_I\approx 0{,}640\]\[P(I>0{,}5)=1-\Phi\!\left(\frac{0{,}2}{0{,}640}\right)=1-\Phi(0{,}31)=1-0{,}6217=0{,}3783\]` + trap('Dreifnirnar leggjast saman, ekki staðalfrávikin: σ_I ≠ 0,4 + 0,5.'), 3]
 ]);
 
 ex('J26', 7, 'L06', `\\(X\\) og \\(Y\\) eru strjálar með samþéttleikafallið:${grid('f(x,y)', ['-1', 0, 1], [0, 1], [['0,10', '0,20'], ['0,15', '0,15'], ['0,10', '0,30']])}${abc(
@@ -545,7 +546,7 @@ ex('J26', 10, 'L09', `Hagnaður fjölskyldufyrirtækis (m.kr.) fyrir og eftir en
   'Prófið við 5% marktækni hvort meðalhagnaður hafi aukist eftir endurskipulagninguna.',
   'Hvernig túlkið þið niðurstöðurnar? Skiluðu breytingarnar árangri?')}`, [
   ['a) Einhliða próf', R`\[T=\frac{4{,}2-0}{\sqrt{1{,}6/22}}=\frac{4{,}2}{0{,}270}\approx 15{,}6>t_{21;\,0{,}10}=1{,}323\]<p><b>H₀ hafnað</b>: hagnaðurinn var jákvæður.</p>`, 5],
-  ['b) Welch-próf (einhliða)', R`<p>\(H_0:\mu_{\text{eftir}}\le\mu_{\text{fyrir}}\) gegn \(H_1:\mu_{\text{eftir}}>\mu_{\text{fyrir}}\).</p>\[T=\frac{3{,}1-4{,}2}{\sqrt{\frac{1{,}2}{10}+\frac{1{,}6}{22}}}=\frac{-1{,}1}{0{,}439}\approx -2{,}51\]<p>T er neikvætt en \(H_1\) segir „aukist“: <b>ekki hægt að hafna</b> \(H_0\) (gagnrýnigildi \(t_{20;\,0{,}05}\approx 1{,}72\)).</p>` + trap('Stefna T: stórt neikvætt T hafnar ekki H₀ þegar H₁ segir „stærra“.'), 5],
+  ['b) Welch-próf (einhliða)', R`<p>\(H_0:\mu_{\text{eftir}}\le\mu_{\text{fyrir}}\) gegn \(H_1:\mu_{\text{eftir}}>\mu_{\text{fyrir}}\).</p>\[T=\frac{3{,}1-4{,}2}{\sqrt{\frac{1{,}2}{10}+\frac{1{,}6}{22}}}=\frac{-1{,}1}{0{,}439}\approx -2{,}51\]<p>T er neikvætt en \(H_1\) segir „aukist“: <b>ekki hægt að hafna</b> \(H_0\) (gagnrýnigildi \(t_{20;\,0{,}05}=1{,}725\)).</p>` + trap('Stefna T: stórt neikvætt T hafnar ekki H₀ þegar H₁ segir „stærra“.'), 5],
   ['c) Túlkun', '<p>Fyrirtækið skilaði hagnaði fyrir breytingarnar, en ekkert bendir til að hann hafi aukist; meðaltalið lækkaði um 1,1 m.kr. (í tvíhliða prófi væri lækkunin marktæk, |T| = 2,51 &gt; 2,09). Ráðgjöfin skilaði ekki árangri. Forsendur: óháð ár og nálgað normaldreifður hagnaður.</p>', 5]
 ]);
 
@@ -692,6 +693,51 @@ const PLAN = [
    {at:'13:30', m:180, h:'Lokapróf HAG108G', exam:true}]}
 ];
 
+// ---------- formúlublaðið og töflurnar sem fylgja prófinu ----------
+// Formúlublað kennarans (2 bls.) og töflur úr viðauka SBE. Töflurnar á Blaðinu eru nákvæmlega þær sömu
+// (src/courses/tables/sbe.js), svo uppflettingin sé æfð á sama blaði og á prófinu.
+const is = (v, k = 3) => v === Infinity ? '∞' : v.toFixed(k).replace('.', ',');
+const isA = a => String(a).replace('.', ',');
+const numTable = (corner, cols, data, k = 3) => `<div class="scroll"><table class="phi"><thead><tr><th>${corner}</th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${data.map(r => `<tr><th>${is(r[0], 0)}</th>${r.slice(1).map(v => `<td>${is(v, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const fHalf = (T, from, to) => numTable('ν₂ \\ ν₁', F_NU1.slice(from, to), T.map(r => [r[0], ...r.slice(from + 1, to + 1)]), 3);
+
+const AIDS_HTML = `<section><h2><span class="n">A</span>Á prófinu: formúlublað og töflur</h2>
+<p class="hint">Þetta fylgir prófinu og ekkert annað. Allt sem er ekki hér þarf að kunna utanbókar.</p>
+<h3>Formúlublaðið (2 bls.)</h3>
+<p>Aðeins <b>PMF/PDF og CDF</b> fyrir Bernoulli-, tvíkosta-, Poisson-, jafna, veldis-, normal- og χ²-dreifingu. <b>Engin væntigildi, dreifnir, öryggisbil eða prófstærðir.</b></p>
+<h3>Töflurnar</h3>
+<ul>
+<li><b>Φ(z)</b> (tafla 1): z = 0,00–3,39, aðeins jákvætt z. Neikvætt z: \\(\\Phi(-z) = 1 - \\Phi(z)\\). Námundaðu z í tvo aukastafi.</li>
+<li><b>χ²</b> (töflur 7a og 7b): báðar gefa \\(\\chi^2_{\\nu,\\alpha}\\) með <b>P(χ² &gt; gildið) = α</b>. Efri taflan: α = 0,10–0,001. Neðri taflan: α = 0,90–0,999 (dálkurinn 0,975 er neðri 2,5%-mörkin).</li>
+<li><b>t</b> (tafla 8): \\(t_{\\nu,\\alpha}\\) með P(T &gt; t) = α fyrir α = 0,10; 0,05; 0,025; 0,01; 0,005; 0,001. Frígráður 1–30, 40, 60, 100 og ∞ (z-gildin).</li>
+<li><b>F</b> (töflur 9a og 9b): <b>aðeins 5% og 1%</b>, efri hali. ν₁ (teljari) = 1–20, ν₂ (nefnari) = 1–30, 40, 60, 100.</li>
+</ul>
+<h3>Uppfletting</h3>
+<ul>
+<li>Frígráður sem eru ekki í töflunni (t.d. Welch ν = 44,3): taktu <b>næstu lægri röð</b> (40). Gagnrýnigildið verður aðeins hærra, svo niðurstaðan er örugg.</li>
+<li>F-próf: settu <b>stærri dreifnina í teljarann</b> og berðu saman við efri halann. Tvíhliða próf með α = 10% notar 5%-töfluna, og α = 2% notar 1%-töfluna. Einhliða próf notar töfluna beint (5% eða 1%). Tvíhliða 5% er ekki hægt beint: 2,5%-tafla fylgir ekki.</li>
+<li>F með ν₁ &gt; 20: taktu ν₁ = 20 (gagnrýnigildið lækkar með ν₁, svo 20 gefur öruggt gildi).</li>
+<li>p-gildi fást ekki úr töflunum, aðeins bil: t.d. 2,5 með 20 frígráðum liggur milli 2,086 og 2,528, svo 0,01 &lt; p &lt; 0,025 (einhliða).</li>
+</ul>
+<h3>Kunna utanbókar (ekki á formúlublaðinu)</h3>
+<div class="scroll"><table class="tt"><tbody>
+<tr><th>Væntigildi og dreifni</th><td>Bernoulli \\(p,\\ p(1-p)\\) · Bin \\(np,\\ np(1-p)\\) · Poisson \\(\\lambda,\\ \\lambda\\) · Unif \\(\\frac{a+b}{2},\\ \\frac{(b-a)^2}{12}\\) · Exp \\(\\frac1\\lambda,\\ \\frac1{\\lambda^2}\\) · N \\(\\mu,\\ \\sigma^2\\)</td></tr>
+<tr><th>Samfelld breyta</th><td>\\(E[X] = \\int x f(x)\\,dx\\), \\(\\mathrm{Var}[X] = E[X^2] - E[X]^2\\), miðgildi: \\(F(m) = 0{,}5\\)</td></tr>
+<tr><th>Samdreifing</th><td>jaðar \\(f_X(x) = \\int f(x,y)\\,dy\\), skilyrt \\(f(x \\mid y) = f(x,y)/f_Y(y)\\), \\(\\mathrm{Cov} = E[XY] - E[X]E[Y]\\), \\(\\rho = \\mathrm{Cov}/(\\sigma_X\\sigma_Y)\\)</td></tr>
+<tr><th>Reglur</th><td>\\(\\mathrm{Var}[aX + bY] = a^2\\mathrm{Var}[X] + b^2\\mathrm{Var}[Y] + 2ab\\,\\mathrm{Cov}\\), \\(E[X] = E[E[X \\mid Y]]\\), Bayes og heildarlíkur</td></tr>
+<tr><th>Úrtak</th><td>\\(\\bar x\\), \\(s^2 = \\frac{\\sum (x_i - \\bar x)^2}{n-1}\\), \\(SE = s/\\sqrt n\\); X̄ ≈ N(μ, σ²/n)</td></tr>
+<tr><th>Öryggisbil</th><td>\\(\\bar x \\pm t_{n-1,\\alpha/2}\\, s/\\sqrt n\\) (z ef σ þekkt) · dreifni: \\(\\left[\\frac{(n-1)s^2}{\\chi^2_{n-1,\\alpha/2}},\\ \\frac{(n-1)s^2}{\\chi^2_{n-1,1-\\alpha/2}}\\right]\\)</td></tr>
+<tr><th>Prófstærðir</th><td>\\(T = \\frac{\\bar x - \\mu_0}{s/\\sqrt n}\\) · Welch \\(T = \\frac{\\bar x_1 - \\bar x_2}{\\sqrt{s_1^2/n_1 + s_2^2/n_2}}\\) og \\(\\nu = \\frac{(v_1 + v_2)^2}{v_1^2/(n_1-1) + v_2^2/(n_2-1)}\\), \\(v_i = s_i^2/n_i\\) · \\(\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2}\\) · \\(F = s_1^2/s_2^2\\) · hlutfall: \\(z = \\frac{\\hat p - p_0}{\\sqrt{p_0(1-p_0)/n}}\\)</td></tr>
+<tr><th>Metlar</th><td>Sennileikamat: Poisson \\(\\hat\\lambda = \\bar x\\), Bernoulli \\(\\hat p = \\bar x\\) · OLS \\(\\hat\\beta = \\frac{\\sum (x_i - \\bar x)(y_i - \\bar y)}{\\sum (x_i - \\bar x)^2}\\), \\(\\hat\\alpha = \\bar y - \\hat\\beta \\bar x\\), t-próf á β með n − 2 frígráðum</td></tr>
+</tbody></table></div>
+</section>`;
+
+const T_HTML = `<section><h2><span class="n">t</span>t-dreifing (tafla 8): t<sub>ν,α</sub> með P(T &gt; t) = α</h2><p class="hint">Sama tafla og á prófinu. Efri hali; tvíhliða próf eða bil með α: dálkurinn α/2. Neðri hali: −t. Frígráður utan töflu: næsta lægri röð. Röðin ∞ eru z-gildin.</p>${numTable('ν', T_ALPHAS.map(isA), T_TABLE)}</section>`;
+
+const CHI_HTML = `<section><h2><span class="n">χ²</span>χ²-dreifing (töflur 7a og 7b): χ²<sub>ν,α</sub> með P(χ² &gt; gildið) = α</h2><p class="hint">Sama og á prófinu: báðar töflurnar gefa líkur á að fara <b>yfir</b> gildið. Neðri mörk 95% bils fyrir σ² nota 0,025-dálkinn í efri töflunni; efri mörkin nota 0,975-dálkinn í neðri töflunni.</p><h3>Efri hali (7a)</h3>${numTable('ν', CHI_UPPER_ALPHAS.map(isA), CHI_UPPER)}<h3>Neðri hali (7b)</h3>${numTable('ν', CHI_LOWER_ALPHAS.map(isA), CHI_LOWER)}</section>`;
+
+const F_HTML = `<section><h2><span class="n">F</span>F-dreifing (töflur 9a og 9b): F<sub>ν₁,ν₂,α</sub> fyrir α = 5% og 1%</h2><p class="hint">Sama og á prófinu: aðeins 5% og 1%, efri hali. Dálkar = ν₁ (teljari), raðir = ν₂ (nefnari). Stærri dreifnin fer í teljarann. Tvíhliða 10% → 5%-taflan; tvíhliða 2% → 1%-taflan. ν₁ &gt; 20 → 20; ν₂ utan töflu → næsta lægri röð.</p><h3>5% (9a), ν₁ = 1–10</h3>${fHalf(F05, 0, 10)}<h3>5% (9a), ν₁ = 11–20</h3>${fHalf(F05, 10, 20)}<h3>1% (9b), ν₁ = 1–10</h3>${fHalf(F01, 0, 10)}<h3>1% (9b), ν₁ = 11–20</h3>${fHalf(F01, 10, 20)}</section>`;
+
 // ---------- flokkar eftir efni prófsins ----------
 // Röðin fylgir dæmunum á prófinu. L06 og L09 ná hvor yfir tvö prófdæmi og er skipt í tvennt; gömlu auðkennin
 // haldast fyrir annan helminginn. Auðkenni dæma breytast ekki, svo framvinda og villubanki haldast.
@@ -736,15 +782,24 @@ export default {
     edit: { blandad: { name: 'Sérsniðið æfingapróf', desc: 'Krossar, tölusvör og skrifleg dæmi úr glærum, dæmablöðum og nýjum spurningum. Þú velur efni, blöndu og lengd. Gömlu prófin eru ekki með hér.' } }
   },
   examInfo: {
+    aids: 'Reiknivél, formúlublað kennarans (aðeins PMF/PDF og CDF staðlaðra dreifinga, engin E, Var eða prófstærðir) og töflur úr SBE: Φ(z), χ² (efri og neðri), t og F (aðeins 5% og 1%). Sjá kafla A á Blaðinu.',
     format: 'Fjögur síðustu prófin hafa sama snið: 15 skrifleg dæmi á 3 klst. Líkindi 10%, slembibreytur 15%, staðlaðar dreifingar 15%, marvíðar og skilyrtar dreifingar 20%, úrtök og tilgátur 20%, metlar 10% og R 10%.',
     facts: [
       { value: '3 klst.', label: '1. desember kl. 13:30' },
       { value: '15 dæmi', label: 'sama snið á fjórum síðustu prófum' },
       { value: '70%', label: 'af einkunn; verkefnin (30%) gilda aðeins ef þú færð ≥ 5' },
-      { value: '+ blað', label: 'Reiknivél, formúlublað og töflur fyrir N/t/χ²/F' }
+      { value: '+ blað', label: 'Formúlublað (aðeins PMF og CDF) og töflur: Φ, χ², t og F (5% og 1%)' }
     ]
   },
   // Sniðið er ekki lengur óstaðfest: línan fer úr „Óstaðfest“-reitnum á forsíðunni og neðst á Blaðinu.
-  replace: [{ from: '<li>Snið lokaprófsins (fjölval, skrifleg dæmi eða blanda).</li>', to: '' }],
-  sheetSections: { prepend: [{ id: 'hag108g-P', n: 'P', title: 'Snið lokaprófsins', html: SECTION_HTML }] }
+  replace: [{ from: '<li>Snið lokaprófsins (fjölval, skrifleg dæmi eða blanda).</li>', to: '' }, { from: '<li>Hvort formúlublaðið er eigið eða frá kennara; staðsetning prófsins.</li>', to: '<li>Staðsetning prófsins.</li>' },
+    { in: 'head', from: 'Óstaðfest hvort formúlublaðið er eigið eða frá kennara. Töflur fyrir N, t, χ² og F eru leyfðar á prófinu.', to: 'Á prófinu fylgir formúlublað kennarans (aðeins PMF og CDF) og töflur fyrir Φ, χ², t og F (5% og 1%); sjá kafla A.' }],
+  sheetSections: {
+    prepend: [{ id: 'hag108g-P', n: 'P', title: 'Snið lokaprófsins', html: SECTION_HTML }, { id: 'hag108g-A', n: 'A', title: 'Á prófinu: formúlublað og töflur', html: AIDS_HTML }],
+    replace: {
+      'hag108g-t': { title: 't-dreifing (tafla 8): tν,α með P(T > t) = α', html: T_HTML },
+      'hag108g-χ²': { title: 'χ²-dreifing (töflur 7a og 7b): χ²ν,α með P(χ² > gildið) = α', html: CHI_HTML }
+    },
+    after: [{ after: 'hag108g-χ²', section: { id: 'hag108g-F', n: 'F', title: 'F-dreifing (töflur 9a og 9b): 5% og 1%', html: F_HTML } }]
+  }
 };
