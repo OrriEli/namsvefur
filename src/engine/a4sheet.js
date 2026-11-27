@@ -86,3 +86,11 @@ export function buildA4(html, mine = {}, { edit = false, extra = () => '', mark 
     return `${p.artOpen}${p.inOpen}${head}${p.colsOpen}${boxes}${own}</div></div></article>`;
   }).join('');
 }
+
+/** Val Orra á A4-blaðinu fags (búið til tómt ef ekkert er vistað). */
+export function sheetChoice(state, id) {
+  const all = state.settings.sheet || (state.settings.sheet = {});
+  const m = all[id] || (all[id] = { hide: [], side: {}, notes: [], ts: 0 });
+  m.hide = m.hide || []; m.side = m.side || {}; m.notes = m.notes || [];
+  return m;
+}

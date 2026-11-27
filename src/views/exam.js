@@ -6,6 +6,7 @@ import { buildExam, finishExam, timeLeft, needsGrading, toGrade, scoreExam, brea
 import { answered, renderAnswer, renderSteps, verdictHTML, clickAnswer, inputAnswer, keyToIndex, stepTotal, ptsTxt } from '../engine/items/index.js';
 import { fmtDur, grade10, fmtWhen, durText, plural } from '../ui/format.js';
 import { esc, plain, clip, barCls, setTopH, setFocus } from '../ui/dom.js';
+import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids.js';
 import { itemMeta, topicLabel, topicNoun, caseHTML } from './itemmeta.js';
 
 const results = new Map();   // nýjasta niðurstaða hvers fags, sýnd þar til nýtt próf hefst
@@ -102,7 +103,7 @@ export function render(ctx) {
   }
 
   function timerBar(x, extra = '') {
-    return `<div class="timer"><a class="fback" href="#/fag/${c.id}" title="Prófið bíður á meðan">← <span>${c.code}</span></a><span class="clock" id="clk">--:--</span><div class="tbar"><i id="tb" style="width:100%"></i></div>${extra}<button class="btn small ${x.style === 'written' ? 'primary' : ''}" data-act="submit">Skila</button></div>`;
+    return `<div class="timer"><a class="fback" href="#/fag/${c.id}" title="Prófið bíður á meðan">← <span>${c.code}</span></a><span class="clock" id="clk">--:--</span><div class="tbar"><i id="tb" style="width:100%"></i></div>${extra}${aidsButton(c)}<button class="btn small ${x.style === 'written' ? 'primary' : ''}" data-act="submit">Skila</button></div>`;
   }
 
   function drawOne() {
@@ -116,7 +117,8 @@ export function render(ctx) {
     if (it.type === 'steps') main = `<div class="qtext">${it.q}</div><textarea class="scratch" data-txt placeholder="Skrifaðu lausnina hér eða á blað (valfrjálst)">${esc(r.txt || '')}</textarea><p class="hint">Skriflegt dæmi (${stepTotal(it)} stig í lausn, ${fmtPts(pointsOf(it, fmt))} á prófinu). Leystu á blað eða í reitinn; þú metur lausnina sjálfur eftir skil.</p>`;
     else if (it.type === 'card') main = `${renderAnswer(it, r, { exam: true })}<p class="hint">Skýringarspurning: telur ekki í einkunn. Fyrirmyndarsvarið birtist í yfirferðinni.</p>`;
     else main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { exam: true })}`;
-    el.innerHTML = `<div class="stack">
+    const back = keepAidsScroll(el);
+    el.innerHTML = withAids(c, S, `<div class="stack">
       ${timerBar(x, `<span class="hint mono">${nAns}/${x.items.length} svarað</span>`)}
       <div class="qcard">${itemMeta(c, it, `${x.style === 'inspera' ? 'Spurning' : 'Dæmi'} ${x.cur + 1} af ${x.items.length}`)}${main}
         <div class="row" style="justify-content:space-between">
@@ -127,7 +129,8 @@ export function render(ctx) {
       </div>
       <div class="panel"><div class="grid">${grid}</div><p class="hint" style="margin-top:10px">Grátt = svarað · gulur punktur = merkt${x.style === 'mixed' ? ' · lína = skriflegt' : ''} · <span class="mono">${esc(x.label)} · ${fmtPts(tot)} stig</span></p></div>
       <div class="row"><button class="btn small" data-act="quit">Hætta við prófið án þess að skila</button></div>
-    </div>`;
+    </div>`);
+    back();
     setTopH();
     el.querySelectorAll('#numin, .ninp').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (x.cur < x.items.length - 1) { x.cur++; store.save(); drawOne(); } } }));
     startTimer();
@@ -138,12 +141,14 @@ export function render(ctx) {
     const x = X(); const tot = x.items.reduce((s, it) => s + it.w, 0);
     const fmt = c.examFormats.find(f => f.id === x.format) || {};
     const list = x.items.map((it, i) => `<div class="qcard exam-q" id="eq${i}"><div class="qmeta"><span class="row" style="gap:8px"><span class="eyebrow">Dæmi ${i + 1}</span><span class="ttag">${esc(topicLabel(c, it.topic))}</span></span><span class="wt">${fmtPts(it.w)} stig</span></div><div class="qtext">${it.q}</div></div>`).join('');
-    el.innerHTML = `<div class="stack">
+    const back = keepAidsScroll(el), y = window.scrollY;
+    el.innerHTML = withAids(c, S, `<div class="stack">
       ${timerBar(x)}
       <p class="notice">${esc(fmt.notice || 'Skrifaðu allar lausnir á blað með millireikningum. Engin reiknivél.')} ${esc(x.label)}, ${x.items.length} dæmi, ${fmtPts(tot)} stig.</p>
       ${list}
       <div class="row"><button class="btn primary" data-act="submit">Skila og fara yfir</button><button class="btn small" data-act="quit">Hætta við prófið</button></div>
-    </div>`;
+    </div>`);
+    back(); window.scrollTo(0, y);
     setTopH();
     startTimer();
   }
@@ -219,6 +224,7 @@ export function render(ctx) {
   // ---------- atburðir ----------
   el.onclick = e => {
     const x = X();
+    if (x && x.phase === 'write' && aidsClick(e, c, drawRun)) return;
     if (results.has(c.id) && !x) { if (e.target.closest('[data-act="again"]')) { results.delete(c.id); drawSetup(); window.scrollTo(0, 0); } return; }
     if (!x) return setupClick && setupClick(e);
     if (x.phase === 'grade') {
@@ -271,7 +277,9 @@ export function render(ctx) {
 
   return {
     onKey(e) {
-      const x = X(); if (!x || x.phase !== 'write' || x.style === 'written') return;
+      const x = X(); if (!x || x.phase !== 'write') return;
+      if (aidsKey(e, c, drawRun)) return;   // formúlublaðið við hliðina (T)
+      if (x.style === 'written') return;
       const it = x.items[x.cur];
       const i = keyToIndex(it, e.key);
       if (i !== undefined && (it.type === 'mc' || it.type === 'multi') && i < it.o.length) {

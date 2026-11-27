@@ -802,3 +802,14 @@ Breyttir rafalar:
 - **Tvær lagfæringar:**
   - `.box` (villubankinn) lagðist á `.a4b.box`, svo letrið var of stórt.
   - Litir blaðsins eru festir við ljósa þemað.
+
+## Formúlublaðið við hliðina á dæmunum (27. nóv. 2026)
+
+- **Gögn:** `src/courses/aids/index.js` (`course.aids`, sett í `src/courses/index.js`).
+  - HAG108G: formúlublaðið (PMF/PDF og CDF í eigin uppsetningu) og flipar úr köflum Blaðsins: Φ, t, χ², F og uppfletting.
+  - HAG106G: eigið A4-blað, framhlið og bakhlið, úr `buildA4` með `sheetChoice`.
+- **Viðmót** (`src/views/aids.js`):
+  - Hnappurinn „Blað“ og flýtilykillinn T opna spjaldið á Æfingu og í prófum á tíma. Esc lokar.
+  - Breiður skjár (≥ 1100 px): spjaldið er hægra megin og fast við skjáinn.
+  - Mjór skjár: spjaldið rennur upp neðan frá.
+  - Staðan (opið, flipi, stærð) lifir í minni og er sameiginleg fyrir æfingu og próf. Ekkert er vistað.

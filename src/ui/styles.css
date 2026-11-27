@@ -408,3 +408,30 @@ details.case:not([open])>summary::after{content:'Sýna'}
 /* .box á vefnum (spjöldin í villubankanum) leggst líka á .a4b.box á A4-blaðinu: stærra letur, lágmarkshæð og
    flex ýttu framhliðinni yfir mörkin. Kassinn á blaðinu heldur útliti gömlu síðunnar (legacy.css). */
 .a4b.box{display:block;position:static;min-height:0;gap:0;overflow:visible;border-radius:0;font-size:inherit;color:inherit}
+/* Formúlublaðið við hliðina á dæmunum (views/aids.js). Breiður skjár: dæmið vinstra megin, blaðið hægra megin
+   og fast við skjáinn á meðan dæmið skrunast. Mjór skjár: blaðið rennur upp neðan frá yfir neðri hluta skjásins. */
+[data-focus] main:has(.aidlay.open){max-width:min(1480px, 100%)}
+.aidlay.open{display:grid;grid-template-columns:minmax(0,var(--read-max)) minmax(360px,1fr);gap:var(--sp-5);align-items:start}
+.aidmain{min-width:0}
+.aids{position:sticky;top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);max-height:calc(100dvh - 2 * var(--sp-3));padding:var(--sp-3);border:1px solid var(--rule);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0}
+.aids-head{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2)}
+.aids-head b{font-family:var(--font-serif);font-weight:500;font-size:var(--fs-lg)}
+.aids-head,.aids-tabs{flex:none}
+.aids-tabs{flex-wrap:wrap;align-self:flex-start}
+.aids-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:var(--fs-sm)}
+.aids-body section h2{font-size:var(--fs-md);margin-top:0}
+.aids-body .scroll{overflow-x:auto}
+.aids-body table{font-size:var(--fs-xs)}
+.aids-body .aidf td{vertical-align:top;padding:6px 8px}
+.aids-body .aidf .katex{font-size:1.02em}
+.aids-a4{display:block;padding:0;gap:0;overflow:visible}
+.aids-a4 .a4page{width:100%;max-width:none;min-width:0;box-shadow:0 0 0 1px var(--rule)}
+.aids-body.big .aids-a4 .a4page{width:900px}
+@media (max-width:1099px){
+  .aidlay.open{display:block}
+  .aidlay.open .aidmain{padding-bottom:58dvh}
+  .aids{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;max-height:56dvh;border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:var(--shadow-md);padding-bottom:max(var(--sp-3), env(safe-area-inset-bottom, 0px))}
+  .aids-a4 .a4page{width:620px}
+  .aids-body.big .aids-a4 .a4page{width:900px}
+}
+@media print{.aids,[data-act="aids"]{display:none!important}.aidlay.open .aidmain{padding-bottom:0}}

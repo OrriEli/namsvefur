@@ -6,7 +6,7 @@
 // mat 0–10 í fyrirsögninni; það vistast strax (engine/self.js).
 
 import { hasSelf, selfOf, setSelf, selfCls } from '../engine/self.js';
-import { buildA4, isCustom } from '../engine/a4sheet.js';
+import { buildA4, isCustom, sheetChoice } from '../engine/a4sheet.js';
 import { topicStats } from '../engine/practice.js';
 import { esc } from '../ui/dom.js';
 
@@ -19,7 +19,7 @@ export function render({ el, course: c, query, go, store }) {
   const sh = c.sheet;
   const tab = sh.a4 ? tabs.get(c.id) || 'list' : 'list';
   const editing = edits.has(c.id);
-  const mine = sh.a4 ? mineOf(store.state, c.id) : null;
+  const mine = sh.a4 ? sheetChoice(store.state, c.id) : null;
   const seg = sh.a4 ? `<div class="row" style="justify-content:space-between;gap:10px"><div class="seg" role="tablist">${[['list', 'Yfirlit'], ['a4', 'A4 formúlublað']].map(([k, v]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${v}</button>`).join('')}</div>${tab === 'a4' ? `<span class="row" style="gap:8px"><button class="btn small" data-act="a4edit" aria-pressed="${editing}">${editing ? 'Lokið' : 'Breyta blaðinu'}</button><button class="btn small" data-act="print">Prenta / vista PDF</button></span>` : ''}</div>` : '';
   if (tab === 'a4') {
     const custom = isCustom(mine);
@@ -88,13 +88,6 @@ export function render({ el, course: c, query, go, store }) {
   };
 }
 
-/** Val Orra á A4-blaðinu (búið til tómt ef ekkert er vistað). */
-function mineOf(state, id) {
-  const all = state.settings.sheet || (state.settings.sheet = {});
-  const m = all[id] || (all[id] = { hide: [], side: {}, notes: [], ts: 0 });
-  m.hide = m.hide || []; m.side = m.side || {}; m.notes = m.notes || [];
-  return m;
-}
 
 /** Hlutfall rétts í flokki kaflans (F3, F7–8, F1–2 …), svo auðvelt sé að sleppa því sem er kunnugt. */
 function pctChip(c, state, h3) {

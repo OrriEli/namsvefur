@@ -1,6 +1,7 @@
 // Æfing í einbeitingarham: valmynd og haus fagsins hverfa, efst er mjó stika með leið til baka, titli,
 // framvindu lotunnar sem punktum og hnappnum „Sía“ (Esc lokar síunum). Síur á flokka, hluta, stig og uppruna; hættir fags (stigvaxandi og spjöld í 106/108, skrifleg dæmi
-// og hraðæfing í 101); villubanki. Atriðið sjálft er teiknað af spilaranum (player.js).
+// og hraðæfing í 101); villubanki. Atriðið sjálft er teiknað af spilaranum (player.js). Formúlublaðið og töflurnar
+// opnast við hliðina á dæminu (views/aids.js, flýtilykill T).
 // Fyrirspurnir: ?t=flokkar ?s=uppruni ?m=háttur ?l=stig ?k=1 (aðeins eins og á prófi) ?r=due (villur á tíma) ?r=1 (allar villur)
 // Valið vegur hvern flokk eftir hlutdeild á prófinu og hvert dæmi eftir mikilvægi (engine/importance.js).
 
@@ -11,6 +12,7 @@ import { F, fmtWhen } from '../ui/format.js';
 import { esc, setFocus, dotsHTML } from '../ui/dom.js';
 import { createPlayer } from './player.js';
 import { importanceWeight, hasImportance, tierOf } from '../engine/importance.js';
+import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids.js';
 
 const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
 
@@ -114,13 +116,16 @@ export function render(ctx) {
       <a class="fback" href="#/fag/${c.id}">← <span>${c.code}</span></a>
       <div class="ftitle"><h1>${esc(title)}</h1><span class="hint">${summary()}</span></div>
       <span class="fprog">${dotsHTML(P.res, { current: !!P.player && !(m && m.cards) })}${P.n ? `<span class="hint mono">${F.n(Math.round(P.c * 10) / 10)}/${P.n}</span>` : ''}</span>
-      ${P.review ? '' : `<button class="btn small" data-act="filt" aria-expanded="${P.filtOpen}" aria-controls="fsheet">Sía</button>`}
+      <span class="row" style="gap:6px">${aidsButton(c)}${P.review ? '' : `<button class="btn small" data-act="filt" aria-expanded="${P.filtOpen}" aria-controls="fsheet">Sía</button>`}</span>
     </div>`;
-    el.innerHTML = `<div class="stack focus-sheet">${fbar}${filtersHTML()}${adaptBar}${body}</div>`;
+    const back = keepAidsScroll(el);
+    el.innerHTML = withAids(c, S, `<div class="stack focus-sheet">${fbar}${filtersHTML()}${adaptBar}${body}</div>`);
+    back();
     if (P.player) P.player.afterDraw(el);
   }
 
   el.onclick = e => {
+    if (aidsClick(e, c, draw)) return;
     if (P.player && P.player.click(e)) return;
     const rv = e.target.closest('[data-rv]'); if (rv) { P.review = rv.dataset.rv; next(); return draw(); }
     const chip = e.target.closest('.chip[data-t]');
@@ -144,6 +149,7 @@ export function render(ctx) {
   return {
     onKey(e) {
       if (e.key === 'Escape' && P.filtOpen) { e.preventDefault(); P.filtOpen = false; draw(); el.querySelector('.fbar [data-act="filt"]')?.focus(); return; }
+      if (aidsKey(e, c, draw)) return;
       if (P.player) P.player.key(e);
     }
   };
