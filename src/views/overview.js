@@ -10,6 +10,7 @@ import { ptsTxt } from '../engine/items/index.js';
 import { formatMeta } from './exam.js';
 import { topicNoun } from './itemmeta.js';
 import { hasSelf, selfOf, selfScore, writtenStats } from '../engine/self.js';
+import { hasImportance, tierOf, examShares } from '../engine/importance.js';
 
 export function render({ el, course: c, store, go }) {
   const S = store.state;
@@ -44,10 +45,12 @@ export function render({ el, course: c, store, go }) {
   // ---------- aðgerðir ----------
   const exam = `<button class="action main" data-act="exam"><h3>Taka próf <span class="mono">${formatMeta(c, first)}</span></h3><p>${first.pick.by === 'levels' ? 'Blandað eftir stigum. Lausnir birtast eftir skil.' : first.desc}</p></button>`;
   const wrong = `<button class="action" data-act="wrong"><h3>Villubankinn <span class="mono">${bank || ''}</span></h3><p>${bank ? 'Dæmi fer út þegar þú svarar því rétt tvisvar í röð.' : 'Tómur. Villur sem þú gerir lenda hér og koma aftur eftir 1, 3, 7 og 16 daga.'}</p></button>`;
+  // fag með flokkun eftir mikilvægi: æfing í dæmum eins og á prófinu, vegin eftir vægi flokka
+  const core = hasImportance(c) ? `<button class="action" data-act="core"><h3>Eins og á prófi <span class="mono">${count(e => e.type !== 'card' && tierOf(c, e) === 'kjarni')}</span></h3><p>Aðeins dæmi sem líkjast gömlu prófdæmunum, flokkarnir eftir vægi á prófinu.</p></button>` : '';
   let actions;
   if (lecture) {
     const A = S.settings.adapt[c.id] || { lvl: 1 };
-    actions = `<div class="actions four">${exam}
+    actions = `<div class="actions ${core ? 'five' : 'four'}">${exam}${core}
       <button class="action" data-act="adapt"><h3>Stigvaxandi <span class="mono">Stig ${A.lvl}</span></h3><p>Upp eftir þrjú rétt í röð, niður eftir tvö röng.</p></button>
       <button class="action" data-act="cards"><h3>Spjöld <span class="mono">${count(e => e.type === 'card')}</span></h3><p>Opnar skilningsspurningar með fyrirmyndarsvari. Engin einkunn.</p></button>${wrong}</div>`;
   } else if (written) {
@@ -55,8 +58,8 @@ export function render({ el, course: c, store, go }) {
       <button class="action" data-act="weak"><h3>Skrifleg dæmi</h3><p>Veikustu flokkarnir núna: ${wk.map(name).map(esc).join(' og ')}.</p></button>
       <button class="action" data-act="quick"><h3>Hraðæfing</h3><p>Stuttar spurningar án reiknivélar. Svarið slegið inn sem heiltala eða brot.</p></button></div>`;
   } else {
-    actions = `<div class="actions">${exam}
-      <button class="action" data-act="weak"><h3>Æfa veikustu flokkana</h3><p>${wk.map(name).map(esc).join(' og ')}, með útskýringu eftir hvert svar.</p></button>${wrong}</div>`;
+    actions = `<div class="actions${core ? ' pair' : ''}">${exam}${core}
+      <button class="action" data-act="weak"><h3>Æfa veikustu flokkana</h3><p>${examShares(c) ? 'Veikast miðað við vægi á prófinu: ' : ''}${wk.map(name).map(esc).join(' og ')}, með útskýringu eftir hvert svar.</p></button>${wrong}</div>`;
   }
 
   // ---------- staðan ----------
@@ -124,6 +127,7 @@ export function render({ el, course: c, store, go }) {
     if (a === 'weak') go(`#/fag/${c.id}/aefing?${written ? 'm=written&' : ''}t=${weakest(c, S, 2, written ? isW : undefined).join(',')}`);
     if (a === 'quick') go(`#/fag/${c.id}/aefing?m=quick`);
     if (a === 'adapt') go(`#/fag/${c.id}/aefing?m=adapt`);
+    if (a === 'core') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : ''}k=1`);
     if (a === 'cards') go(`#/fag/${c.id}/aefing?m=cards`);
     if (a === 'wrong') go(`#/fag/${c.id}/aefing?r=1`);
     if (a === 'topic') go(`#/fag/${c.id}/aefing?${written ? 'm=written&' : ''}t=${b.dataset.t}`);

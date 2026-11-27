@@ -67,9 +67,9 @@ describe('forgangsröð', () => {
     expect(topicPriority(c, S, 'tay')).toBe(6);
   });
 
-  it('hin fögin raða veikustu flokkum eins og áður', () => {
+  it('hin fögin hafa ekki sjálfsmat: ósnertir flokkar raðast eftir vægi á prófinu (engine/importance.js)', () => {
     const S = fresh(), c3 = byId.hag103g;
-    expect(weakest(c3, S, 2)).toEqual(c3.topics.filter(t => !t.review).slice(0, 2).map(t => t.id));
+    expect(weakest(c3, S, 2)).toEqual(['pen', 'key']);   // pen: 6 af 50 spurningum; key fyrstur af flokkunum með 4
   });
 });
 

@@ -743,3 +743,33 @@ Breyttir rafalar:
 **Hvað helst óbreytt:**
 - R-dæmi (`r`, `rtest`, R-stig rafala), krossar og tölusvör með einu reikniskrefi.
 - Auðkenni dæma, svo framvindan helst.
+
+## Mikilvægi æfinga fyrir prófið (27. nóv. 2026)
+
+Æfingin vegur dæmi eftir því hve líkt prófinu það er og hvern flokk eftir vægi hans á prófinu (`src/engine/importance.js`).
+
+- **`examShares(course)`**: hlutdeild flokka á prófinu.
+  - Hún er sótt úr `examWeights`, `blueprint`, `quota` eða `parts`, í þeirri röð.
+  - Lágmarkið er 3% á flokk.
+- **`course.importance`**: flokkun dæma. Hún er sett í `src/courses/index.js` úr `src/courses/importance/<fag>.js`, sem tengir auðkenni dæmis eða rafals við `[stig, tilvísun?]`. Stigin eru:
+  - `kjarni`, „Eins og á prófi“: þáttur 3;
+  - `grunnur`, undirstaða: þáttur 1, sjálfgefið;
+  - `jadar`, „Sjaldan á prófi“: þáttur 0,25.
+  - Gömul prófdæmi eru alltaf kjarni og spjöld eru ekki flokkuð.
+- **Valið á Æfingu**:
+
+  `weight(e) × þáttur × hlutdeild flokks / Σ þátta flokksins í pottinum`
+
+  Villubankinn og spjöld nota áfram `weight` / `cardWeight`. Prófin breytast ekki.
+- **`weakest()`**: án sjálfsmats raðar hún eftir (1 − hlutfall réttra) × hlutdeild.
+- **Viðmót**:
+  - merki á spjaldinu (kjarni og jaðar);
+  - sían „Mikilvægi“ á Æfingu (`?k=1`);
+  - aðgerðin „Eins og á prófi“ á yfirliti fags.
+- Framvinda og auðkenni eru óbreytt. Sían lifir aðeins í minni, eins og hinar síurnar.
+- Flokkuð fög eru HAG108G, HAG107G, HAG103G og HAG106G. HAG101G er ekki flokkað, því prófinu er lokið.
+- **Prófun**: `tests/importance.test.js` athugar að:
+  - öll auðkenni séu til;
+  - gömul prófdæmi séu kjarni;
+  - minnst 30% dæma séu kjarni;
+  - hver flokkur með minnst þrjú gömul prófdæmi eigi líka ný kjarnadæmi.

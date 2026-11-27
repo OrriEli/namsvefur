@@ -5,8 +5,12 @@ import hag103g from './hag103g.js';
 import hag106g from './hag106g.js';
 import hag107g from './hag107g.js';
 import hag108g from './hag108g.js';
+import { IMPORTANCE } from './importance/index.js';
 
 /** @type {import('../schema.js').Course[]} */
 export const COURSES = [hag101g, hag108g, hag107g, hag103g, hag106g];
+
+// mikilvægi dæma fyrir prófið (src/courses/importance/), utan við gögnin sem eru búin til úr gömlu síðunum
+for (const c of COURSES) if (IMPORTANCE[c.id]) c.importance = IMPORTANCE[c.id];
 
 export const courseById = id => COURSES.find(c => c.id === id) || null;

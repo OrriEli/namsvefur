@@ -1,7 +1,8 @@
 // Æfing í einbeitingarham: valmynd og haus fagsins hverfa, efst er mjó stika með leið til baka, titli,
 // framvindu lotunnar sem punktum og hnappnum „Sía“ (Esc lokar síunum). Síur á flokka, hluta, stig og uppruna; hættir fags (stigvaxandi og spjöld í 106/108, skrifleg dæmi
 // og hraðæfing í 101); villubanki. Atriðið sjálft er teiknað af spilaranum (player.js).
-// Fyrirspurnir: ?t=flokkar ?s=uppruni ?m=háttur ?l=stig ?r=due (villur á tíma) ?r=1 (allar villur)
+// Fyrirspurnir: ?t=flokkar ?s=uppruni ?m=háttur ?l=stig ?k=1 (aðeins eins og á prófi) ?r=due (villur á tíma) ?r=1 (allar villur)
+// Valið vegur hvern flokk eftir hlutdeild á prófinu og hvert dæmi eftir mikilvægi (engine/importance.js).
 
 import { entriesOf, weightedPick, cardWeight, instantiate, sourceLabel, inMode, modeOf } from '../engine/practice.js';
 import { inBank, isDue, nextDue, examOver } from '../engine/review.js';
@@ -9,11 +10,12 @@ import { SOURCES, SOURCE_LABELS } from '../schema.js';
 import { F, fmtWhen } from '../ui/format.js';
 import { esc, setFocus, dotsHTML } from '../ui/dom.js';
 import { createPlayer } from './player.js';
+import { importanceWeight, hasImportance, tierOf } from '../engine/importance.js';
 
 const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
 
 function stateOf(c) {
-  if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', review: null,
+  if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', core: false, review: null,
     player: null, n: 0, c: 0, res: [], recent: [], filtOpen: false });
   return states.get(c.id);
 }
@@ -31,9 +33,10 @@ export function render(ctx) {
   // fyrirspurn úr slóð
   if (query.has('m') && modeOf(c, query.get('m')) && P.mode !== query.get('m')) { P.mode = query.get('m'); P.review = null; reset(); P.n = P.c = 0; P.res = []; }
   if (query.has('t')) { const ts = query.get('t').split(',').filter(t => allTopics.includes(t)); if (ts.length) { P.topics = new Set(ts); P.source = 'all'; P.review = null; reset(); } }
-  else if (query.has('m') || query.has('s')) { P.topics = new Set(allTopics); }
+  else if (query.has('m') || query.has('s') || query.has('k')) { P.topics = new Set(allTopics); }
   if (query.has('s') && SOURCES.includes(query.get('s'))) { P.source = query.get('s'); P.review = null; reset(); }
   if (query.has('l')) { const ls = query.get('l').split(',').map(Number).filter(l => [1, 2, 3].includes(l)); if (ls.length) { P.levels = new Set(ls); reset(); } }
+  if (query.has('k')) { const k = query.get('k') === '1'; if (P.core !== k) { P.core = k; reset(); } }
   if (query.has('r')) { const r = query.get('r') === 'due' ? 'due' : 'all'; if (P.review !== r) { P.review = r; reset(); } }
 
   const mode = () => modeOf(c, P.mode);
@@ -42,6 +45,7 @@ export function render(ctx) {
     if (P.review) return examOver(c.id) ? [] : entriesOf(c).filter(e => (P.review === 'due' ? isDue(S.items[e.gid]) : inBank(S.items[e.gid])) && (!m || m.cards || inMode(e, m)));
     return entriesOf(c).filter(e => inMode(e, m) && P.topics.has(e.topic)
       && (m && m.cards ? true : P.source === 'all' || e.source === P.source)
+      && (!P.core || (m && m.cards) || tierOf(c, e) === 'kjarni')
       && (!c.levels || (m && m.cards) ? true : m && m.adapt ? e.level === adapt().lvl : P.levels.has(e.level)));
   };
 
@@ -56,7 +60,7 @@ export function render(ctx) {
     const list = pool(); const m = mode();
     if (!list.length) { P.player = null; return; }
     const cards = m && m.cards && !P.review;
-    const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : undefined);
+    const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : P.review ? undefined : importanceWeight(c, list));
     P.player = createPlayer({ course: c, item: instantiate(c, e), store, ...hooks() });
     P.recent.push(e.gid);
     const keep = cards ? 8 : m && m.quick ? 20 : 12;
@@ -85,6 +89,7 @@ export function render(ctx) {
       ${c.modes ? `<div class="frow"><span class="eyebrow">Háttur</span><div class="seg">${c.modes.map(x => `<button data-mode="${x.id}" aria-pressed="${P.mode === x.id}">${x.label}</button>`).join('')}</div></div>` : ''}
       ${c.levels && !(m && (m.cards || m.adapt)) ? `<div class="frow"><span class="eyebrow">Stig</span><div class="chips">${[1, 2, 3].map(l => `<button class="chip l${l}" data-lv="${l}" aria-pressed="${P.levels.has(l)}">${l} · ${c.levels[l].name}</button>`).join('')}</div></div>` : ''}
       ${m && m.cards ? '' : `<div class="frow"><span class="eyebrow">Uppruni</span><div class="seg">${['all', ...srcs].map(s => `<button data-s="${s}" aria-pressed="${P.source === s}">${s === 'all' ? 'Allt' : esc(sourceLabel(c, s, SOURCE_LABELS))}</button>`).join('')}</div></div>`}
+      ${hasImportance(c) && !(m && m.cards) ? `<div class="frow"><span class="eyebrow">Mikilvægi</span><div class="seg"><button data-core="0" aria-pressed="${!P.core}">Allt</button><button data-core="1" aria-pressed="${P.core}">Eins og á prófi</button></div></div>` : ''}
       <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum</span><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></div>
     </div></div>`;
   }
@@ -93,7 +98,7 @@ export function render(ctx) {
   function summary() {
     const m = mode();
     if (P.review) return `${pool().length} eftir í villubankanum`;
-    return `${P.topics.size === allTopics.length ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}`;
+    return `${P.topics.size === allTopics.length ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}${P.core && !(m && m.cards) ? ' · eins og á prófi' : ''}`;
   }
 
   function draw() {
@@ -124,6 +129,7 @@ export function render(ctx) {
     const lv = e.target.closest('[data-lv]'); if (lv) { const l = +lv.dataset.lv; if (P.levels.has(l) && P.levels.size > 1) P.levels.delete(l); else P.levels.add(l); next(); return draw(); }
     const md = e.target.closest('[data-mode]'); if (md) { P.mode = md.dataset.mode; P.source = 'all'; P.review = null; P.n = P.c = 0; P.res = []; next(); return draw(); }
     const seg = e.target.closest('.seg button[data-s]'); if (seg) { P.source = seg.dataset.s; next(); return draw(); }
+    const core = e.target.closest('.seg button[data-core]'); if (core) { P.core = core.dataset.core === '1'; next(); return draw(); }
     const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
     if (a.dataset.act === 'filt') { P.filtOpen = !P.filtOpen; draw(); if (P.filtOpen) el.querySelector('#fsheet button')?.focus(); else el.querySelector('.fbar [data-act="filt"]')?.focus(); return; }
     if (a.dataset.act === 'allt') { P.topics = new Set(allTopics); next(); draw(); }

@@ -2,6 +2,7 @@
 
 import { esc } from '../ui/dom.js';
 import { ptsTxt } from '../engine/items/index.js';
+import { importanceOf, TIERS } from '../engine/importance.js';
 
 const TY = { multi: 'Veldu allt sem á við', match: 'Pörun', num: 'Tölusvar' };
 const TAG = { old: 'old', gen: 'gen', sheet: 'db' };
@@ -26,5 +27,8 @@ export function itemMeta(c, it, num) {
   const pts = it.pts !== undefined ? ` · ${ptsTxt(it.pts)} st.` : '';
   const lv = it.level && c.levels ? `<span class="lv lv${it.level}">Stig ${it.level} · ${esc(c.levels[it.level].name)}</span>` : '';
   const tag = it.origin === 'mid' ? 'mid' : TAG[it.source] || '';
-  return `<div class="qmeta"><span class="row" style="gap:8px">${num ? `<span class="eyebrow">${num}</span>` : ''}<span class="ttag">${esc(topicLabel(c, it.topic))}</span>${typ || pts ? `<span class="eyebrow">${(typ + pts).replace(/^ · /, '')}</span>` : ''}${lv}</span><span class="tag ${tag}">${esc(it.src)}${it.r ? ' · R' : ''}</span></div>`;
+  // mikilvægi fyrir prófið: kjarni og jaðar fá merki, undirstaða ekki (gömul prófdæmi segja það sjálf í upprunanum)
+  const im = c.importance && it.source !== 'old' ? importanceOf(c, it) : null;
+  const imp = im && im.tier !== 'grunnur' ? `<span class="tag imp ${im.tier}">${TIERS[im.tier].label}${im.ref ? ' · ' + esc(im.ref) : ''}</span>` : '';
+  return `<div class="qmeta"><span class="row" style="gap:8px">${num ? `<span class="eyebrow">${num}</span>` : ''}<span class="ttag">${esc(topicLabel(c, it.topic))}</span>${typ || pts ? `<span class="eyebrow">${(typ + pts).replace(/^ · /, '')}</span>` : ''}${lv}${imp}</span><span class="tag ${tag}">${esc(it.src)}${it.r ? ' · R' : ''}</span></div>`;
 }

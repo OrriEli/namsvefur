@@ -173,6 +173,7 @@ kbd{border-radius:var(--radius-sm)}
 .note-in{font:inherit;font-size:var(--fs-sm);flex:2 1 260px;min-width:0;border:1px solid var(--rule-strong);padding:8px 10px;background:var(--surface);color:var(--ink);min-height:40px}
 .note-in.tags-in{flex:1 1 180px}
 .tag.sure{background:var(--warn-weak);color:var(--warn)}
+.tag.imp.kjarni{background:var(--good-weak);color:var(--good)} .tag.imp.jadar{background:var(--soft);color:var(--muted)}
 
 /* tillaga að blokk */
 .segs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
@@ -356,3 +357,10 @@ details.case:not([open])>summary::after{content:'Sýna'}
 .case-body{margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:var(--fs-sm);line-height:1.55}
 .case-body p{margin:0}
 .case-body .tt{font-size:var(--fs-sm)}
+/* yfirlit fags með „Eins og á prófi“ (fimm aðgerðir): prófið tekur tvo dálka efst */
+.actions.five{grid-template-columns:repeat(3,minmax(0,1fr))} .actions.five .main{grid-column:span 2}
+@media (max-width:860px){.actions.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.actions.five{grid-template-columns:1fr}.actions.five .main{grid-column:auto}}
+/* krossapróf með „Eins og á prófi“: fjórar aðgerðir í 2 × 2 */
+.actions.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:520px){.actions.pair{grid-template-columns:1fr}}
