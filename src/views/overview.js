@@ -11,6 +11,7 @@ import { formatMeta } from './exam.js';
 import { topicNoun } from './itemmeta.js';
 import { hasSelf, selfOf, selfScore, writtenStats } from '../engine/self.js';
 import { hasImportance, tierOf, examShares } from '../engine/importance.js';
+import { readiness } from '../engine/readiness.js';
 
 export function render({ el, course: c, store, go }) {
   const S = store.state;
@@ -62,6 +63,28 @@ export function render({ el, course: c, store, go }) {
       <button class="action" data-act="weak"><h3>Æfa veikustu flokkana</h3><p>${examShares(c) ? 'Veikast miðað við vægi á prófinu: ' : ''}${wk.map(name).map(esc).join(' og ')}, með útskýringu eftir hvert svar.</p></button>${wrong}</div>`;
   }
 
+  // ---------- hversu tilbúinn (engine/readiness.js) ----------
+  const R = readiness(c, S);
+  const tname = id => { const t = c.topics.find(x => x.id === id); return t.label ? `${t.label} · ${t.name}` : t.name; };
+  const grade = x => (Math.round(x * 100) / 10).toFixed(1).replace('.', ',');
+  const maxShare = R ? Math.max(...R.topics.map(x => x.share)) : 1;
+  const ready = !R ? '' : `<div class="panel stack" style="gap:12px">
+      <div class="row" style="justify-content:space-between"><h2>Hversu tilbúinn ertu?</h2><span class="hint">Út frá æfingunni, vegið eftir vægi á prófinu</span></div>
+      ${R.answers ? `<div class="rd">
+        <div class="rd-big"><b class="mono">${pctTxt(R.est)}</b><span>um ${grade(R.est)} af 10</span></div>
+        <div class="rd-band" role="img" aria-label="Líklega ${pctTxt(R.lo)} til ${pctTxt(R.hi)}; 50% þarf til að ná 5">
+          <span class="rd-track"><i class="rd-range" style="left:${R.lo * 100}%;width:${(R.hi - R.lo) * 100}%"></i><i class="rd-pass" style="left:50%"></i><i class="rd-dot" style="left:${R.est * 100}%"></i></span>
+          <span class="rd-ax mono"><span>0</span><span style="left:50%">5</span><span>10</span></span>
+        </div>
+      </div>
+      <p class="hint">Líklega ${pctTxt(R.lo)}–${pctTxt(R.hi)} · byggt á ${plural(R.answers, 'svari', 'svörum')}${R.untouched > 0.005 ? ` · ${pctTxt(R.untouched)} af prófinu óæft, þar er matið ágiskun` : ''}${last ? ` · síðasta æfingapróf ${pctTxt(last.max ? last.score / last.max : null)}` : ''}</p>`
+      : `<p>Ekki hægt að meta enn: svaraðu nokkrum dæmum eins og á prófi og þá birtist matið hér.</p>`}
+      ${R.next.length ? `<h3 class="eyebrow" style="margin:0">Mest að vinna</h3>
+      <ol class="prio">${R.next.map((id, i) => { const x = R.topics.find(y => y.t === id);
+        return `<li><span class="mono pn">${i + 1}</span><div style="min-width:0"><b>${esc(tname(id))}</b><span class="vh">Um ${pctTxt(x.share)} af prófinu · ${x.n ? `${pctTxt(x.acc)} rétt` : 'óæft'}</span>
+          <div class="pmini" aria-hidden="true">${thinBar('Vægi', x.share / maxShare, pctTxt(x.share))}${thinBar('Rétt', x.n ? x.acc : 0, x.n ? pctTxt(x.acc) : 'óæft')}</div></div><button class="btn small" data-act="rtopic" data-t="${id}">Æfa</button></li>`; }).join('')}</ol>` : ''}
+    </div>`;
+
   // ---------- staðan ----------
   let table;
   if (lecture) {
@@ -109,6 +132,7 @@ export function render({ el, course: c, store, go }) {
     ${running ? `<div class="panel row" style="justify-content:space-between"><span><b>${esc(running.label)}</b> er í gangi.</span><a class="btn primary" href="#/fag/${c.id}/prof">Halda áfram</a></div>` : ''}
     <div class="facts">${c.examInfo.facts.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('')}</div>
     ${actions}
+    ${ready}
     ${prio}
     <div class="panel stack" style="gap:10px">
       <div class="row" style="justify-content:space-between"><h2>${lecture ? `Staðan: ${esc(noun.many.toLowerCase())} × stig` : 'Staðan eftir flokkum'}</h2>${last ? `<p class="hint">Síðasta próf: <span class="mono">${ptsTxt(last.score)}/${ptsTxt(last.max)}</span> · ${esc(last.label)}</p>` : ''}</div>
@@ -127,6 +151,7 @@ export function render({ el, course: c, store, go }) {
     if (a === 'weak') go(`#/fag/${c.id}/aefing?${written ? 'm=written&' : ''}t=${weakest(c, S, 2, written ? isW : undefined).join(',')}`);
     if (a === 'quick') go(`#/fag/${c.id}/aefing?m=quick`);
     if (a === 'adapt') go(`#/fag/${c.id}/aefing?m=adapt`);
+    if (a === 'rtopic') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : written ? 'm=written&' : ''}t=${b.dataset.t}&k=1`);
     if (a === 'core') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : ''}k=1`);
     if (a === 'cards') go(`#/fag/${c.id}/aefing?m=cards`);
     if (a === 'wrong') go(`#/fag/${c.id}/aefing?r=1`);

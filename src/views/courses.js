@@ -1,10 +1,12 @@
-// Fög: leit í Blöðum allra faga efst og síðan eitt spjald á hvert fag, með næsta prófi og stöðunni.
+// Fög: leit í Blöðum allra faga efst og síðan eitt spjald á hvert fag, með næsta prófi, stöðunni og mati á því
+// hversu tilbúinn Orri er (engine/readiness.js).
 // ?q=leitarorð sýnir niðurstöður leitarinnar í stað listans (gömlu slóðirnar #/bladin og #/blodin vísa hingað).
 // Blað hvers fags er flipi á fagsíðunni.
 
 import { COURSES } from '../courses/index.js';
 import { courseProgress } from '../engine/stats.js';
 import { bankIds } from '../engine/review.js';
+import { readiness } from '../engine/readiness.js';
 import { buildIndex, search } from '../engine/sheets.js';
 import { nextExam, countdownShort } from '../ui/countdown.js';
 import { plural } from '../ui/format.js';
@@ -19,8 +21,10 @@ function courseList(S) {
   const at = c => { const x = nextExam(c.id); return x && x.at ? new Date(x.at).getTime() : Infinity; };
   return `<ul class="rows">${[...COURSES].sort((a, b) => at(a) - at(b)).map(c => {
     const bank = bankIds(S, c.id).length;
+    const R = readiness(c, S);   // mat á prófinu, aðeins þegar eitthvað hefur verið æft
+    const ready = R && R.answers ? ` · ~${Math.round(R.est * 100)}% tilbúinn` : '';
     return `<li><a class="rowlink" href="#/fag/${c.id}" style="--cc:var(${c.color})"><span class="rname"><span class="cchip">${c.code}</span><b>${esc(c.name)}</b></span><span class="rright">${countdownShort(nextExam(c.id))}</span>
-      <span class="rsub">${progressBars(courseProgress(c, S))}<span class="hint">${plural(c.items.length, 'spurning', 'spurningar')} og ${plural(c.gens.length, 'rafall', 'rafalar')}${bank ? ` · ${bank} í villubanka` : ''}</span></span></a></li>`;
+      <span class="rsub">${progressBars(courseProgress(c, S))}<span class="hint">${plural(c.items.length, 'spurning', 'spurningar')} og ${plural(c.gens.length, 'rafall', 'rafalar')}${bank ? ` · ${bank} í villubanka` : ''}${ready}</span></span></a></li>`;
   }).join('')}</ul>`;
 }
 

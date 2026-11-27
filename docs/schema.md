@@ -773,3 +773,32 @@ Breyttir rafalar:
   - gömul prófdæmi séu kjarni;
   - minnst 30% dæma séu kjarni;
   - hver flokkur með minnst þrjú gömul prófdæmi eigi líka ný kjarnadæmi.
+
+## „Hversu tilbúinn ertu?“ og eigið A4-formúlublað (27. nóv. 2026)
+
+### Matið (`src/engine/readiness.js`)
+- **`readiness(course, state, { now, exams })`** skilar `null` ef ekkert próf er eftir eða fagið gefur ekki vægi flokka.
+- **Hlutfall rétts í flokki** kemur úr kjarnadæmum.
+  - Ef þau hafa færri en 5 svör bætast öll dæmi flokksins við.
+  - Svar eldra en 14 daga vegur hálft.
+  - Dempað: `(num + 2) / (den + 4)`.
+- **Matið:** `est = Σ hlutdeild × acc`, með ~95% bili.
+  - `untouched` er hlutdeild prófsins í flokkum án svara.
+  - `next` eru tveir flokkar með hæst `hlutdeild × (0,85 − acc)`.
+- **Hvar það sést:**
+  - spjald á yfirliti fags;
+  - „~X% tilbúinn“ í lista faga.
+
+### Formúlublaðið (`src/engine/a4sheet.js` og `src/views/sheet.js`)
+- **Uppbrot:** `boxesOf(html)` brýtur `course.sheet.a4.html` upp í hliðar, kafla og línur.
+  - Kafli er auðkenndur með fyrirsögn, lína með `kafli#n`.
+- **Samsetning:** `buildA4(html, mine, { edit, extra, mark })` setur blaðið saman aftur.
+- **Geymsla:** valið er í `settings.sheet[fag] = { hide, side, notes, ts }`.
+  - `fresh()` hefur `sheet: {}`.
+  - `mergeStates` lætur nýrra `ts` ráða.
+- **Viðvörun um yfirflæði:** mælt utan skjás í breiddinni sem sést og í 794 px.
+  - Mælt er eftir fyrstu teikningu og aftur þegar letur formúlanna hefur hlaðist.
+  - Kafli sem lendir í dálki hægra megin við blaðið er nefndur.
+- **Tvær lagfæringar:**
+  - `.box` (villubankinn) lagðist á `.a4b.box`, svo letrið var of stórt.
+  - Litir blaðsins eru festir við ljósa þemað.

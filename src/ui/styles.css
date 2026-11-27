@@ -364,3 +364,47 @@ details.case:not([open])>summary::after{content:'Sýna'}
 /* krossapróf með „Eins og á prófi“: fjórar aðgerðir í 2 × 2 */
 .actions.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:520px){.actions.pair{grid-template-columns:1fr}}
+/* „Hversu tilbúinn ertu?“ á Yfirliti fags (engine/readiness.js): stór tala og bil á kvarðanum 0–10 með 5 merkt */
+.rd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-5);align-items:center}
+.rd-big{display:flex;flex-direction:column;gap:2px}
+.rd-big b{font-family:var(--font-serif);font-weight:500;font-size:var(--fs-3xl);line-height:1;color:var(--ink)}
+.rd-big span{font-size:var(--fs-sm);color:var(--ink-2)}
+.rd-band{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rd-track{position:relative;height:12px;border-radius:999px;background:var(--surface-sunken);border:1px solid var(--rule)}
+.rd-track i{position:absolute;top:0;bottom:0}
+.rd-range{background:var(--accent-weak);border-left:2px solid var(--accent);border-right:2px solid var(--accent);border-radius:999px}
+.rd-pass{width:2px;margin-left:-1px;top:-4px!important;bottom:-4px!important;background:var(--ink-3)}
+.rd-dot{width:14px;height:14px;margin:-2px 0 0 -7px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.rd-ax{position:relative;display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--ink-2)}
+.rd-ax span[style]{position:absolute;transform:translateX(-50%)}
+@media (max-width:520px){.rd{grid-template-columns:1fr;gap:var(--sp-3)}}
+/* Eigið A4-formúlublað (views/sheet.js, engine/a4sheet.js). Blaðið sjálft er hvítt „pappír“ í báðum þemum. */
+.a4warn{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--radius-sm);background:var(--warn-weak);color:var(--warn);font-weight:600}
+.a4probe{position:absolute!important;left:-10000px;top:0;width:794px;visibility:hidden;pointer-events:none}
+.a4tools .a4add{gap:8px;flex-wrap:wrap}
+.a4tools .a4add input{flex:1 1 220px;min-width:0;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit}
+.a4tools .a4add select{padding:6px 8px;border:1px solid var(--rule-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit}
+.a4notes{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.a4notes li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.a4notes li>span:nth-child(2){flex:1 1 auto;min-width:0}
+.a4edit .a4wrap:not(.a4probe) .a4page{aspect-ratio:auto;min-height:0}
+.a4edit .a4wrap:not(.a4probe) .a4in{height:auto}
+.a4edit .a4wrap:not(.a4probe) .a4cols{overflow:visible;column-fill:balance}
+.a4ctl{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;margin:0 0 .5cqw;font-family:var(--font-sans);font-size:1.15cqw;color:#222}
+.a4ctl label{display:inline-flex;gap:.4cqw;align-items:center;cursor:pointer}
+.a4ctl input{width:1.6cqw;height:1.6cqw;min-width:14px;min-height:14px;accent-color:#111}
+.a4ctl button{font:inherit;padding:.2cqw .7cqw;border:.1cqw solid #555;border-radius:.4cqw;background:#fff;color:#111;cursor:pointer}
+.a4pct{margin-left:auto;color:#333}
+.a4b.off{opacity:.4}
+.a4line{display:flex;align-items:flex-start;gap:.3cqw}
+.a4line>:first-child{flex:1 1 auto;min-width:0}
+.a4line.off>:first-child{opacity:.35;text-decoration:line-through}
+.a4x{flex:none;min-width:22px;min-height:22px;border:0;background:none;color:#444;cursor:pointer;font-size:1.3cqw;line-height:1}
+.a4x:hover,.a4x:focus-visible{color:#000;background:#e6e6e2;border-radius:.3cqw}
+.a4b.mine{border:.18cqw dashed #111;padding:.8cqw 1cqw .7cqw}
+/* A4-blaðið er hvítur pappír í báðum þemum: litabreytur þemans (sem fyrirsagnir og málsgreinar nota) eru festar
+   við ljósa þemað innan blaðsins, annars verður texti ljós á hvítu í dökku þema */
+.a4page{--ink:#111;--ink-2:#222;--ink-3:#555;--muted:#555;--rule:#c8c8c8;color-scheme:light}
+/* .box á vefnum (spjöldin í villubankanum) leggst líka á .a4b.box á A4-blaðinu: stærra letur, lágmarkshæð og
+   flex ýttu framhliðinni yfir mörkin. Kassinn á blaðinu heldur útliti gömlu síðunnar (legacy.css). */
+.a4b.box{display:block;position:static;min-height:0;gap:0;overflow:visible;border-radius:0;font-size:inherit;color:inherit}

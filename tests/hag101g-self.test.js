@@ -130,7 +130,7 @@ describe('Yfirlit', () => {
   it('hin fögin fá hvorki forgangsröð né Mat-dálk', () => {
     for (const x of courses.filter(x => x.id !== 'hag101g')) {
       const html = draw(x, fresh());
-      expect(html).not.toContain('class="prio"');
+      expect(html).not.toContain('<h2>Forgangsröð</h2>');   // „Mest að vinna“ (readiness) notar sama listastíl .prio
       expect(html).not.toContain('selfpill');
     }
   });
