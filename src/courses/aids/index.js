@@ -1,7 +1,12 @@
 // Gögnin sem fylgja prófinu og má hafa við hliðina á æfingunni og prófunum (views/aids.js):
 //   HAG108G: formúlublað kennarans (aðeins PMF/PDF og CDF) og töflurnar Φ, t, χ² og F úr Blaðinu.
 //   HAG106G: eigið A4-formúlublað (engine/a4sheet.js), eins og Orri hefur sett það upp á Blaðinu.
-// `section` vísar í kafla á Blaðinu (course.sheet.sections), `html` er efni sem er ekki á Blaðinu.
+// `section` vísar í kafla á Blaðinu (course.sheet.sections), `html` er efni sem er ekki á Blaðinu,
+// `pages` eru myndir af síðum (PDF teiknað í 216 dpi) sem má þysja inn í.
+
+// Formúlublað Orra í HAG108G (Formulublad_HAG108G.pdf), tvær síður: líkindafræði og tölfræði.
+import blad1 from './hag108g-blad-1.png';
+import blad2 from './hag108g-blad-2.png';
 
 // Formúlublað HAG108G: sömu formúlur og blaðið sem fylgir prófinu, í eigin uppsetningu (blaðið sjálft lítur öðruvísi út).
 const F108 = `<p class="hint">Sömu formúlur og á blaðinu sem fylgir prófinu, í eigin uppsetningu. Á blaðinu eru <b>engin</b> væntigildi, dreifnir, öryggisbil eða prófstærðir.</p>
@@ -19,7 +24,8 @@ export const AIDS = {
   hag108g: {
     title: 'Formúlublað og töflur',
     tabs: [
-      { id: 'f', label: 'Formúlublað', html: F108 },
+      { id: 'mitt', label: 'Þitt blað', pages: [blad1, blad2], w: 1788, h: 2526, alt: 'Formúlublað HAG108G' },
+      { id: 'f', label: 'Blað prófsins', html: F108 },
       { id: 'phi', label: 'Φ', section: 'hag108g-Φ' },
       { id: 't', label: 't', section: 'hag108g-t' },
       { id: 'chi', label: 'χ²', section: 'hag108g-χ²' },

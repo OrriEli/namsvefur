@@ -23,7 +23,10 @@ describe('formúlublaðið við hliðina á dæmunum', () => {
     let html = withAids(c, S, '<p>dæmi</p>');
     expect(html).toContain('<p>dæmi</p>');
     expect(html).toContain('Formúlublað og töflur');
-    expect(html).toContain('Bernoulli');
+    expect(html).toContain('Þitt blað');
+    expect(html).toMatch(/<img src="[^"]*hag108g-blad-1[^"]*\.png"/);
+    expect(html).toContain('alt="Formúlublað HAG108G, bls. 2"');
+    expect(html).toContain('data-zoom="in"');
     const click = sel => aidsClick({ target: { closest: s => (s === sel ? { dataset: { aidTab: 'F' } } : null) } }, c, redraw);
     expect(click('[data-aid-tab]')).toBe(true);
     html = withAids(c, S, '');
@@ -32,6 +35,22 @@ describe('formúlublaðið við hliðina á dæmunum', () => {
     expect(withAids(c, S, '')).not.toContain('id="aids"');
     expect(key('x')).toBe(false);
     expect(n).toBe(3);
+  });
+
+  it('þysjað inn í myndasíðurnar: haldið innan marka og prósentan uppfærð', async () => {
+    const { zoomTo } = await import('../src/views/aids.js');
+    const pages = { style: {} }, pct = { textContent: '' };
+    const b = { scrollLeft: 0, scrollTop: 100, getBoundingClientRect: () => ({ left: 0, top: 0, width: 400, height: 300 }),
+      querySelector: () => pages, closest: () => ({ querySelector: () => pct }) };
+    const u = { zoom: 1 };
+    zoomTo(b, u, 2);
+    expect(u.zoom).toBe(2);
+    expect(pages.style.width).toBe('200%');
+    expect(pct.textContent).toBe('200%');
+    expect(b.scrollLeft).toBe(200);          // miðjan helst á sama stað
+    expect(b.scrollTop).toBe(350);
+    zoomTo(b, u, 99); expect(u.zoom).toBe(5);
+    zoomTo(b, u, 0.1); expect(u.zoom).toBe(1);
   });
 
   it('HAG106G sýnir eigið blað: falinn kafli sést ekki í spjaldinu', () => {

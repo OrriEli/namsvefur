@@ -806,10 +806,11 @@ Breyttir rafalar:
 ## Formúlublaðið við hliðina á dæmunum (27. nóv. 2026)
 
 - **Gögn:** `src/courses/aids/index.js` (`course.aids`, sett í `src/courses/index.js`).
-  - HAG108G: formúlublaðið (PMF/PDF og CDF í eigin uppsetningu) og flipar úr köflum Blaðsins: Φ, t, χ², F og uppfletting.
+  - HAG108G: „Þitt blað“ (formúlublað Orra, tvær síður sem PNG-myndir teiknaðar úr PDF í 216 dpi, `hag108g-blad-1/2.png`), „Blað prófsins“ (PMF/PDF og CDF í eigin uppsetningu) og flipar úr köflum Blaðsins: Φ, t, χ², F og uppfletting.
   - HAG106G: eigið A4-blað, framhlið og bakhlið, úr `buildA4` með `sheetChoice`.
 - **Viðmót** (`src/views/aids.js`):
   - Hnappurinn „Blað“ og flýtilykillinn T opna spjaldið á Æfingu og í prófum á tíma. Esc lokar.
   - Breiður skjár (≥ 1100 px): spjaldið er hægra megin og fast við skjáinn.
   - Mjór skjár: spjaldið rennur upp neðan frá.
-  - Staðan (opið, flipi, stærð) lifir í minni og er sameiginleg fyrir æfingu og próf. Ekkert er vistað.
+  - Staðan (opið, flipi, stærð, aðdráttur) lifir í minni og er sameiginleg fyrir æfingu og próf. Ekkert er vistað.
+  - Myndasíður (flipi með `pages`) má þysja 100–500 %: − / + / Passa, Ctrl + skrun eða klíp á snertifleti, klíp með tveimur fingrum og tvísmellur. Músin dregur blaðið til. `zoomTo` breytir aðeins DOM-inu og heldur punktinum undir bendlinum kyrrum.

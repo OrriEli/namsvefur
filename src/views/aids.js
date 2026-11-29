@@ -2,6 +2,8 @@
 // um flipa. Efnið er það sem fylgir prófinu (src/courses/aids): í HAG108G formúlublað kennarans og töflurnar,
 // í HAG106G eigið A4-blað Orra (engine/a4sheet.js). Á breiðum skjá er spjaldið hægra megin við dæmið; á mjóum
 // skjá rennur það upp neðan frá og dæmið skrunast fyrir ofan. Flýtilykill: T.
+// Síður sem eru myndir (flipi með `pages`) má þysja: hnapparnir − / + / Passa, Ctrl + skrun (eða klípa á
+// snertifleti), klípa með tveimur fingrum, tvísmella; músin dregur blaðið til.
 //
 // Notkun í sýn:  html = withAids(c, state, efni) · smell: if (aidsClick(e, c, endurteikna)) return;
 //                lykill: if (aidsKey(e, c, endurteikna)) return; · skrunstaða: const back = keepAidsScroll(el); …; back();
@@ -10,7 +12,8 @@ import { esc } from '../ui/dom.js';
 import { buildA4, sheetChoice, children } from '../engine/a4sheet.js';
 
 const ui = new Map();   // { open, tab, big } fyrir hvert fag; lifir á milli dæma og flipa
-const uiOf = c => ui.get(c.id) || (ui.set(c.id, { open: false, tab: c.aids.tabs[0].id, big: false }), ui.get(c.id));
+const uiOf = c => ui.get(c.id) || (ui.set(c.id, { open: false, tab: c.aids.tabs[0].id, big: false, zoom: 1 }), ui.get(c.id));
+const Z_MIN = 1, Z_MAX = 5, Z_STEP = 1.25;
 const a4cache = new Map();   // fag → { ts, pages }: blaðið er sett saman aðeins þegar valinu er breytt
 
 export const hasAids = c => !!c.aids;
@@ -33,6 +36,11 @@ function a4pages(c, state) {
 }
 
 function body(c, state, tab) {
+  if (tab.pages) {
+    const z = uiOf(c).zoom;
+    return `<div class="zoompages" style="width:${z * 100}%">${tab.pages.map((src, i) =>
+      `<img src="${src}" alt="${esc(tab.alt)}, bls. ${i + 1}" width="${tab.w}" height="${tab.h}" draggable="false" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div>`;
+  }
   if (tab.html) return tab.html;
   if (tab.section) { const s = c.sheet.sections.find(x => x.id === tab.section); return s ? s.html : ''; }
   if (tab.page !== undefined) return `<div class="a4wrap aids-a4">${a4pages(c, state)[tab.page] || ''}</div>`;
@@ -46,11 +54,12 @@ export function withAids(c, state, inner) {
   if (!u.open) return `<div class="aidlay">${inner}</div>`;
   const tab = c.aids.tabs.find(t => t.id === u.tab) || c.aids.tabs[0];
   const tabs = c.aids.tabs.map(t => `<button data-aid-tab="${t.id}" aria-pressed="${t.id === tab.id}">${esc(t.label)}</button>`).join('');
+  const zbar = tab.pages ? `<div class="zoombar"><button class="btn small" data-zoom="out" aria-label="Minnka">−</button><output class="zoompct" aria-live="polite">${Math.round(u.zoom * 100)}%</output><button class="btn small" data-zoom="in" aria-label="Stækka">+</button><button class="btn small" data-zoom="fit">Passa</button><span class="hint">Ctrl + skrun, klípa eða tvísmella</span></div>` : '';
   return `<div class="aidlay open"><div class="aidmain">${inner}</div>
-    <aside class="aids" id="aids" aria-label="${esc(c.aids.title)}">
+    <aside class="aids" id="aids" data-aids="${c.id}" aria-label="${esc(c.aids.title)}">
       <div class="aids-head"><b>${esc(c.aids.title)}</b><span class="row" style="gap:6px">${c.aids.a4 ? `<button class="btn small" data-act="aid-big" aria-pressed="${u.big}">${u.big ? 'Minnka' : 'Stækka'}</button>` : ''}<button class="btn small" data-act="aids" aria-label="Loka blaðinu">×</button></span></div>
       <div class="seg aids-tabs" role="tablist">${tabs}</div>
-      <div class="aids-body sheet${u.big ? ' big' : ''}">${body(c, state, tab)}</div>
+      ${zbar}<div class="aids-body sheet${u.big ? ' big' : ''}${tab.pages ? ' zoombody' : ''}">${body(c, state, tab)}</div>
     </aside></div>`;
 }
 
@@ -61,6 +70,12 @@ export function aidsClick(e, c, redraw) {
   if (e.target.closest('[data-act="aids"]')) { u.open = !u.open; redraw(); return true; }
   const t = e.target.closest('[data-aid-tab]'); if (t) { u.tab = t.dataset.aidTab; redraw(); return true; }
   if (e.target.closest('[data-act="aid-big"]')) { u.big = !u.big; redraw(); return true; }
+  const zb = e.target.closest('[data-zoom]');
+  if (zb) {
+    const b = zb.closest('#aids').querySelector('.zoombody'), d = zb.dataset.zoom;
+    if (b) zoomTo(b, u, d === 'fit' ? Z_MIN : d === 'in' ? u.zoom * Z_STEP : u.zoom / Z_STEP);
+    return true;
+  }
   return !!e.target.closest('#aids');
 }
 
@@ -78,3 +93,59 @@ export function keepAidsScroll(el) {
   const b = el.querySelector('.aids-body'); const y = b ? b.scrollTop : 0, x = b ? b.scrollLeft : 0;
   return () => { const n = el.querySelector('.aids-body'); if (n) { n.scrollTop = y; n.scrollLeft = x; } };
 }
+
+/**
+ * Þysjar myndasíðurnar í `b` (.zoombody) í `z` sinnum breidd spjaldsins, svo punkturinn (cx, cy) á skjánum
+ * (miðjan ef hann vantar) haldist á sama stað. Breytir aðeins DOM-inu, sýnin er ekki teiknuð upp á nýtt.
+ */
+export function zoomTo(b, u, z, cx, cy) {
+  const pages = b.querySelector('.zoompages'); if (!pages) return;
+  z = Math.min(Z_MAX, Math.max(Z_MIN, Math.round(z * 100) / 100));
+  if (z === u.zoom) return;
+  const r = b.getBoundingClientRect();
+  const ox = cx == null ? r.width / 2 : cx - r.left, oy = cy == null ? r.height / 2 : cy - r.top;
+  const k = z / u.zoom, x = (b.scrollLeft + ox) * k - ox, y = (b.scrollTop + oy) * k - oy;
+  u.zoom = z; pages.style.width = z * 100 + '%';
+  b.scrollLeft = x; b.scrollTop = y;
+  const pct = b.closest('#aids')?.querySelector('.zoompct'); if (pct) pct.textContent = Math.round(z * 100) + '%';
+}
+
+// Bendingar á myndasíðunum. Sýnirnar teikna innihaldið upp á nýtt eftir hvert svar, svo hlustað er á skjalinu.
+function installZoom() {
+  const at = e => { const b = e.target.closest && e.target.closest('.zoombody'); const a = b && b.closest('#aids'); const u = a && ui.get(a.dataset.aids); return u ? { b, u } : null; };
+  document.addEventListener('wheel', e => {   // Ctrl + skrun; klíp á snertifleti kemur líka svona í Chrome/Firefox
+    if (!e.ctrlKey) return; const h = at(e); if (!h) return;
+    e.preventDefault(); zoomTo(h.b, h.u, h.u.zoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+  }, { passive: false });
+  let g = null;   // Safari: klíp á snertifleti
+  document.addEventListener('gesturestart', e => { const h = at(e); if (!h) return; e.preventDefault(); g = { ...h, z0: h.u.zoom }; });
+  document.addEventListener('gesturechange', e => { if (!g) return; e.preventDefault(); zoomTo(g.b, g.u, g.z0 * e.scale, e.clientX, e.clientY); });
+  document.addEventListener('gestureend', () => { g = null; });
+  document.addEventListener('dblclick', e => {
+    const h = at(e); if (!h) return;
+    e.preventDefault(); zoomTo(h.b, h.u, h.u.zoom > 1.05 ? Z_MIN : 2.5, e.clientX, e.clientY);
+  });
+  // tveir fingur klípa; músin dregur blaðið til (fingur skruna sjálfir)
+  const pts = new Map(); let pinch = null, drag = null;
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  const mid = () => { const [a, b] = [...pts.values()]; return [(a.x + b.x) / 2, (a.y + b.y) / 2]; };
+  document.addEventListener('pointerdown', e => {
+    const h = at(e); if (!h) return;
+    if (e.pointerType === 'touch') {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) pinch = { ...h, d0: dist(), z0: h.u.zoom };
+    } else if (e.button === 0 && e.target.tagName === 'IMG') {
+      drag = { b: h.b, x: e.clientX, y: e.clientY, l: h.b.scrollLeft, t: h.b.scrollTop };
+      h.b.classList.add('dragging'); e.preventDefault();
+    }
+  });
+  document.addEventListener('pointermove', e => {
+    if (pts.has(e.pointerId)) {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && pts.size === 2) { const [x, y] = mid(); zoomTo(pinch.b, pinch.u, pinch.z0 * dist() / pinch.d0, x, y); }
+    } else if (drag) { drag.b.scrollLeft = drag.l - (e.clientX - drag.x); drag.b.scrollTop = drag.t - (e.clientY - drag.y); }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (drag) { drag.b.classList.remove('dragging'); drag = null; } };
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}
+if (typeof document !== 'undefined') installZoom();
