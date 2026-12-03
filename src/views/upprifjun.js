@@ -47,6 +47,7 @@ export function render({ app, store }) {
     redraw: draw,
     tally: () => '',
     onDone: (score, ok) => { R.results.push({ course: R.queue[R.i].course, score, ok }); },
+    onFix: () => { const r = R.results[R.results.length - 1]; if (r) { r.score = 1; r.ok = true; } },
     onNext: () => { if (!R.player.st.done) R.results.push({ course: R.queue[R.i].course, score: 0, ok: false, skipped: true }); R.i++; load(); draw(); window.scrollTo(0, 0); }
   });
 

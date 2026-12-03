@@ -54,7 +54,9 @@ export function render(ctx) {
   const hooks = () => ({
     redraw: draw,
     tally: it => it.type === 'card' ? '<span class="hint">Spjöld telja ekki í einkunn</span>' : '',
-    onDone: (score, ok) => { if (P.player.item.type === 'card') return; P.n++; P.c += score; P.res.push(!!ok); const mm = mode(); if (mm && mm.adapt && !P.review) adaptAfter(ok); },
+    onDone: (score, ok) => { if (P.player.item.type === 'card') return; P.n++; P.c += score; P.res.push(!!ok); P.adaptWas = null; const mm = mode(); if (mm && mm.adapt && !P.review) { P.adaptWas = { ...adapt() }; adaptAfter(ok); } },
+    // „Merkja sem rétt“: einkunn æfingarinnar og aðlögun stigs eins og svarið hefði verið rétt frá upphafi
+    onFix: old => { P.c += 1 - old; P.res[P.res.length - 1] = true; if (P.adaptWas) { S.settings.adapt[c.id] = P.adaptWas; P.adaptWas = null; adaptAfter(true); } else store.save(); },
     onNext: () => { next(); draw(); window.scrollTo(0, 0); }
   });
 
