@@ -139,7 +139,7 @@ export function render({ el, course: c, store, go }) {
       ${table}
     </div>
     ${c.examInfo.callout || ''}
-    <p class="foot">Flýtilyklar: <kbd>1</kbd>–<kbd>9</kbd> velja svar og <kbd>Enter</kbd> svarar eða fer í næstu spurningu.${written ? ' Í skriflegum dæmum: <kbd>H</kbd> vísbending, <kbd>N</kbd> næsta skref, <kbd>A</kbd> öll skref, <kbd>R</kbd>/<kbd>V</kbd> rétt eða vantaði.' : ''}</p>
+    <p class="foot">Flýtilyklar: <kbd>1</kbd>–<kbd>9</kbd> velja svar, <kbd>Enter</kbd> svarar eða fer í næstu spurningu og <kbd>→</kbd> sleppir spurningunni.${written ? ' Í skriflegum dæmum: <kbd>H</kbd> vísbending, <kbd>N</kbd> næsta skref, <kbd>A</kbd> öll skref, <kbd>R</kbd>/<kbd>V</kbd> rétt eða vantaði.' : ''}</p>
   </div>`;
 
   el.onclick = e => {

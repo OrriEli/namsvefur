@@ -127,7 +127,7 @@ export function createPlayer(o) {
       const tot = stepTotal(it), shown = r.st.filter(x => x === 2).length;
       const got = it.steps.reduce((s, x, i) => s + (r.mk[i] ? x.p : 0), 0);
       const ctrl = done ? `<div class="result"><span class="verdict ${got === tot ? 'ok' : 'no'}">${got}/${tot} stig</span><span class="hint">${st.ok ? (got === tot ? 'Fullt hús.' : 'Nóg til að teljast rétt.') : 'Dæmið fer í villubankann og kemur aftur' + (it.source === 'gen' ? ' með nýjum tölum.' : '.')}</span><button class="btn primary" data-act="next" style="margin-left:auto">Næsta dæmi <kbd style="margin-left:6px">Enter</kbd></button></div>`
-        : st.pending ? '' : `<div class="row"><button class="btn small" data-act="hint" ${r.st.every(x => x >= 1) ? 'disabled' : ''}>Vísbending <kbd>H</kbd></button><button class="btn small" data-act="step" ${shown === it.steps.length ? 'disabled' : ''}>Næsta skref <kbd>N</kbd></button><button class="btn small" data-act="all" ${shown === it.steps.length ? 'disabled' : ''}>Sýna alla lausnina <kbd>A</kbd></button>${shown === it.steps.length ? '<button class="btn small good" data-act="allok">Allt rétt hjá mér</button>' : ''}<button class="btn small" data-act="skip" style="margin-left:auto">Sleppa</button></div>`;
+        : st.pending ? '' : `<div class="row"><button class="btn small" data-act="hint" ${r.st.every(x => x >= 1) ? 'disabled' : ''}>Vísbending <kbd>H</kbd></button><button class="btn small" data-act="step" ${shown === it.steps.length ? 'disabled' : ''}>Næsta skref <kbd>N</kbd></button><button class="btn small" data-act="all" ${shown === it.steps.length ? 'disabled' : ''}>Sýna alla lausnina <kbd>A</kbd></button>${shown === it.steps.length ? '<button class="btn small good" data-act="allok">Allt rétt hjá mér</button>' : ''}<button class="btn small" data-act="skip" style="margin-left:auto">Sleppa <kbd>→</kbd></button></div>`;
       main = `<div class="qtext">${it.q}</div>
         <div class="solhead"><span class="hint">Leystu á blað fyrst. Lausnin er í ${it.steps.length} skrefum, ${tot} stig.</span>${tally}</div>
         ${confRow()}${ctrl}${growHTML()}${renderSteps(it, r, {})}${done && it.e ? `<div class="expl">${it.e}</div>` : ''}${noteRow()}`;
@@ -135,14 +135,14 @@ export function createPlayer(o) {
     } else if (it.type === 'card') {
       const p = S.items[it.gid];
       main = renderAnswer(it, r, { reveal: done });
-      foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? `<button class="btn small ${p && p.again ? 'again' : ''}" data-act="again">${p && p.again ? '✓ Sýna aftur' : 'Sýna aftur'}</button><button class="btn primary" data-act="next">Næsta <kbd style="margin-left:6px">Enter</kbd></button>` : '<button class="btn primary" data-act="flip">Snúa spjaldinu <kbd style="margin-left:6px">Enter</kbd></button><button class="btn small" data-act="skip">Sleppa</button>'}</span></div>`;
+      foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? `<button class="btn small ${p && p.again ? 'again' : ''}" data-act="again">${p && p.again ? '✓ Sýna aftur' : 'Sýna aftur'}</button><button class="btn primary" data-act="next">Næsta <kbd style="margin-left:6px">Enter</kbd></button>` : '<button class="btn primary" data-act="flip">Snúa spjaldinu <kbd style="margin-left:6px">Enter</kbd></button><button class="btn small" data-act="skip">Sleppa <kbd>→</kbd></button>'}</span></div>`;
     } else {
       const sol = it.solution ? (st.showSol ? `<div class="qtext">${it.solution.q}</div>${renderSteps(it.solution, { st: [], mk: it.solution.steps.map(() => null) }, { reveal: true, noMark: true })}` : '<button class="btn small" data-act="sol" style="width:fit-content">Sýna allan útreikninginn</button>') : '';
       const fix = canFix() ? '<div class="fixrow"><button class="btn small" data-act="fix">Merkja sem rétt <kbd>M</kbd></button><span class="hint">Ef villan var smávægileg, t.d. innsláttarvilla í reiknivél.</span></div>'
         : st.fixed ? '<div class="fixrow"><span class="tag fixed">✓ Merkt sem rétt</span><span class="hint">Svarið telst rétt.</span></div>' : '';
       main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
       foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? '<button class="btn primary" data-act="next">Næsta spurning <kbd style="margin-left:6px">Enter</kbd></button>'
-        : st.pending ? '' : `${it.type !== 'mc' ? `<button class="btn primary small" data-act="submit" ${answered(it, r) ? '' : 'disabled'}>Svara <kbd style="margin-left:6px">Enter</kbd></button>` : ''}<button class="btn small" data-act="skip">Sleppa</button>`}</span></div>`;
+        : st.pending ? '' : `${it.type !== 'mc' ? `<button class="btn primary small" data-act="submit" ${answered(it, r) ? '' : 'disabled'}>Svara <kbd style="margin-left:6px">Enter</kbd></button>` : ''}<button class="btn small" data-act="skip">Sleppa <kbd>→</kbd></button>`}</span></div>`;
     }
     return `<div class="qcard c-${c.id}" id="qc">${meta()}${main}${foot}</div>`;
   }
@@ -192,6 +192,8 @@ export function createPlayer(o) {
   function key(e) {
     const k = e.key.toLowerCase();
     if (st.pending) { const c2 = CONF.find(x => x[2] === k); if (c2) { e.preventDefault(); setConf(c2[0]); } else if (e.key === 'Escape') { st.pending = null; o.redraw(); } return true; }
+    // → sleppir dæminu (eða fer í næsta eftir svar), eins og „Sleppa“ / „Næsta“
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (o.onNext) o.onNext(); return true; }
     if (it.type === 'steps' && !st.done) {
       const open = st.resp.st.findIndex((x, i) => x === 2 && st.resp.mk[i] === null);
       if (k === 'h') stepAct('hint'); else if (k === 'n') stepAct('step'); else if (k === 'a') stepAct('all');

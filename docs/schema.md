@@ -459,7 +459,7 @@ Auðkenni er klofið á **fyrsta** tvípunkti. Innflutningurinn er í `src/store
 
 **Stærðfræði.** KaTeX fyrir öll fög (eins og 108), með sömu afmörkurum `\( \)` og `\[ \]`. 101 notaði MathJax; í áfanga 3 er prófað að allt TeX í 101 teiknist með KaTeX.
 
-**Flýtilyklar.** `1`–`5` (og `a`–`e` í krossum) velja, `Enter` áfram. Öryggismatið notar `V`, `H`, `G`. Í skrefaspilaranum (101) þýða `h` „vísbending“ og `v` „vantaði“; öryggisröðin birtist þegar fyrsta lausnarskref er opnað og á meðan hún er sýnileg gilda `V`/`H`/`G`. Lyklarnir rekast því ekki á í tíma.
+**Flýtilyklar.** `1`–`5` (og `a`–`e` í krossum) velja, `Enter` áfram, `→` sleppir (eða fer í næsta eftir svar). Öryggismatið notar `V`, `H`, `G`. Í skrefaspilaranum (101) þýða `h` „vísbending“ og `v` „vantaði“; öryggisröðin birtist þegar fyrsta lausnarskref er opnað og á meðan hún er sýnileg gilda `V`/`H`/`G`. Lyklarnir rekast því ekki á í tíma.
 
 ## Skrár
 
