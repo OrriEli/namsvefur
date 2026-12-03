@@ -814,3 +814,24 @@ Breyttir rafalar:
   - Mjór skjár: spjaldið rennur upp neðan frá.
   - Staðan (opið, flipi, stærð, aðdráttur) lifir í minni og er sameiginleg fyrir æfingu og próf. Ekkert er vistað.
   - Myndasíður (flipi með `pages`) má þysja 100–500 %: − / + / Passa, Ctrl + skrun eða klíp á snertifleti, klíp með tveimur fingrum og tvísmellur. Músin dregur blaðið til. `zoomTo` breytir aðeins DOM-inu og heldur punktinum undir bendlinum kyrrum.
+
+## Merkja sem rétt (30. nóv. 2026)
+
+- Eftir rangt innslegið svar (`num`) á Æfingu og í blandaðri upprifjun birtist hnappurinn „Merkja sem rétt“ (lykill M).
+- `src/views/player.js` geymir afrit af framvindu atriðisins fyrir svarið. `markRight` setur afritið aftur (athugasemd, merki og „Sýna aftur“ haldast) og skráir svarið á ný með `recordAnswer(…, 1)` á sama tíma.
+- Lotan fær `c += 1 − einkunn`, og „Viss en rangt“ er dregið frá.
+- Hýsillinn fær `onFix(gamla einkunn)`: Æfingin leiðréttir einkunn sína og aðlögun stigs (sett aftur og keyrð sem rétt), upprifjunin niðurstöðu sína.
+- Engin ný geymslulykill; ekki í prófum á tíma.
+
+## Spurningar sem standa sjálfstæðar (3. des. 2026)
+
+- Spurningar í 103G, 106G og 107G sem vísuðu í það sem sést ekki í forritinu eru umorðaðar: önnur dæmi (DB7 #4, demantadæmið), myndir (svæði A–G), töflur og lista á glærum, MT-fyrirlestra og fyrri liði. Alls eru þær um 155.
+- **`rewrite`** í `src/courses/updates/<fag>.js` er `{ auðkenni: { q?, o?, e? } }`.
+  - `scripts/extract-legacy.js` (`checkRewrite`) athugar að auðkennin séu til og að valkostir séu jafn margir, og setur `meta.rewrite`.
+  - `adapters/mcq.js` og `adapters/lecture.js` leggja textann ofan á atriðin. Auðkenni, valkostir og rétt svar haldast.
+  - 106G: `hag106g-rewrite.js`.
+- **`genText`** er `{ rafall: [[frá, til], …] }`, textaskipti á spurningu rafals (`swapText`). Dæmi: „(360 daga ár)“ í g-flat og g-days.
+- Myndasvæðum er lýst í orðum með `EXPORT_AREAS` og `TARIFF_AREAS` (updates/hag107g.js, notað líka í 103G).
+- **Prófanir:**
+  - `tests/rewrite.test.js`: engin spurning eða rafall í fögunum þremur passar við mynstur vísana (DB, AD, dæmablað, glær, myndin, MT, sbr.);
+  - `tests/extract.test.js`: orðrétti samanburðurinn tekur `rewrite` með.

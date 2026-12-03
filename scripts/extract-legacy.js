@@ -14,6 +14,7 @@ import hag101gUpdates from '../src/courses/updates/hag101g.js';
 import hag108gUpdates from '../src/courses/updates/hag108g.js';
 import hag106gUpdates from '../src/courses/updates/hag106g.js';
 import hag103gUpdates from '../src/courses/updates/hag103g.js';
+import hag107gUpdates from '../src/courses/updates/hag107g.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src', 'courses');
@@ -149,7 +150,7 @@ function planDay(d) {
 }
 
 // ---------- breytingar ofan á gömlu síðurnar (src/courses/updates/) ----------
-export const UPDATES = { hag101g: hag101gUpdates, hag108g: hag108gUpdates, hag106g: hag106gUpdates, hag103g: hag103gUpdates };
+export const UPDATES = { hag101g: hag101gUpdates, hag108g: hag108gUpdates, hag106g: hag106gUpdates, hag103g: hag103gUpdates, hag107g: hag107gUpdates };
 // Fög með viðbótarrafölum í src/courses/gens/<fag>.js (föll, svo þeir fara ekki í gagnaskrána heldur eru fluttir inn)
 export const EXTRA_GENS = ['hag108g'];
 function applyUpdates(id, course) {
@@ -185,6 +186,10 @@ function applyUpdates(id, course) {
     out.retopic = u.retopic;
   }
   if (u.topicNoun) out.topicNoun = u.topicNoun;
+  // texti spurninga sem vísa í það sem sést ekki (önnur dæmi, myndir, glærur): { auðkenni: { q?, o?, e? } }
+  // lagt ofan á atriðið í millilaginu; auðkenni og rétt svar haldast. `genText`: { rafall: [[frá, til], …] }
+  if (u.rewrite) out.rewrite = u.rewrite;
+  if (u.genText) out.genText = u.genText;
   if (u.stepify) out.stepify = true;
   if (u.sourceLabels) out.sourceLabels = { ...out.sourceLabels, ...u.sourceLabels };
   if (u.sheetSections) {
@@ -292,7 +297,20 @@ export function extract(id) {
   const L = loadLegacy(join(ROOT, 'legacy', meta.file));
   const body = { mcq: mcqMeta, lecture: lectureMeta, written: writtenMeta }[meta.engine](id, meta, L);
   const course = applyUpdates(id, { id, code: meta.code, name: meta.name, short: meta.short, color: `--c-${id}`, engine: meta.engine, ...body, legacy: { key: L.vars.KEY || L.vars.STORE_KEY, file: meta.file } });
+  checkRewrite(id, course, L);
   return { course, legacyModule: legacyModule(id, meta, L), L };
+}
+
+/** Hvert auðkenni í `rewrite` er til í gömlu síðunni og valkostirnir eru jafn margir; rafalar í `genText` eru til. */
+function checkRewrite(id, course, L) {
+  const V = L.vars;
+  const old = Object.fromEntries((V.BANK || ['OLD', 'OLD2', 'NEW', 'NEW2'].flatMap(k => V[k] || [])).map(q => [q.id, q]));
+  for (const [k, r] of Object.entries(course.rewrite || {})) {
+    const q = must(old[k], `atriði ${k} (rewrite í ${id})`);
+    if (r.o) must(q.o && q.o.length === r.o.length, `jafn marga valkosti í ${k}`);
+  }
+  const gens = new Set([...(V.GENS || []), ...(V.GENS2 || [])].map(g => g.id));
+  for (const k of Object.keys(course.genText || {})) must(gens.has(k), `rafal ${k} (genText í ${id})`);
 }
 
 export function courseModule(id, meta, course) {

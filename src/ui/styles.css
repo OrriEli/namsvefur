@@ -445,3 +445,9 @@ details.case:not([open])>summary::after{content:'Sýna'}
 .zoompages{display:flex;flex-direction:column;gap:var(--sp-2);min-width:100%}
 .zoompages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px var(--rule);user-select:none;-webkit-user-drag:none}
 @media (max-width:1099px){.zoombar .hint{display:none}}
+/* „Merkja sem rétt“ eftir rangt innslegið svar (views/player.js) */
+.fixrow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.tag.fixed{color:var(--good);background:var(--good-weak);border-color:transparent}
+/* Svæðum á mynd lýst í orðum í spurningu (src/courses/updates/hag107g.js, hag103g.js) */
+.qtext .areas{margin:var(--sp-2) 0;padding-left:1.2em}
+.qtext .areas li{margin:2px 0}

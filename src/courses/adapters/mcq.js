@@ -1,9 +1,17 @@
 // Millilag krossavélarinnar (HAG103G, HAG107G): varpar gömlu atriðunum {id, t, src, q, o, a, e, ty?, …}
 // og rafölunum á sniðið. HAG107G hefur gerðirnar kross, „veldu allt“ (multi), pörun (match) og tölusvar með liðum.
+// `meta.rewrite` / `meta.genText` (src/courses/updates/): nýr texti spurninga sem vísuðu í það sem sést ekki.
 
 import { retry } from './retry.js';
 
 const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+
+/** Textaskipti [[frá, til], …] á spurningu rafals (q og valkostir). */
+export function swapText(b, pairs) {
+  if (!pairs) return b;
+  const sw = t => typeof t === 'string' ? pairs.reduce((x, [a, z]) => x.split(a).join(z), t) : t;
+  return { ...b, q: sw(b.q), ...(b.o ? { o: b.o.map(sw) } : {}) };
+}
 
 // Stig eftir gerð, eins og maxPts() í HAG107G.
 const maxPts = q => q.pts || (!q.ty || q.ty === 'mc' ? 2 : q.ty === 'multi' ? 3 : q.ty === 'match' ? Math.max(2, Math.ceil(q.rows.length / 2)) : 2 * q.p.length);
@@ -23,13 +31,14 @@ export function body(q, points) {
 
 /** @returns {import('../../schema.js').Course} */
 export default function adapt(meta, L) {
+  const { rewrite = {}, genText = {}, ...rest } = meta;
   const oldItems = [...L.OLD, ...(L.OLD2 || [])];
   const newItems = [...L.NEW, ...(L.NEW2 || [])];
-  const item = (q, source, src) => ({ id: q.id, topic: q.t, source, src, ...body(q, meta.points) });
+  const item = (q, source, src) => ({ id: q.id, topic: q.t, source, src, ...body(q, meta.points), ...rewrite[q.id] });
   const items = [
     ...oldItems.map(q => item(q, 'old', q.src)),
     ...newItems.map(q => item(q, 'new', q.src ? meta.newSrc.prefix + q.src : meta.newSrc.fallback))
   ];
-  const gens = [...L.GENS, ...(L.GENS2 || [])].map(g => ({ id: g.id, name: g.name, topic: g.t, f: () => body(retry(() => g.f()), meta.points) }));
-  return { ...meta, items, gens };
+  const gens = [...L.GENS, ...(L.GENS2 || [])].map(g => ({ id: g.id, name: g.name, topic: g.t, f: () => swapText(body(retry(() => g.f()), meta.points), genText[g.id]) }));
+  return { ...rest, items, gens };
 }

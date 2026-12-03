@@ -7,6 +7,8 @@
 //   4. Prófsnið: „Eins og lokaprófið“ (tveir hlutar + 21 sjálfstæð), gömlu prófin tvö og reikningapróf úr rafölunum.
 // Svör gömlu prófanna eru reiknuð sjálfstætt (enginn svarlykill fylgdi); valkostir eru orðréttir nema augljósar prentvillur.
 
+import { REWRITE_106 } from './hag106g-rewrite.js';
+
 const ITEMS = [];
 
 // ---------- framsetning ----------
@@ -116,7 +118,7 @@ const Q18 = 'Skuldabréf hefur nafnverð 1.000 kr., 7,5% árlega nafnvexti og 3 
 old('L20', '18a', 'F5', 2, `${Q18}<br><br>Hvert er markaðsverð bréfsins ef vextir eru greiddir einu sinni á ári?`,
   ['1.026,5 kr.', '1.000,0 kr.', '974,0 kr.', '965,7 kr.', '1.150,2 kr.'],
   calc([['P', '75 · [1 − 1,065<sup>−3</sup>] / 0,065 + 1.000 / 1,065<sup>3</sup>', '198,64 + 827,85', '1.026,5 kr.']]) + 'Nafnvextir (7,5%) eru hærri en krafan (6,5%), svo bréfið selst yfir pari.');
-old('L20', '18b', 'F5', 3, `${Q18}<br><br>Hvert er markaðsverð bréfsins ef vextir eru greiddir tvisvar á ári?`,
+old('L20', '18b', 'F5', 3, `${Q18}<br><br>Hvert er markaðsverð bréfsins ef vextir eru greiddir tvisvar á ári (íslenska leiðin)?`,
   ['1.029,7 kr.', '1.026,5 kr.', '968,2 kr.', '1.195,9 kr.', '1.000,0 kr.'],
   '<p>Íslenska leiðin: 37,5 kr. á hálfs árs fresti og hver greiðsla núvirt með árlegu kröfunni, 1,065<sup>t</sup>.</p>' +
   calc([['P', '37,5/1,065<sup>0,5</sup> + 37,5/1,065<sup>1</sup> + … + 1.037,5/1,065<sup>3</sup>', '1.029,7 kr.']]) +
@@ -547,6 +549,14 @@ const ids = p => ITEMS.filter(it => it.id.startsWith(p + '-')).map(it => it.id);
 
 export default {
   items: ITEMS,
+  // spurningar gömlu síðunnar sem vísuðu í glærur, kafla, dæmablöð eða fyrri liði (sjá hag106g-rewrite.js)
+  rewrite: REWRITE_106,
+  genText: {
+    'g-claims': [['samkvæmt staðfestu röðinni í námskeiðinu', 'í hefðbundinni kröfuröð']],
+    'g-bond': [['samkvæmt venju námskeiðsins', 'með íslensku leiðinni (hver greiðsla núvirt með árlegu kröfunni)']],
+    'g-flat': [[' flötum ársvöxtum', ' flötum ársvöxtum (360 daga ár)'], ['á flötum vöxtum', 'á flötum vöxtum (360 daga ár)']],
+    'g-days': [[' daga á ', ' daga (360 daga ár) á '], [' dögum með ', ' dögum (360 daga ár) með '], [' daga. Banki X', ' daga (360 daga ár). Banki X']]
+  },
   cases: CASES,
   sourceLabels: { old: 'Gömul próf', new: 'Nýjar og hlutar' },
   examFormats: {

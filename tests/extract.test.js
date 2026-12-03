@@ -38,12 +38,14 @@ describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(
     expect(c.sheet.sections.length).toBe(k.sheetSections);
   });
 
-  it('hvert atriði er orðrétt eins og á gömlu síðunni', () => {
+  it('hvert atriði er orðrétt eins og á gömlu síðunni (að viðbættum nýjum texta úr rewrite)', () => {
     const by = Object.fromEntries(c.items.map(i => [i.id, i]));
+    const RW = (UPDATES[id] || {}).rewrite || {};
+    const ov = q => { const r = RW[q.id]; return r ? { ...q, ...r, ...(q.kind === 'card' && r.e ? { back: r.e } : {}) } : q; };
     if (c.engine === 'mcq') {
       expect(c.items.map(i => i.id)).toEqual(V.STATIC.map(q => q.id));
-      for (const q of V.STATIC) {
-        const it = by[q.id];
+      for (const q0 of V.STATIC) {
+        const it = by[q0.id], q = ov(q0);
         expect([it.topic, it.source, it.src, it.q, it.e]).toEqual([q.t, q.kind, q.src, q.q, q.e]);
         const ty = q.ty || 'mc';
         expect(it.type).toBe(ty);
@@ -55,8 +57,8 @@ describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(
     }
     if (c.engine === 'lecture') {
       expect(c.items.map(i => i.id)).toEqual(V.BANK.map(q => q.id));
-      for (const q of V.BANK) {
-        const it = by[q.id];
+      for (const q0 of V.BANK) {
+        const it = by[q0.id], q = ov(q0);
         expect([it.stepped ? q.q : it.q, it.src, it.level, it.source]).toEqual([q.q, q.src, q.lvl, SOURCE_OF[q.from]]);   // q tölusvara í skrefum: borið saman í stepify-línunni
         if (q.kind === 'mc') expect([it.o, it.a, it.e]).toEqual([q.o, q.a, q.e]);
         if (q.kind === 'num' && it.stepped) expect(it).toEqual(stepify({ ...it, q: q.q, type: 'num', ans: q.ans, tol: q.tol, unit: q.unit, prob: q.prob, e: q.e, steps: undefined, stepped: undefined }));
