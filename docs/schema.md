@@ -817,7 +817,7 @@ Breyttir rafalar:
 
 ## Merkja sem rétt (30. nóv. 2026)
 
-- Eftir rangt innslegið svar (`num`) á Æfingu og í blandaðri upprifjun birtist hnappurinn „Merkja sem rétt“ (lykill M).
+- Eftir rangt innslegið svar (`num`) eða rangt svar í krossi (`mc`, `multi`; bætt við 3. des.) á Æfingu og í blandaðri upprifjun birtist hnappurinn „Merkja sem rétt“ (lykill M).
 - `src/views/player.js` geymir afrit af framvindu atriðisins fyrir svarið. `markRight` setur afritið aftur (athugasemd, merki og „Sýna aftur“ haldast) og skráir svarið á ný með `recordAnswer(…, 1)` á sama tíma.
 - Lotan fær `c += 1 − einkunn`, og „Viss en rangt“ er dregið frá.
 - Hýsillinn fær `onFix(gamla einkunn)`: Æfingin leiðréttir einkunn sína og aðlögun stigs (sett aftur og keyrð sem rétt), upprifjunin niðurstöðu sína.

@@ -57,11 +57,22 @@ describe('Merkja sem rétt', () => {
     expect(S.items[item.gid]).toMatchObject({ n: 5, c: 3, streak: 1, box: 7, note: 'sló inn vitlaust' });
   });
 
-  it('ekki í boði í krossaspurningum', () => {
-    const mc = setup(it => it.type === 'mc');
-    mc.p.key({ key: '1', preventDefault() {} });
-    expect(mc.p.st.done).toBe(true);
-    expect(mc.p.html()).not.toContain('data-act="fix"');
-    expect(mc.p.key(M)).toBe(false);
+  it('krossaspurning: rangur kostur → M skráir svarið sem rétt', () => {
+    const { item, S, p, log } = setup(it => it.type === 'mc');
+    const wrong = item.a === 0 ? 1 : 0;
+    p.key({ key: String(wrong + 1), preventDefault() {} });
+    expect(p.st.ok).toBe(false);
+    expect(p.html()).toContain('Ef þú valdir óvart rangan kost.');
+    expect(p.key(M)).toBe(true);
+    expect(S.items[item.gid]).toMatchObject({ n: 1, c: 1, streak: 1 });
+    expect(log).toEqual([['done', 0, false], ['fix', 0]]);
+  });
+
+  it('ekki í boði eftir rétt svar', () => {
+    const { item, p } = setup(it => it.type === 'mc');
+    p.key({ key: String(item.a + 1), preventDefault() {} });
+    expect(p.st.ok).toBe(true);
+    expect(p.html()).not.toContain('data-act="fix"');
+    expect(p.key(M)).toBe(false);
   });
 });

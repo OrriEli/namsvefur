@@ -42,7 +42,8 @@ export function createPlayer(o) {
     o.redraw();
   }
 
-  const canFix = () => st.done && st.ok === false && !st.fixed && it.type === 'num';
+  // tölusvör og krossar (líka „veldu allt“): innsláttarvilla eða óvart rangur kostur
+  const canFix = () => st.done && st.ok === false && !st.fixed && ['num', 'mc', 'multi'].includes(it.type);
 
   // „Merkja sem rétt“: framvinda atriðisins fer aftur í það sem hún var fyrir svarið og svarið er skráð
   // á ný sem rétt, á sama tíma. Lotan og hýsillinn (einkunn æfingarinnar, aðlögun stigs) leiðrétta sig.
@@ -138,7 +139,7 @@ export function createPlayer(o) {
       foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? `<button class="btn small ${p && p.again ? 'again' : ''}" data-act="again">${p && p.again ? '✓ Sýna aftur' : 'Sýna aftur'}</button><button class="btn primary" data-act="next">Næsta <kbd style="margin-left:6px">Enter</kbd></button>` : '<button class="btn primary" data-act="flip">Snúa spjaldinu <kbd style="margin-left:6px">Enter</kbd></button><button class="btn small" data-act="skip">Sleppa <kbd>→</kbd></button>'}</span></div>`;
     } else {
       const sol = it.solution ? (st.showSol ? `<div class="qtext">${it.solution.q}</div>${renderSteps(it.solution, { st: [], mk: it.solution.steps.map(() => null) }, { reveal: true, noMark: true })}` : '<button class="btn small" data-act="sol" style="width:fit-content">Sýna allan útreikninginn</button>') : '';
-      const fix = canFix() ? '<div class="fixrow"><button class="btn small" data-act="fix">Merkja sem rétt <kbd>M</kbd></button><span class="hint">Ef villan var smávægileg, t.d. innsláttarvilla í reiknivél.</span></div>'
+      const fix = canFix() ? `<div class="fixrow"><button class="btn small" data-act="fix">Merkja sem rétt <kbd>M</kbd></button><span class="hint">${it.type === 'num' ? 'Ef villan var smávægileg, t.d. innsláttarvilla í reiknivél.' : 'Ef þú valdir óvart rangan kost.'}</span></div>`
         : st.fixed ? '<div class="fixrow"><span class="tag fixed">✓ Merkt sem rétt</span><span class="hint">Svarið telst rétt.</span></div>' : '';
       main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
       foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? '<button class="btn primary" data-act="next">Næsta spurning <kbd style="margin-left:6px">Enter</kbd></button>'
