@@ -28,7 +28,8 @@ describe.each(COURSES)('%s', id => {
   });
 
   it('engin spurning vísar í dæmi, myndir eða glærur sem sjást ekki', () => {
-    const bad = c.items.filter(it => texts(it).some(t => REF.test(t))).map(it => `${it.id}: ${texts(it).find(t => REF.test(t)).slice(0, 90)}`);
+    // spurning sem sýnir myndina sjálf (src/courses/figures/) má vísa í hana
+    const bad = c.items.filter(it => !/^<figure/.test(it.q) && texts(it).some(t => REF.test(t))).map(it => `${it.id}: ${texts(it).find(t => REF.test(t)).slice(0, 90)}`);
     expect(bad).toEqual([]);
   });
 

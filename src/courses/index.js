@@ -7,6 +7,7 @@ import hag107g from './hag107g.js';
 import hag108g from './hag108g.js';
 import { IMPORTANCE } from './importance/index.js';
 import { AIDS } from './aids/index.js';
+import { applyFigures } from './figures/index.js';
 
 /** @type {import('../schema.js').Course[]} */
 export const COURSES = [hag101g, hag108g, hag107g, hag103g, hag106g];
@@ -15,5 +16,7 @@ export const COURSES = [hag101g, hag108g, hag107g, hag103g, hag106g];
 for (const c of COURSES) if (IMPORTANCE[c.id]) c.importance = IMPORTANCE[c.id];
 // formúlublaðið og töflurnar sem fylgja prófinu, til að hafa við hliðina á dæmunum (views/aids.js)
 for (const c of COURSES) if (AIDS[c.id]) c.aids = AIDS[c.id];
+// myndirnar úr annarprófunum (src/courses/figures/) og dæmin sem byggja á þeim
+for (const c of COURSES) applyFigures(c);
 
 export const courseById = id => COURSES.find(c => c.id === id) || null;

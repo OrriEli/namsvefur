@@ -8,6 +8,7 @@ import { GENS as EXTRA108 } from '../src/courses/gens/hag108g.js';
 import { renderToHtml } from '../scripts/lib/load-legacy.js';
 import { entriesOf } from '../src/engine/practice.js';
 import { stepify } from '../src/courses/adapters/stepify.js';
+import { extraIds } from '../src/courses/figures/index.js';
 import { courses, legacy, inventoryCounts, squash, tally, ROOT } from './helpers.js';
 
 const counts = inventoryCounts();
@@ -16,7 +17,8 @@ const SOURCE_OF = { old: 'old', new: 'new', blad: 'sheet', db: 'sheet', hv: 'she
 // Gömlu síðurnar + breytingarnar í src/courses/updates/ = fögin. Hér er borið saman við gömlu síðurnar, svo það
 // sem breytingarnar bæta við (HAG108G: gömlu prófin og kaflinn um snið prófsins) er tekið frá.
 // Viðbætur úr src/courses/updates/ (atriði, rafalar úr src/courses/gens/ og nýir kaflar) eru ekki á gömlu síðunum.
-const added = id => new Set(((UPDATES[id] || {}).items || []).map(i => i.id));
+// src/courses/figures/ bætir líka við dæmum úr annarprófunum sem byggja á mynd (gamla síðan sleppti þeim)
+const added = id => new Set([...((UPDATES[id] || {}).items || []).map(i => i.id), ...extraIds(id)]);
 const addedGens = { hag108g: new Set(EXTRA108.map(g => g.id)) };
 const sheetU = id => (UPDATES[id] || {}).sheetSections || {};
 const addedSections = id => new Set([...(sheetU(id).prepend || []), ...(sheetU(id).after || []).map(a => a.section)].map(s => s.id));
@@ -45,8 +47,8 @@ describe.each(courses.map(c => [c.id, { ...c, items: c.items.filter(i => !added(
     if (c.engine === 'mcq') {
       expect(c.items.map(i => i.id)).toEqual(V.STATIC.map(q => q.id));
       for (const q0 of V.STATIC) {
-        const it = by[q0.id], q = ov(q0);
-        expect([it.topic, it.source, it.src, it.q, it.e]).toEqual([q.t, q.kind, q.src, q.q, q.e]);
+        const it = by[q0.id], q = ov(q0), noFig = t => t.replace(/^<figure class="qfig">[\s\S]*?<\/figure>/, '');   // mynd úr src/courses/figures/
+        expect([it.topic, it.source, it.src, noFig(it.q), it.e]).toEqual([q.t, q.kind, q.src, q.q, q.e]);
         const ty = q.ty || 'mc';
         expect(it.type).toBe(ty);
         if (ty === 'mc' || ty === 'multi') expect([it.o, it.a]).toEqual([q.o, q.a]);

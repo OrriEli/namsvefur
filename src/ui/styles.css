@@ -451,3 +451,6 @@ details.case:not([open])>summary::after{content:'Sýna'}
 /* Svæðum á mynd lýst í orðum í spurningu (src/courses/updates/hag107g.js, hag103g.js) */
 .qtext .areas{margin:var(--sp-2) 0;padding-left:1.2em}
 .qtext .areas li{margin:2px 0}
+/* myndir sem fylgja dæmunum (src/courses/figures/): hvítur grunnur líka í dökku þema, því myndirnar eru teiknaðar á hvítt */
+.qfig{margin:0 0 var(--sp-3);padding:var(--sp-2);background:#fff;border:1px solid var(--line);border-radius:8px;width:fit-content;max-width:100%}
+.qfig img{display:block;max-width:100%;height:auto}

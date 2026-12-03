@@ -835,3 +835,15 @@ Breyttir rafalar:
 - **Prófanir:**
   - `tests/rewrite.test.js`: engin spurning eða rafall í fögunum þremur passar við mynstur vísana (DB, AD, dæmablað, glær, myndin, MT, sbr.);
   - `tests/extract.test.js`: orðrétti samanburðurinn tekur `rewrite` með.
+
+## Myndir með dæmunum (HAG107G)
+
+`src/courses/figures/` geymir myndirnar úr annarprófunum, klipptar úr PDF-skjölunum (teiknaðar í 160 dpi og birtar í hálfri stærð).
+- **`FIGS[fag][auðkenni]`:** myndin er sett fyrir ofan spurninguna sem `<figure class="qfig">`.
+- **`EXTRA[fag]`:** dæmin sem gamla síðan sleppti af því að þau byggðu á mynd, á sniði gömlu síðunnar. Þau fara inn á eftir `after`.
+  - Þetta eru A1-10, A2-11, A2-16, A3-10, A3-15 og A3-19.
+  - Fastsett annarprófssnið (`p1`–`p3`) eru óbreytt.
+- **Hvar þetta gerist:** `applyFigures` keyrir í `src/courses/index.js`. Gagnaskrá útdráttarins helst því JSON án mynda.
+- **Prófanir:**
+  - `tests/extract.test.js` tekur myndina frá í orðrétta samanburðinum og nýju dæmin frá í talningunni;
+  - `tests/rewrite.test.js` leyfir „myndin“ í spurningu sem sýnir myndina sjálf.
