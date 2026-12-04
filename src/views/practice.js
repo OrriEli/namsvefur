@@ -3,12 +3,13 @@
 // og hraðæfing í 101); villubanki. Atriðið sjálft er teiknað af spilaranum (player.js). Formúlublaðið og töflurnar
 // opnast við hliðina á dæminu (views/aids.js, flýtilykill T).
 // Fyrirspurnir: ?t=flokkar ?s=uppruni ?m=háttur ?l=stig ?k=1 (aðeins eins og á prófi) ?r=due (villur á tíma) ?r=1 (allar villur)
+// ?f=1 (erfiðu efnin, course.focus: aðeins dæmin í hópunum sem eru valdir, aðrar síur gilda ekki)
 // Valið vegur hvern flokk eftir hlutdeild á prófinu og hvert dæmi eftir mikilvægi (engine/importance.js).
 
 import { entriesOf, weightedPick, cardWeight, instantiate, sourceLabel, inMode, modeOf } from '../engine/practice.js';
 import { inBank, isDue, nextDue, examOver } from '../engine/review.js';
 import { SOURCES, SOURCE_LABELS } from '../schema.js';
-import { F, fmtWhen } from '../ui/format.js';
+import { F, fmtWhen, plural } from '../ui/format.js';
 import { esc, setFocus, dotsHTML } from '../ui/dom.js';
 import { createPlayer } from './player.js';
 import { importanceWeight, hasImportance, tierOf } from '../engine/importance.js';
@@ -17,7 +18,7 @@ import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids
 const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
 
 function stateOf(c) {
-  if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', core: false, review: null,
+  if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', core: false, review: null, focus: false, fgroups: new Set((c.focus ? c.focus.groups : []).map(g => g.id)),
     player: null, n: 0, c: 0, res: [], recent: [], filtOpen: false });
   return states.get(c.id);
 }
@@ -39,11 +40,15 @@ export function render(ctx) {
   if (query.has('s') && SOURCES.includes(query.get('s'))) { P.source = query.get('s'); P.review = null; reset(); }
   if (query.has('l')) { const ls = query.get('l').split(',').map(Number).filter(l => [1, 2, 3].includes(l)); if (ls.length) { P.levels = new Set(ls); reset(); } }
   if (query.has('k')) { const k = query.get('k') === '1'; if (P.core !== k) { P.core = k; reset(); } }
+  if (c.focus && query.get('f') === '1') { if (!P.focus) { P.focus = true; P.review = null; reset(); } }
+  else if (P.focus && [...query.keys()].length) { P.focus = false; reset(); }
   if (query.has('r')) { const r = query.get('r') === 'due' ? 'due' : 'all'; if (P.review !== r) { P.review = r; reset(); } }
 
   const mode = () => modeOf(c, P.mode);
+  const focusSet = () => new Set(c.focus.groups.filter(g => P.fgroups.has(g.id)).flatMap(g => g.ids.map(id => `${c.id}:${id}`)));
   const pool = () => {
     const m = mode();
+    if (P.focus && !P.review) { const fs = focusSet(); return entriesOf(c).filter(e => fs.has(e.gid)); }
     if (P.review) return examOver(c.id) ? [] : entriesOf(c).filter(e => (P.review === 'due' ? isDue(S.items[e.gid]) : inBank(S.items[e.gid])) && (!m || m.cards || inMode(e, m)));
     return entriesOf(c).filter(e => inMode(e, m) && P.topics.has(e.topic)
       && (m && m.cards ? true : P.source === 'all' || e.source === P.source)
@@ -85,6 +90,12 @@ export function render(ctx) {
       const due = over ? 0 : entriesOf(c).filter(e => isDue(S.items[e.gid])).length, all = over ? 0 : entriesOf(c).filter(e => inBank(S.items[e.gid])).length;
       return `<div class="row"><span class="tag" style="background:var(--bad-weak);color:var(--bad)">Villubanki · ${pool().length} eftir</span><div class="seg"><button data-rv="due" aria-pressed="${P.review === 'due'}">Á tíma (${due})</button><button data-rv="all" aria-pressed="${P.review === 'all'}">Allar villur (${all})</button></div><button class="btn small" data-act="exitrev">Hætta í villubanka</button></div>`;
     }
+    if (P.focus) {
+      return `<div class="fsheet panel" id="fsheet" ${P.filtOpen ? '' : 'hidden'}><div class="filters">
+        <div class="frow"><span class="eyebrow">Efni</span><div class="chips">${c.focus.groups.map(g => `<button class="chip" data-fg="${g.id}" aria-pressed="${P.fgroups.has(g.id)}">${esc(g.name)}</button>`).join('')}<button class="chip" data-act="fgall">Öll</button></div></div>
+        <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum</span><span class="row" style="gap:6px"><button class="btn small" data-act="exitfocus">Öll æfingin</button><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></span></div>
+      </div></div>`;
+    }
     const srcs = SOURCES.filter(s => entriesOf(c).some(e => e.source === s && inMode(e, m)));
     const partChips = parts.map(p => { const ts = c.topics.filter(t => t.part === p).map(t => t.id);
       return `<button class="chip" data-part="${esc(p)}" aria-pressed="${ts.length === P.topics.size && ts.every(t => P.topics.has(t))}">${esc(p.split(' · ')[0])}</button>`; }).join('');
@@ -102,6 +113,7 @@ export function render(ctx) {
   function summary() {
     const m = mode();
     if (P.review) return `${pool().length} eftir í villubankanum`;
+    if (P.focus) return `${P.fgroups.size === c.focus.groups.length ? `Öll ${c.focus.groups.length} efnin` : plural(P.fgroups.size, 'efni', 'efni') + ' af ' + c.focus.groups.length} · ${pool().length} dæmi`;
     return `${P.topics.size === allTopics.length ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}${P.core && !(m && m.cards) ? ' · eins og á prófi' : ''}`;
   }
 
@@ -113,7 +125,7 @@ export function render(ctx) {
     if (P.player) body = P.player.html();
     else if (P.review === 'due') { const t = nextDue(S, c.id); body = `<div class="qcard empty">Engin villa er á tíma núna.${t ? ` Næsta verður á tíma ${fmtWhen(t)}.` : ''} <button class="btn small" data-rv="all">Æfa allar villur</button></div>`; }
     else body = `<div class="qcard empty">${P.review ? 'Villubankinn er tómur. Vel gert.' : 'Ekkert passar við valið. Veldu fleiri flokka eða stig.'}</div>`;
-    const title = P.review ? 'Villurnar þínar' + (m ? ': ' + m.label.toLowerCase() : '') : m ? m.label : 'Æfing';
+    const title = P.review ? 'Villurnar þínar' + (m ? ': ' + m.label.toLowerCase() : '') : P.focus ? c.focus.label : m ? m.label : 'Æfing';
     const fbar = `<div class="fbar">
       <a class="fback" href="#/fag/${c.id}">← <span>${c.code}</span></a>
       <div class="ftitle"><h1>${esc(title)}</h1><span class="hint">${summary()}</span></div>
@@ -130,6 +142,8 @@ export function render(ctx) {
     if (aidsClick(e, c, draw)) return;
     if (P.player && P.player.click(e)) return;
     const rv = e.target.closest('[data-rv]'); if (rv) { P.review = rv.dataset.rv; next(); return draw(); }
+    const fg = e.target.closest('.chip[data-fg]');
+    if (fg) { const g = fg.dataset.fg; if (P.fgroups.has(g) && P.fgroups.size > 1) P.fgroups.delete(g); else P.fgroups.add(g); next(); return draw(); }
     const chip = e.target.closest('.chip[data-t]');
     if (chip) { const t = chip.dataset.t; if (P.topics.has(t) && P.topics.size > 1) P.topics.delete(t); else P.topics.add(t); next(); return draw(); }
     const pc = e.target.closest('.chip[data-part]'); if (pc) { P.topics = new Set(c.topics.filter(t => t.part === pc.dataset.part).map(t => t.id)); next(); return draw(); }
@@ -141,6 +155,8 @@ export function render(ctx) {
     if (a.dataset.act === 'filt') { P.filtOpen = !P.filtOpen; draw(); if (P.filtOpen) el.querySelector('#fsheet button')?.focus(); else el.querySelector('.fbar [data-act="filt"]')?.focus(); return; }
     if (a.dataset.act === 'allt') { P.topics = new Set(allTopics); next(); draw(); }
     if (a.dataset.act === 'exitrev') { P.review = null; next(); draw(); }
+    if (a.dataset.act === 'fgall') { P.fgroups = new Set(c.focus.groups.map(g => g.id)); next(); draw(); }
+    if (a.dataset.act === 'exitfocus') { P.focus = false; P.filtOpen = false; history.replaceState(null, '', `#/fag/${c.id}/aefing`); next(); draw(); }
   };
   el.oninput = e => { if (P.player) P.player.input(e); };
 

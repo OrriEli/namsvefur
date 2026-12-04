@@ -48,6 +48,8 @@ export function render({ el, course: c, store, go }) {
   const wrong = `<button class="action" data-act="wrong"><h3>Villubankinn <span class="mono">${bank || ''}</span></h3><p>${bank ? 'Dæmi fer út þegar þú svarar því rétt tvisvar í röð.' : 'Tómur. Villur sem þú gerir lenda hér og koma aftur eftir 1, 3, 7 og 16 daga.'}</p></button>`;
   // fag með flokkun eftir mikilvægi: æfing í dæmum eins og á prófinu, vegin eftir vægi flokka
   const core = hasImportance(c) ? `<button class="action" data-act="core"><h3>Eins og á prófi <span class="mono">${count(e => e.type !== 'card' && tierOf(c, e) === 'kjarni')}</span></h3><p>Aðeins dæmi sem líkjast gömlu prófdæmunum, flokkarnir eftir vægi á prófinu.</p></button>` : '';
+  // „Erfiðu efnin“ (src/courses/focus/): efni sem Orri valdi sjálfur
+  const focus = c.focus ? `<button class="action" data-act="focus"><h3>${esc(c.focus.label)} <span class="mono">${c.focus.groups.length}</span></h3><p>${esc(c.focus.desc)} ${esc(c.focus.groups.slice(0, 3).map(g => g.name).join(', '))} o.fl.</p></button>` : '';
   let actions;
   if (lecture) {
     const A = S.settings.adapt[c.id] || { lvl: 1 };
@@ -59,7 +61,7 @@ export function render({ el, course: c, store, go }) {
       <button class="action" data-act="weak"><h3>Skrifleg dæmi</h3><p>Veikustu flokkarnir núna: ${wk.map(name).map(esc).join(' og ')}.</p></button>
       <button class="action" data-act="quick"><h3>Hraðæfing</h3><p>Stuttar spurningar án reiknivélar. Svarið slegið inn sem heiltala eða brot.</p></button></div>`;
   } else {
-    actions = `<div class="actions${core ? ' pair' : ''}">${exam}${core}
+    actions = `<div class="actions${core && focus ? ' five' : core ? ' pair' : ''}">${exam}${core}${focus}
       <button class="action" data-act="weak"><h3>Æfa veikustu flokkana</h3><p>${examShares(c) ? 'Veikast miðað við vægi á prófinu: ' : ''}${wk.map(name).map(esc).join(' og ')}, með útskýringu eftir hvert svar.</p></button>${wrong}</div>`;
   }
 
@@ -153,6 +155,7 @@ export function render({ el, course: c, store, go }) {
     if (a === 'adapt') go(`#/fag/${c.id}/aefing?m=adapt`);
     if (a === 'rtopic') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : written ? 'm=written&' : ''}t=${b.dataset.t}&k=1`);
     if (a === 'core') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : ''}k=1`);
+    if (a === 'focus') go(`#/fag/${c.id}/aefing?f=1`);
     if (a === 'cards') go(`#/fag/${c.id}/aefing?m=cards`);
     if (a === 'wrong') go(`#/fag/${c.id}/aefing?r=1`);
     if (a === 'topic') go(`#/fag/${c.id}/aefing?${written ? 'm=written&' : ''}t=${b.dataset.t}`);

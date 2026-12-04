@@ -143,7 +143,10 @@ export const EXTRA = {
 export const extraIds = id => new Set((EXTRA[id] || []).flatMap(g => g.items.map(q => q.id)));
 
 /** Setur dæmin sem vantaði inn í fagið og myndirnar fyrir ofan spurningarnar. */
+const done = new WeakSet();
 export function applyFigures(c) {
+  if (done.has(c)) return;   // HMR keyrir courses/index.js aftur á sama fagahlutnum
+  done.add(c);
   for (const g of EXTRA[c.id] || []) {
     const at = c.items.findIndex(it => it.id === g.after);
     const add = g.items.map(q => ({ id: q.id, topic: q.t, source: 'old', src: q.src, ...body(q, c.points) }));

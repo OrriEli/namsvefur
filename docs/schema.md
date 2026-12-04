@@ -857,3 +857,15 @@ Breyttir rafalar:
 - **Prófanir:**
   - `tests/extract.test.js` tekur myndina frá í orðrétta samanburðinum og nýju dæmin frá í talningunni;
   - `tests/rewrite.test.js` leyfir „myndin“ í spurningu sem sýnir myndina sjálf.
+
+## Erfiðu efnin (4. des. 2026)
+
+- **`src/courses/focus/index.js`:** `FOCUS[fag] = { label, desc, groups: [{ id, name, ids }] }`, tengt sem `course.focus` í `courses/index.js`.
+  - Hver hópur er efni sem Orri valdi að læra betur. Í honum eru spurningin sem hann merkti, önnur föst dæmi um sama efni og rafalar (`gen-…`) með nýjum tölum.
+  - Í HAG107G eru 20 efni.
+- **Æfing:** `?f=1` takmarkar pottinn við dæmin í hópunum sem eru valdir. Aðrar síur gilda ekki.
+  - Í „Sía“ eru hóparnir sem flögur og hnappur til að fara aftur í alla æfinguna.
+  - Önnur fyrirspurn í slóð (t.d. `?t=`) fer úr svæðinu.
+- **Yfirlit:** spjaldið „Erfiðu efnin“ opnar svæðið.
+- **Prófun:** `tests/focus.test.js` athugar að öll auðkenni séu til í faginu.
+- `applyFigures` keyrir aðeins einu sinni á hvert fag (HMR keyrði hana aftur og tvítók dæmi í forskoðun).
