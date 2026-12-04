@@ -61,6 +61,28 @@ export function weight(e, state, now = Date.now()) {
   return p.streak >= 2 ? 0.25 : 1;
 }
 
+// Vægi eftir kunnáttu á Æfingu (importanceWeight): það sem Orri kann illa kemur oftar, það sem hann kann vel sjaldnar.
+// Villa á tíma 5, ósnert 3, í bankanum en ekki á tíma 1,5, rétt 1 / 2 / 3+ sinnum í röð 0,8 / 0,35 / 0,15.
+// Svar eldra en STALE_DAYS daga tvöfaldar vægið (mest upp í 1), því það gæti hafa gleymst. Rafalar fá aldrei minna
+// en 0,6, því nýjar tölur gera endurtekningu gagnlega. Próf á tíma og upprifjun nota áfram weight().
+export const STALE_DAYS = 14;
+const DAY_MS = 864e5;
+export function masteryWeight(e, state, now = Date.now()) {
+  const p = state.items[e.gid];
+  let w;
+  if (isDue(p, now)) w = 5;
+  else if (!p || !p.n) w = 3;
+  else if (inBank(p)) w = 1.5;
+  else {
+    w = p.streak >= 3 ? 0.15 : p.streak === 2 ? 0.35 : p.streak === 1 ? 0.8 : 1.5;
+    if (p.last && now - p.last > STALE_DAYS * DAY_MS) w = Math.min(1, w * 2);
+  }
+  return e.kind === 'gen' ? Math.max(0.6, w) : w;
+}
+
+/** Margfaldari flokks eftir kunnáttu núna (acc úr readiness): 0,5 + 1,5 × (1 − acc). 50% → 1,25, 90% → 0,65. */
+export const topicFactor = acc => 0.5 + 1.5 * (1 - acc);
+
 // Spjöld: merkt „sýna aftur“ 4, ósnert 3, séð 1 (eins og á gömlu síðunum).
 export const cardWeight = (e, state) => { const p = state.items[e.gid]; return p && p.again ? 4 : p ? 1 : 3; };
 

@@ -13,6 +13,7 @@ import { F, fmtWhen, plural } from '../ui/format.js';
 import { esc, setFocus, dotsHTML } from '../ui/dom.js';
 import { createPlayer } from './player.js';
 import { importanceWeight, hasImportance, tierOf } from '../engine/importance.js';
+import { readiness } from '../engine/readiness.js';
 import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids.js';
 
 const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
@@ -69,7 +70,9 @@ export function render(ctx) {
     const list = pool(); const m = mode();
     if (!list.length) { P.player = null; return; }
     const cards = m && m.cards && !P.review;
-    const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : P.review ? undefined : importanceWeight(c, list));
+    const R = cards || P.review ? null : readiness(c, S);   // kunnátta í hverjum flokki núna: veikt kemur oftar
+    const acc = R ? Object.fromEntries(R.topics.map(x => [x.t, x.acc])) : null;
+    const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : P.review ? undefined : importanceWeight(c, list, Date.now(), acc));
     P.player = createPlayer({ course: c, item: instantiate(c, e), store, ...hooks() });
     P.recent.push(e.gid);
     const keep = cards ? 8 : m && m.quick ? 20 : 12;
@@ -93,7 +96,7 @@ export function render(ctx) {
     if (P.focus) {
       return `<div class="fsheet panel" id="fsheet" ${P.filtOpen ? '' : 'hidden'}><div class="filters">
         <div class="frow"><span class="eyebrow">Efni</span><div class="chips">${c.focus.groups.map(g => `<button class="chip" data-fg="${g.id}" aria-pressed="${P.fgroups.has(g.id)}">${esc(g.name)}</button>`).join('')}<button class="chip" data-act="fgall">Öll</button></div></div>
-        <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum</span><span class="row" style="gap:6px"><button class="btn small" data-act="exitfocus">Öll æfingin</button><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></span></div>
+        <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum · veikt efni kemur oftar</span><span class="row" style="gap:6px"><button class="btn small" data-act="exitfocus">Öll æfingin</button><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></span></div>
       </div></div>`;
     }
     const srcs = SOURCES.filter(s => entriesOf(c).some(e => e.source === s && inMode(e, m)));
@@ -105,7 +108,7 @@ export function render(ctx) {
       ${c.levels && !(m && (m.cards || m.adapt)) ? `<div class="frow"><span class="eyebrow">Stig</span><div class="chips">${[1, 2, 3].map(l => `<button class="chip l${l}" data-lv="${l}" aria-pressed="${P.levels.has(l)}">${l} · ${c.levels[l].name}</button>`).join('')}</div></div>` : ''}
       ${m && m.cards ? '' : `<div class="frow"><span class="eyebrow">Uppruni</span><div class="seg">${['all', ...srcs].map(s => `<button data-s="${s}" aria-pressed="${P.source === s}">${s === 'all' ? 'Allt' : esc(sourceLabel(c, s, SOURCE_LABELS))}</button>`).join('')}</div></div>`}
       ${hasImportance(c) && !(m && m.cards) ? `<div class="frow"><span class="eyebrow">Mikilvægi</span><div class="seg"><button data-core="0" aria-pressed="${!P.core}">Allt</button><button data-core="1" aria-pressed="${P.core}">Eins og á prófi</button></div></div>` : ''}
-      <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum</span><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></div>
+      <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum · veikt efni kemur oftar, það sem þú kannt sjaldnar</span><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></div>
     </div></div>`;
   }
 

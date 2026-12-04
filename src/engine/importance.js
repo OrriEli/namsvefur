@@ -5,9 +5,10 @@
 //      kjarni = eins og á prófi, grunnur = undirstaða (sjálfgefið), jadar = sjaldan á prófi.
 //      Gömul prófdæmi eru alltaf kjarni; spjöld eru ekki flokkuð.
 // Vægisfallið (importanceWeight) lætur hvern flokk fá hlutdeild eftir vægi á prófinu, sama hve mörg dæmi hann hefur;
-// innan flokks ráða stig dæmisins og framvindan (weight í practice.js).
+// innan flokks ráða stig dæmisins og kunnáttan (masteryWeight í practice.js). Með `acc` (hlutfall rétts í hverjum
+// flokki núna, úr readiness) fær veikur flokkur meira en hlutdeild hans á prófinu og sterkur minna (topicFactor).
 
-import { weight } from './practice.js';
+import { masteryWeight, topicFactor } from './practice.js';
 
 export const TIERS = {
   kjarni: { f: 3, label: 'Eins og á prófi' },
@@ -63,14 +64,15 @@ export function importanceOf(course, e) {
 export const tierOf = (course, e) => (importanceOf(course, e) || { tier: 'grunnur' }).tier;
 
 /**
- * Vægisfall fyrir weightedPick yfir `list`: weight(e) × þáttur(stig) × hlutdeild(flokks) / Σ þátta flokksins í listanum.
- * Án vægis á prófi og án flokkunar er skilað venjulega vægisfallinu.
+ * Vægisfall fyrir weightedPick yfir `list`:
+ *   masteryWeight(e) × þáttur(stig) × hlutdeild(flokks) / Σ þátta flokksins í listanum × topicFactor(acc flokks).
+ * `acc` = { flokkur: hlutfall rétts núna } (readiness(...).topics); án þess er margfaldari flokks 1.
  */
-export function importanceWeight(course, list, now = Date.now()) {
+export function importanceWeight(course, list, now = Date.now(), acc = null) {
   const sh = examShares(course), imp = hasImportance(course);
-  if (!sh && !imp) return weight;
+  const tf = t => acc && acc[t] !== undefined ? topicFactor(acc[t]) : 1;
   const f = e => imp ? TIERS[tierOf(course, e)].f : 1;
   const mass = {};
   for (const e of list) mass[e.topic] = (mass[e.topic] || 0) + f(e);
-  return (e, state) => weight(e, state, now) * f(e) * (sh ? (sh[e.topic] || MIN_SHARE) / mass[e.topic] : 1);
+  return (e, state) => masteryWeight(e, state, now) * f(e) * tf(e.topic) * (sh ? (sh[e.topic] || MIN_SHARE) / mass[e.topic] : 1);
 }

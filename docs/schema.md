@@ -869,3 +869,18 @@ Breyttir rafalar:
 - **Yfirlit:** spjaldið „Erfiðu efnin“ opnar svæðið.
 - **Prófun:** `tests/focus.test.js` athugar að öll auðkenni séu til í faginu.
 - `applyFigures` keyrir aðeins einu sinni á hvert fag (HMR keyrði hana aftur og tvítók dæmi í forskoðun).
+
+## Vægi eftir kunnáttu (4. des. 2026)
+
+- **`masteryWeight(e, state, now)`** í `src/engine/practice.js` vegur dæmi á Æfingu eftir kunnáttu.
+  - Villa á tíma 5, ósnert 3, í bankanum en ekki á tíma 1,5.
+  - Rétt 1, 2 eða 3+ sinnum í röð: 0,8, 0,35 eða 0,15.
+  - Svar sem er eldra en 14 daga tvöfaldar vægið, mest upp í 1.
+  - Rafalar fá aldrei minna en 0,6.
+- **`topicFactor(acc)`** er `0,5 + 1,5 × (1 − acc)`. `importanceWeight(course, list, now, acc)` margfaldar hlutdeild flokks með honum.
+  - `acc` kemur úr `readiness(...).topics`, sem `views/practice.js` reiknar fyrir hvert val.
+  - Veikur flokkur kemur því oftar og sterkur sjaldnar. Án `acc` er margfaldarinn 1.
+- **Hvar það gildir:** á allri Æfingu og í „Erfiðu efnunum“.
+  - `weight()` er óbreytt og gildir áfram í prófum á tíma og upprifjun.
+  - Villubankinn og spjöld eru líka óbreytt.
+- **Prófun:** `tests/mastery.test.js`.
