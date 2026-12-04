@@ -5,7 +5,7 @@ import { byId } from './helpers.js';
 import { entriesOf } from '../src/engine/practice.js';
 import { recordAnswer } from '../src/engine/review.js';
 import { tierOf } from '../src/engine/importance.js';
-import { readiness, STALE } from '../src/engine/readiness.js';
+import { readiness, known, STALE, PRIOR } from '../src/engine/readiness.js';
 import { DAY } from '../src/engine/today.js';
 
 const NOW = Date.UTC(2026, 10, 27, 12);
@@ -57,8 +57,8 @@ describe('mat á prófinu', () => {
     const e = core(c, 'L09b').find(x => x.points);
     for (let i = 0; i < 5; i++) recordAnswer(S, e.gid, 0.5, { now: NOW, pts: e.points / 2, max: e.points });
     const x = readiness(c, S, { now: NOW }).topics.find(y => y.t === 'L09b');
-    expect(x.n).toBe(5);
-    expect(x.acc).toBeCloseTo((2.5 + 2) / (5 + 4));
+    expect([x.n, x.items]).toEqual([5, 1]);
+    expect(x.acc).toBeCloseTo((0.5 + 1) / (1 + 2));   // eitt dæmi, meðalstig 50%
   });
 
   it('mest að vinna: mikið vægi og lágt hlutfall; flokkur sem er kominn yfir markið dettur út', () => {
@@ -68,5 +68,25 @@ describe('mat á prófinu', () => {
     const r = readiness(c, S, { now: NOW });
     expect(r.next[0]).toBe('L09b');
     expect(r.topics.filter(x => x.acc > 0.85).every(x => !r.next.includes(x.t))).toBe(true);
+  });
+
+  it('staðan núna: dæmi sem var rangt en er nú rétt telst kunnað, gömlu villurnar gleymast', () => {
+    const c = byId.hag103g, acc = S => readiness(c, S, { now: NOW }).topics.find(x => x.t === 'pen').acc;
+    const lagt = fresh(), alltaf = fresh();
+    for (const e of core(c, 'pen').slice(0, 6)) {
+      for (let i = 0; i < 3; i++) recordAnswer(lagt, e.gid, 0, { now: NOW - 3 * DAY });
+      recordAnswer(lagt, e.gid, 1, { now: NOW });
+      recordAnswer(alltaf, e.gid, 1, { now: NOW });
+    }
+    expect(acc(lagt)).toBeCloseTo(acc(alltaf));
+    expect(acc(lagt)).toBeCloseTo((6 + PRIOR / 2) / (6 + PRIOR));
+  });
+
+  it('kunnátta í dæmi: síðasta svarið ræður; rétt gisk telst hálft', () => {
+    const S = fresh();
+    recordAnswer(S, 'x:1', 1, { now: NOW }); recordAnswer(S, 'x:1', 0, { now: NOW });   // rétt, svo rangt
+    recordAnswer(S, 'x:2', 0, { now: NOW }); recordAnswer(S, 'x:2', 1, { now: NOW });   // rangt, svo rétt
+    recordAnswer(S, 'x:3', 1, { now: NOW, conf: 'gisk' });
+    expect(['x:1', 'x:2', 'x:3'].map(g => known(S.items[g]))).toEqual([0, 1, 0.5]);
   });
 });

@@ -77,7 +77,7 @@ export function render({ el, course: c, store, go }) {
           <span class="rd-ax mono"><span>0</span><span style="left:50%">5</span><span>10</span></span>
         </div>
       </div>
-      <p class="hint">Líklega ${pctTxt(R.lo)}–${pctTxt(R.hi)} · byggt á ${plural(R.answers, 'svari', 'svörum')}${R.untouched > 0.005 ? ` · ${pctTxt(R.untouched)} af prófinu óæft, þar er matið ágiskun` : ''}${last ? ` · síðasta æfingapróf ${pctTxt(last.max ? last.score / last.max : null)}` : ''}</p>`
+      <p class="hint">Líklega ${pctTxt(R.lo)}–${pctTxt(R.hi)} · byggt á stöðunni í ${plural(R.items, 'dæmi', 'dæmum')}${R.untouched > 0.005 ? ` · ${pctTxt(R.untouched)} af prófinu óæft, þar er matið ágiskun` : ''}${last ? ` · síðasta æfingapróf ${pctTxt(last.max ? last.score / last.max : null)}` : ''}</p>`
       : `<p>Ekki hægt að meta enn: svaraðu nokkrum dæmum eins og á prófi og þá birtist matið hér.</p>`}
       ${R.next.length ? `<h3 class="eyebrow" style="margin:0">Mest að vinna</h3>
       <ol class="prio">${R.next.map((id, i) => { const x = R.topics.find(y => y.t === id);

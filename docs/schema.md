@@ -779,9 +779,12 @@ Breyttir rafalar:
 ### Matið (`src/engine/readiness.js`)
 - **`readiness(course, state, { now, exams })`** skilar `null` ef ekkert próf er eftir eða fagið gefur ekki vægi flokka.
 - **Hlutfall rétts í flokki** kemur úr kjarnadæmum.
-  - Ef þau hafa færri en 5 svör bætast öll dæmi flokksins við.
-  - Svar eldra en 14 daga vegur hálft.
-  - Dempað: `(num + 2) / (den + 4)`.
+  - Ef færri en 5 þeirra hafa sést bætast öll dæmi flokksins við.
+  - Matið metur stöðuna núna: hvert dæmi vegur jafnt og síðasta svarið ræður (`known(p)`, breytt 4. des.).
+    - Síðasta svar rétt (`streak > 0`) gefur 1, sama hvað kom á undan. Rétt svar merkt „Gisk“ gefur 0,5.
+    - Síðasta svar rangt gefur 0. Skrifleg dæmi gefa meðalstigin `p / m`, því síðasta hlutaeinkunnin er ekki geymd.
+  - Dæmi sem hefur ekki verið svarað í 14 daga vegur hálft.
+  - Dempað: `(Σ kunnátta + 1) / (Σ vægi + 2)`.
 - **Matið:** `est = Σ hlutdeild × acc`, með ~95% bili.
   - `untouched` er hlutdeild prófsins í flokkum án svara.
   - `next` eru tveir flokkar með hæst `hlutdeild × (0,85 − acc)`.
