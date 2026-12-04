@@ -2,6 +2,7 @@
 //  - rangt svar → hólf 1 (á tíma eftir 1 dag); rangt í hvaða hólfi sem er → aftur í hólf 1
 //  - rétt svar þegar atriðið er á tíma → næsta hólf: 1, 3, 7, 16 dagar; rétt í hólfi 16 → út
 //  - rétt svar áður en atriðið er á tíma breytir ekki hólfinu
+//  - rétt svar merkt „Gisk“ → hólf 1 (kemur aftur eftir 1 dag), því það sýnir ekki að atriðið sé lært
 //  - rangt svar þótt merkt væri „Viss“ fær sérmerki (sureWrong) sem fylgir atriðinu þar til það fer út
 // Rafalar koma aftur með nýjum tölum, því hver keyrsla er nýtt tilvik sama rafals.
 //  - þegar lokapróf fags er búið hverfa dæmi þess úr bankanum (síað, ekki eytt: framvindan helst óbreytt)
@@ -24,7 +25,8 @@ export function recordAnswer(state, gid, score, { passScore = 1, now = Date.now(
   if (conf) p.conf = conf; else delete p.conf;
   if (ok) {
     p.streak++;
-    if (p.box && isDue(p, now)) {
+    if (conf === 'gisk') { p.box = BOXES[0]; p.due = now + BOXES[0] * DAY; }
+    else if (p.box && isDue(p, now)) {
       const i = BOXES.indexOf(p.box);
       if (i < 0 || i === BOXES.length - 1) leaveBank(p);
       else { p.box = BOXES[i + 1]; p.due = now + p.box * DAY; }

@@ -826,6 +826,13 @@ Breyttir rafalar:
 - Hýsillinn fær `onFix(gamla einkunn)`: Æfingin leiðréttir einkunn sína og aðlögun stigs (sett aftur og keyrð sem rétt), upprifjunin niðurstöðu sína.
 - Engin ný geymslulykill; ekki í prófum á tíma.
 
+### Ekki viss? (4. des. 2026)
+- Eftir rétt svar á Æfingu og í blandaðri upprifjun birtist „Ekki viss?“ (lykill G), fyrir þegar svarið var gisk.
+- `markUnsure` setur framvindu atriðisins aftur (`restore`, sama og `markRight`) og skráir svarið á ný með `conf: 'gisk'`. Aftur G afturkallar og skráir með upphaflega öryggismatinu.
+- `recordAnswer`: rétt svar með `conf: 'gisk'` setur dæmið í hólf 1 (kemur aftur eftir 1 dag) og færir það ekki upp um hólf. Gildir líka ef „Gisk“ var valið áður en svarað var; þá birtist hnappurinn ekki.
+- Í matinu á prófinu telst rétt gisk hálft (`known`).
+- Engin ný geymslulykill.
+
 ## Spurningar sem standa sjálfstæðar (3. des. 2026)
 
 - Spurningar í 103G, 106G og 107G sem vísuðu í það sem sést ekki í forritinu eru umorðaðar: önnur dæmi (DB7 #4, demantadæmið), myndir (svæði A–G), töflur og lista á glærum, MT-fyrirlestra og fyrri liði. Alls eru þær um 155.

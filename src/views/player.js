@@ -1,8 +1,10 @@
 // Spilari fyrir eitt atriði, notaður í æfingu og blandaðri upprifjun: svar, öryggismat (Viss · Hálfviss ·
 // Gisk, lyklar V, H, G), dómur og útskýring, allur útreikningurinn (hraðspurningar úr rafölum 101) og
 // reiturinn „Hvað hugsaði ég vitlaust?“ með merkjum eftir rangt svar.
-// Eftir rangt innslegið svar (num) má „Merkja sem rétt“ (lykill M), t.d. ef rangt var slegið inn í
+// Eftir rangt svar (num, mc, multi) má „Merkja sem rétt“ (lykill M), t.d. ef rangt var slegið inn í
 // reiknivélina: skráningunni er þá snúið við og svarið skráð aftur sem rétt (fullt hús).
+// Eftir rétt svar má merkja „Ekki viss?“ (lykill G) ef það var gisk: svarið er skráð aftur með öryggismatinu
+// „Gisk“, svo það telst hálft í matinu á prófinu og dæmið fer í villubankann. Aftur G afturkallar.
 // Hýsillinn teiknar spilarann með html(), sendir smelli, innslátt og lykla áfram og fær tilkynningar
 // í onDone(score, ok) og onNext().
 
@@ -26,10 +28,21 @@ export function createPlayer(o) {
   const confOn = () => S.settings.prefs.confidence;
   const prog = () => S.items[it.gid] || (S.items[it.gid] = { n: 0, c: 0, streak: 0 });
 
+  const ptsOf = score => c.engine === 'written' && it.type === 'steps' ? { pts: score * stepTotal(it), max: stepTotal(it) } : {};
+
+  // Framvinda atriðisins aftur í það sem hún var fyrir svarið (athugasemd, merki og „sýna aftur“ haldast),
+  // svo skrá megi svarið á ný.
+  function restore() {
+    const cur = S.items[it.gid] || {}, keep = { note: cur.note, tags: cur.tags, again: cur.again };
+    if (st.undo) S.items[it.gid] = JSON.parse(JSON.stringify(st.undo)); else delete S.items[it.gid];
+    const p = prog();
+    for (const k of Object.keys(keep)) if (keep[k] === undefined) delete p[k]; else p[k] = keep[k];
+  }
+
   function finish(score) {
     if (st.done) return;
     st.done = true;
-    const pts = c.engine === 'written' && it.type === 'steps' ? { pts: score * stepTotal(it), max: stepTotal(it) } : {};
+    const pts = ptsOf(score);
     const before = topicStats(c, S, it.topic).pct;
     st.score = score; st.at = Date.now();
     st.undo = S.items[it.gid] ? JSON.parse(JSON.stringify(S.items[it.gid])) : null;
@@ -49,10 +62,7 @@ export function createPlayer(o) {
   // á ný sem rétt, á sama tíma. Lotan og hýsillinn (einkunn æfingarinnar, aðlögun stigs) leiðrétta sig.
   function markRight() {
     if (!canFix()) return;
-    const cur = S.items[it.gid] || {}, keep = { note: cur.note, tags: cur.tags, again: cur.again };
-    if (st.undo) S.items[it.gid] = JSON.parse(JSON.stringify(st.undo)); else delete S.items[it.gid];
-    const p = prog();
-    for (const k of Object.keys(keep)) if (keep[k] === undefined) delete p[k]; else p[k] = keep[k];
+    restore();
     const before = topicStats(c, S, it.topic).pct;
     st.ok = recordAnswer(S, it.gid, 1, { passScore: c.passScore, conf: st.conf || undefined, now: st.at });
     st.grow = { from: Math.round((before || 0) * 100), to: Math.round((topicStats(c, S, it.topic).pct || 0) * 100), played: false };
@@ -62,6 +72,20 @@ export function createPlayer(o) {
     if (o.onFix) o.onFix(old);
     o.redraw();
   }
+
+  // „Ekki viss?“: rétt svar sem var gisk. Skráð aftur með „Gisk“ (eða upphaflega matinu ef afturkallað).
+  // Ekki í boði ef „Gisk“ var valið áður en svarað var, því þá er það þegar skráð þannig.
+  const canUnsure = () => st.done && st.ok && it.type !== 'card' && (st.unsure || st.conf !== 'gisk');
+  function markUnsure() {
+    if (!canUnsure()) return;
+    st.unsure = !st.unsure;
+    restore();
+    recordAnswer(S, it.gid, st.score, { passScore: c.passScore, conf: st.unsure ? 'gisk' : st.conf || undefined, now: st.at, ...ptsOf(st.score) });
+    if (st.sess && st.conf === 'viss') st.sess.sure = Math.max(0, (st.sess.sure || 0) + (st.unsure ? -1 : 1));
+    store.save();
+    o.redraw();
+  }
+  const unsureRow = () => canUnsure() ? `<div class="fixrow"><button class="btn small" data-act="unsure" aria-pressed="${!!st.unsure}">${st.unsure ? '✓ Ekki viss' : 'Ekki viss?'} <kbd>G</kbd></button><span class="hint">${st.unsure ? 'Telst hálft í matinu á prófinu og dæmið kemur aftur á morgun.' : 'Ef þú giskaðir eða varst ekki alveg viss. Dæmið kemur þá aftur.'}</span></div>` : '';
 
   // Svar er tilbúið: fyrst öryggismat (ef það er á), svo lausnin.
   function ready(action) {
@@ -127,7 +151,7 @@ export function createPlayer(o) {
     if (it.type === 'steps') {
       const tot = stepTotal(it), shown = r.st.filter(x => x === 2).length;
       const got = it.steps.reduce((s, x, i) => s + (r.mk[i] ? x.p : 0), 0);
-      const ctrl = done ? `<div class="result"><span class="verdict ${got === tot ? 'ok' : 'no'}">${got}/${tot} stig</span><span class="hint">${st.ok ? (got === tot ? 'Fullt hús.' : 'Nóg til að teljast rétt.') : 'Dæmið fer í villubankann og kemur aftur' + (it.source === 'gen' ? ' með nýjum tölum.' : '.')}</span><button class="btn primary" data-act="next" style="margin-left:auto">Næsta dæmi <kbd style="margin-left:6px">Enter</kbd></button></div>`
+      const ctrl = done ? `<div class="result"><span class="verdict ${got === tot ? 'ok' : 'no'}">${got}/${tot} stig</span><span class="hint">${st.ok ? (got === tot ? 'Fullt hús.' : 'Nóg til að teljast rétt.') : 'Dæmið fer í villubankann og kemur aftur' + (it.source === 'gen' ? ' með nýjum tölum.' : '.')}</span><button class="btn primary" data-act="next" style="margin-left:auto">Næsta dæmi <kbd style="margin-left:6px">Enter</kbd></button></div>${unsureRow()}`
         : st.pending ? '' : `<div class="row"><button class="btn small" data-act="hint" ${r.st.every(x => x >= 1) ? 'disabled' : ''}>Vísbending <kbd>H</kbd></button><button class="btn small" data-act="step" ${shown === it.steps.length ? 'disabled' : ''}>Næsta skref <kbd>N</kbd></button><button class="btn small" data-act="all" ${shown === it.steps.length ? 'disabled' : ''}>Sýna alla lausnina <kbd>A</kbd></button>${shown === it.steps.length ? '<button class="btn small good" data-act="allok">Allt rétt hjá mér</button>' : ''}<button class="btn small" data-act="skip" style="margin-left:auto">Sleppa <kbd>→</kbd></button></div>`;
       main = `<div class="qtext">${it.q}</div>
         <div class="solhead"><span class="hint">Leystu á blað fyrst. Lausnin er í ${it.steps.length} skrefum, ${tot} stig.</span>${tally}</div>
@@ -141,7 +165,7 @@ export function createPlayer(o) {
       const sol = it.solution ? (st.showSol ? `<div class="qtext">${it.solution.q}</div>${renderSteps(it.solution, { st: [], mk: it.solution.steps.map(() => null) }, { reveal: true, noMark: true })}` : '<button class="btn small" data-act="sol" style="width:fit-content">Sýna allan útreikninginn</button>') : '';
       const fix = canFix() ? `<div class="fixrow"><button class="btn small" data-act="fix">Merkja sem rétt <kbd>M</kbd></button><span class="hint">${it.type === 'num' ? 'Ef villan var smávægileg, t.d. innsláttarvilla í reiknivél.' : 'Ef þú valdir óvart rangan kost.'}</span></div>`
         : st.fixed ? '<div class="fixrow"><span class="tag fixed">✓ Merkt sem rétt</span><span class="hint">Svarið telst rétt.</span></div>' : '';
-      main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
+      main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${unsureRow()}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
       foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? '<button class="btn primary" data-act="next">Næsta spurning <kbd style="margin-left:6px">Enter</kbd></button>'
         : st.pending ? '' : `${it.type !== 'mc' ? `<button class="btn primary small" data-act="submit" ${answered(it, r) ? '' : 'disabled'}>Svara <kbd style="margin-left:6px">Enter</kbd></button>` : ''}<button class="btn small" data-act="skip">Sleppa <kbd>→</kbd></button>`}</span></div>`;
     }
@@ -175,6 +199,7 @@ export function createPlayer(o) {
     else if (['hint', 'step', 'all', 'allok'].includes(act)) stepAct(act);
     else if (act === 'sol') { st.showSol = true; o.redraw(); }
     else if (act === 'fix') markRight();
+    else if (act === 'unsure') markUnsure();
     else if (act === 'again') { const p = prog(); p.again = !p.again; store.save(); o.redraw(); }
     else if (act === 'next' || act === 'skip') { if (o.onNext) o.onNext(); }
     else return false;
@@ -203,6 +228,7 @@ export function createPlayer(o) {
     }
     if (e.key === 'Enter') { e.preventDefault(); if (st.done) { if (o.onNext) o.onNext(); } else submit(); return true; }
     if (k === 'm' && canFix()) { e.preventDefault(); markRight(); return true; }
+    if (k === 'g' && canUnsure()) { e.preventDefault(); markUnsure(); return true; }
     if (st.done) return false;
     const i = keyToIndex(it, e.key);
     if (i === undefined) return false;
@@ -214,5 +240,5 @@ export function createPlayer(o) {
   // Hýsill sem teiknar á ný (t.d. eftir að farið var af síðunni og aftur inn) tengir nýju föllin sín.
   const bind = hooks => Object.assign(o, hooks);
 
-  return { st, item: it, html, afterDraw, click, input, key, bind, markRight };
+  return { st, item: it, html, afterDraw, click, input, key, bind, markRight, markUnsure };
 }
