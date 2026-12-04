@@ -724,10 +724,10 @@ export const meta = {
       "q": "Tvö fyrirtæki velja samtímis hvort þau fjárfesta. Hagnaður (A, B):<table class=\"dt\"><tr><th></th><th>B fjárfestir</th><th>B fjárfestir ekki</th></tr><tr><td>A fjárfestir</td><td>10, 10</td><td>−5, 2</td></tr><tr><td>A fjárfestir ekki</td><td>2, −5</td><td>2, 2</td></tr></table>Fjárfesting borgar sig aðeins ef hitt fyrirtækið fjárfestir líka. Hvað einkennir jafnvægin?"
     },
     "d07": {
-      "q": "Tollur t er lagður á innflutta vöru, svo verðið innanlands hækkar úr heimsmarkaðsverðinu P<sub>W</sub> í P<sub>W</sub> + t. Á framboðs- og eftirspurnarmynd eru svæðin:<ul class=\"areas\"><li><b>A + B</b>: undir eftirspurnarferlinum og ofan P<sub>W</sub> + t.</li><li><b>C</b>: á milli P<sub>W</sub> og P<sub>W</sub> + t, vinstra megin við framboðsferilinn.</li><li><b>D</b>: þríhyrningurinn á milli P<sub>W</sub> og P<sub>W</sub> + t, hægra megin við framboðsferilinn, á milli innlends framboðs fyrir og eftir toll.</li><li><b>E</b>: rétthyrningurinn á milli P<sub>W</sub> og P<sub>W</sub> + t, á milli innlends framboðs og eftirspurnar með tolli (yfir innflutningnum með tolli).</li><li><b>F</b>: þríhyrningurinn á milli P<sub>W</sub> og P<sub>W</sub> + t, vinstra megin við eftirspurnarferilinn, á milli eftirspurnar eftir og fyrir toll.</li><li><b>G</b>: undir P<sub>W</sub> og ofan framboðsferilsins.</li></ul>Hvert er allratapið?"
+      "q": "Tollur t er lagður á innflutta vöru, svo verðið innanlands hækkar úr heimsmarkaðsverðinu P<sub>W</sub> í P<sub>W</sub> + t. Hvert er allratapið?"
     },
     "d05": {
-      "q": "Land sem hefur ekki stundað viðskipti opnar fyrir þau. Heimsmarkaðsverð (P<sub>W</sub>) er HÆRRA en innlent jafnvægisverð (P<sub>D</sub>). Á framboðs- og eftirspurnarmynd eru fjögur svæði:<ul class=\"areas\"><li><b>A</b>: undir eftirspurnarferlinum og ofan P<sub>W</sub>.</li><li><b>B</b>: á milli P<sub>D</sub> og P<sub>W</sub>, vinstra megin við eftirspurnarferilinn.</li><li><b>C</b>: undir P<sub>D</sub> og ofan framboðsferilsins.</li><li><b>D</b>: þríhyrningurinn á milli P<sub>D</sub> og P<sub>W</sub>, hægra megin við eftirspurnarferilinn og vinstra megin við framboðsferilinn.</li></ul>Hvernig breytist ábatinn?"
+      "q": "Land sem hefur ekki stundað viðskipti opnar fyrir þau. Heimsmarkaðsverð (P<sub>W</sub>) er HÆRRA en innlent jafnvægisverð (P<sub>D</sub>). Hvernig breytist ábatinn?"
     },
     "H25-18": {
       "q": "Hvert er EKKI eitt af almennum hlutverkum bindiskyldu í nútíma peningakerfi, eins og Seðlabanki Íslands lýsir þeim?"
@@ -760,7 +760,7 @@ export const meta = {
       "q": "Maastricht-skilyrðin og staða Íslands:<table class=\"dt\"><tr><th>Skilyrði</th><th>Viðmið</th><th>Ísland</th></tr><tr><td>Verðbólga</td><td>≤ 2,7%</td><td>4,8%</td></tr><tr><td>Langtímavextir</td><td>≤ 5,1%</td><td>≈ 7,0%</td></tr><tr><td>Halli hins opinbera</td><td>≤ 3% af VLF</td><td>2,6%</td></tr><tr><td>Skuldir hins opinbera</td><td>≤ 60% af VLF</td><td>≈ 57%</td></tr><tr><td>ERM II</td><td>≥ 2 ár</td><td>engin aðild</td></tr></table>Hvaða skilyrði uppfyllir Ísland EKKI?"
     },
     "L24-11": {
-      "q": "Lorenz-kúrfa er teiknuð sem blá lína ásamt 45° línu. Stjórnvöld lækka mikið tekjuskatt á hæstu tekjur og lækka fjármagnstekjuskatt. Hvernig breytist teikningin?"
+      "q": "Lorenz-kúrfan er bláa línan á myndinni. Stjórnvöld lækka mikið tekjuskatt á hæstu tekjur og lækka fjármagnstekjuskatt. Hvernig breytist teikningin?"
     },
     "L24-49": {
       "q": "Phillips-kúrfan á Íslandi 1960–1989 hliðraðist ítrekað til. Hvaða þættir geta gert það að verkum að Phillips-kúrfan hliðrist til?"

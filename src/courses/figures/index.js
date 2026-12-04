@@ -13,6 +13,10 @@ import jafngildi from './ap2-jafngildisferill.png';
 import flug from './ap3-flug.png';
 import tollur from './ap3-tollur.png';
 import auglysingar from './ap3-auglysingar.png';
+// teiknaðar hér (SVG) í stað svæða sem var lýst í orðum: tollur, útflutningur, Lorenz-kúrfa
+import tollSvaedi from './tollur-svaedi.svg';
+import utflSvaedi from './utflutningur-svaedi.svg';
+import lorenz from './lorenz.svg';
 
 // w, h: stærð myndarinnar í pixlum; hún er sýnd í hálfri stærð (skörp á þéttum skjám)
 const IMG = {
@@ -23,7 +27,10 @@ const IMG = {
   jafngildi: { src: jafngildi, w: 938, h: 595, alt: 'Jafngildisferill fyrir Collab og samlokur: A = (10, 80), B = (20, 50), C = (40, 30)' },
   flug: { src: flug, w: 1048, h: 570, alt: 'Bitafylki Icelandair og Play' },
   tollur: { src: tollur, w: 1004, h: 613, alt: 'Markaður með tolli: innlent framboð og eftirspurn, heimsmarkaðsverð og verð + tollur, svæðin A–I' },
-  auglysingar: { src: auglysingar, w: 824, h: 493, alt: 'Bitafylki Vísis og Morgunblaðsins' }
+  auglysingar: { src: auglysingar, w: 824, h: 493, alt: 'Bitafylki Vísis og Morgunblaðsins' },
+  tollSvaedi: { src: tollSvaedi, w: 960, h: 720, alt: 'Tollur á innflutning: framboð S og eftirspurn D, verðin P_W og P_W + t. A + B undir eftirspurn ofan P_W + t; C á milli verðanna vinstra megin við framboð; D þríhyrningur á milli verðanna hægra megin við framboð; E rétthyrningur yfir innflutningnum með tolli; F þríhyrningur vinstra megin við eftirspurn; G undir P_W ofan framboðs' },
+  utflSvaedi: { src: utflSvaedi, w: 960, h: 720, alt: 'Útflutningur: framboð S og eftirspurn D, verðin P_D og P_W. A undir eftirspurn ofan P_W; B á milli P_D og P_W vinstra megin við eftirspurn; C undir P_D ofan framboðs; D þríhyrningur á milli verðanna á milli eftirspurnar og framboðs' },
+  lorenz: { src: lorenz, w: 840, h: 700, alt: 'Lorenz-kúrfa (blá) undir 45° línu; svæði A á milli línanna og B undir Lorenz-kúrfunni' }
 };
 
 export const figHTML = k => { const f = IMG[k]; return `<figure class="qfig"><img src="${f.src}" alt="${f.alt}" width="${Math.round(f.w / 2)}" height="${Math.round(f.h / 2)}" decoding="async" loading="lazy"></figure>`; };
@@ -34,7 +41,9 @@ const TOLL = 'Myndin sýnir markað þar sem settur hefur verið á tollur.';
 const KOST = 'Myndin sýnir kostnaðarferla fyrirtækis.';
 
 export const FIGS = {
+  hag103g: { d05: 'utflSvaedi', d07: 'tollSvaedi', 'L24-11': 'lorenz' },
   hag107g: {
+    v02: 'utflSvaedi', v17: 'tollSvaedi',
     'A1-16a': 'appelsinur', 'A1-16b': 'appelsinur',
     'A2-7a': 'tekjuband', 'A2-7b': 'tekjuband', 'A2-7c': 'tekjuband',
     'A1-10a': 'verdgolf', 'A1-10b': 'verdgolf', 'A1-10c': 'verdgolf',

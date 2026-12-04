@@ -2,10 +2,7 @@
 // eru umorðaðar svo hver standi sjálfstæð. Auðkenni, valkostir og rétt svar haldast; scripts/extract-legacy.js
 // setur þetta í meta.rewrite og millilagið (adapters/mcq.js) leggur það ofan á atriðin úr gömlu síðunni.
 
-// Mynd af útflutningslandi (heimsmarkaðsverð P_W yfir jafnvægisverðinu án viðskipta P_D), svæðum lýst í orðum
-export const EXPORT_AREAS = '<ul class="areas"><li><b>A</b>: undir eftirspurnarferlinum og ofan P<sub>W</sub>.</li><li><b>B</b>: á milli P<sub>D</sub> og P<sub>W</sub>, vinstra megin við eftirspurnarferilinn.</li><li><b>C</b>: undir P<sub>D</sub> og ofan framboðsferilsins.</li><li><b>D</b>: þríhyrningurinn á milli P<sub>D</sub> og P<sub>W</sub>, hægra megin við eftirspurnarferilinn og vinstra megin við framboðsferilinn.</li></ul>';
-// Mynd af tolli á innflutning (P_W án tolls, P_W + t með tolli), svæðum lýst í orðum
-export const TARIFF_AREAS = '<ul class="areas"><li><b>A + B</b>: undir eftirspurnarferlinum og ofan P<sub>W</sub> + t.</li><li><b>C</b>: á milli P<sub>W</sub> og P<sub>W</sub> + t, vinstra megin við framboðsferilinn.</li><li><b>D</b>: þríhyrningurinn á milli P<sub>W</sub> og P<sub>W</sub> + t, hægra megin við framboðsferilinn, á milli innlends framboðs fyrir og eftir toll.</li><li><b>E</b>: rétthyrningurinn á milli P<sub>W</sub> og P<sub>W</sub> + t, á milli innlends framboðs og eftirspurnar með tolli (yfir innflutningnum með tolli).</li><li><b>F</b>: þríhyrningurinn á milli P<sub>W</sub> og P<sub>W</sub> + t, vinstra megin við eftirspurnarferilinn, á milli eftirspurnar eftir og fyrir toll.</li><li><b>G</b>: undir P<sub>W</sub> og ofan framboðsferilsins.</li></ul>';
+// v02 og v17 (og d05, d07 í 103G) sýna teiknaða mynd af svæðunum (src/courses/figures/), ekki lýsingu í orðum.
 
 const BOOK = 'Bókaútgefandi greiðir höfundi fasta upphæð, $2 m., óháð sölu, og jaðarkostnaður er $10 á bók. Eftirspurnin er Q = 1.000.000 − 10.000P (P = $70 ⇒ 300.000 bækur, P = $60 ⇒ 400.000, P = $50 ⇒ 500.000). Hagnaðarhámarkið er P = $60, Q = 400.000 og hagnaður $18 m.';
 
@@ -17,8 +14,8 @@ export const rewrite = {
     e: 'Greiðsla til höfundar breytist ekki með fjölda seldra bóka, svo JK og JT haldast óbreytt og þar með magn og verð. Aðeins hagnaðurinn lækkar um $1 m. (í $17 m.). Fastur kostnaður hefur aldrei áhrif á hagnaðarhámarkandi magn, aðeins á það hvort borgar sig að starfa.' },
   e35: { q: `${BOOK} Ef útgefandinn hámarkaði skilvirkni í stað hagnaðar, hvaða verð myndi hann setja og hver yrði hagnaðurinn?` },
   e14: { q: 'Einokunarfyrirtæki selur á Grænlandi (P<sub>G</sub> = 120 − Q<sub>G</sub>) og Íslandi (P<sub>Í</sub> = 140 − 2,75Q<sub>Í</sub>) með kostnaðarfallið C = 20Q + 0,25Q². Án verðmismununar er eitt verð, um 86,1; með verðmismunun um 83,4 á Grænlandi og 93,4 á Íslandi. Berðu saman niðurstöðurnar með og án verðmismununar. Hvað er rétt?' },
-  v02: { q: `Land byrjar að flytja út vöru, svo verðið hækkar úr jafnvægisverðinu án viðskipta (P<sub>D</sub>) í heimsmarkaðsverðið (P<sub>W</sub>). Á framboðs- og eftirspurnarmynd eru fjögur svæði:${EXPORT_AREAS}Hver er breytingin á neytenda-, framleiðenda- og heildarábata?` },
-  v17: { q: `Settur er tollur t á innflutta vöru, svo verðið innanlands hækkar úr heimsmarkaðsverðinu P<sub>W</sub> í P<sub>W</sub> + t. Á framboðs- og eftirspurnarmynd eru svæðin:${TARIFF_AREAS}Hvaða svæði mælir allratapið?` },
+  v02: { q: `Land byrjar að flytja út vöru, svo verðið hækkar úr jafnvægisverðinu án viðskipta (P<sub>D</sub>) í heimsmarkaðsverðið (P<sub>W</sub>). Hver er breytingin á neytenda-, framleiðenda- og heildarábata?` },
+  v17: { q: `Settur er tollur t á innflutta vöru, svo verðið innanlands hækkar úr heimsmarkaðsverðinu P<sub>W</sub> í P<sub>W</sub> + t. Hvaða svæði mælir allratapið?` },
   f20: { q: 'Tveir bændur beita kúm á sameiginlegt beitiland og velja hvor 10 eða 20 kýr. Hagnaður: báðir 10 kýr gefa 30.000 hvor; ef annar er með 20 og hinn 10 fær sá með 20 kýr 40.000 og hinn 20.000; báðir 20 kýr gefa 20.000 hvor. Hvaða útkoma er hagkvæmust og hver er líklegust?' },
   // ---------- háð lista á glærum ----------
   i07: { q: 'Hvaða tveggja spurninga ætti að spyrja áður en stjórnvöld grípa inn í markað?' },

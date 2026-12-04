@@ -3,14 +3,13 @@
 // villnanna úr því fylgir sama dag. Dagarnir halda sæti sínu í áætluninni, því hök eru vistuð eftir númeri dags.
 // Spurningar sem vísuðu í það sem sést ekki (myndir, MT-fyrirlestra, glærur) eru umorðaðar í `rewrite` (3. des.).
 
-import { EXPORT_AREAS, TARIFF_AREAS } from './hag107g.js';
 
 const rewrite = {
   // ---------- vantaði gögn ----------
   x13: { q: 'Tvö fyrirtæki velja samtímis hvort þau fjárfesta. Hagnaður (A, B):<table class="dt"><tr><th></th><th>B fjárfestir</th><th>B fjárfestir ekki</th></tr><tr><td>A fjárfestir</td><td>10, 10</td><td>−5, 2</td></tr><tr><td>A fjárfestir ekki</td><td>2, −5</td><td>2, 2</td></tr></table>Fjárfesting borgar sig aðeins ef hitt fyrirtækið fjárfestir líka. Hvað einkennir jafnvægin?' },
-  d07: { q: `Tollur t er lagður á innflutta vöru, svo verðið innanlands hækkar úr heimsmarkaðsverðinu P<sub>W</sub> í P<sub>W</sub> + t. Á framboðs- og eftirspurnarmynd eru svæðin:${TARIFF_AREAS}Hvert er allratapið?` },
+  d07: { q: `Tollur t er lagður á innflutta vöru, svo verðið innanlands hækkar úr heimsmarkaðsverðinu P<sub>W</sub> í P<sub>W</sub> + t. Hvert er allratapið?` },
   // ---------- háð mynd, minnisblaði eða fyrirlestri ----------
-  d05: { q: `Land sem hefur ekki stundað viðskipti opnar fyrir þau. Heimsmarkaðsverð (P<sub>W</sub>) er HÆRRA en innlent jafnvægisverð (P<sub>D</sub>). Á framboðs- og eftirspurnarmynd eru fjögur svæði:${EXPORT_AREAS}Hvernig breytist ábatinn?` },
+  d05: { q: `Land sem hefur ekki stundað viðskipti opnar fyrir þau. Heimsmarkaðsverð (P<sub>W</sub>) er HÆRRA en innlent jafnvægisverð (P<sub>D</sub>). Hvernig breytist ábatinn?` },
   'H25-18': { q: 'Hvert er EKKI eitt af almennum hlutverkum bindiskyldu í nútíma peningakerfi, eins og Seðlabanki Íslands lýsir þeim?' },
   p35: { q: 'Hver eru þrjú helstu hlutverk bindiskyldu í nútíma peningakerfi, að mati Seðlabanka Íslands?' },
   p22: { q: 'Hvaða hlutverk peninga uppfylla rafmyntir (t.d. Bitcoin)? Hafðu í huga hve sveiflukennt verð þeirra er og hve fáir taka við þeim sem greiðslu.' },
@@ -22,7 +21,7 @@ const rewrite = {
   b08: { q: 'Á 10. áratugnum fylgdi Ísland framboðsstefnu: EES-samningurinn, einkavæðing og frjálsari fjármagnsmarkaðir. Hvaða lærdóm má draga af því sem gerðist í kjölfarið?' },
   e06: { q: 'Maastricht-skilyrðin og staða Íslands:<table class="dt"><tr><th>Skilyrði</th><th>Viðmið</th><th>Ísland</th></tr><tr><td>Verðbólga</td><td>≤ 2,7%</td><td>4,8%</td></tr><tr><td>Langtímavextir</td><td>≤ 5,1%</td><td>≈ 7,0%</td></tr><tr><td>Halli hins opinbera</td><td>≤ 3% af VLF</td><td>2,6%</td></tr><tr><td>Skuldir hins opinbera</td><td>≤ 60% af VLF</td><td>≈ 57%</td></tr><tr><td>ERM II</td><td>≥ 2 ár</td><td>engin aðild</td></tr></table>Hvaða skilyrði uppfyllir Ísland EKKI?' },
   // ---------- vísunin skipti engu ----------
-  'L24-11': { q: 'Lorenz-kúrfa er teiknuð sem blá lína ásamt 45° línu. Stjórnvöld lækka mikið tekjuskatt á hæstu tekjur og lækka fjármagnstekjuskatt. Hvernig breytist teikningin?' },
+  'L24-11': { q: 'Lorenz-kúrfan er bláa línan á myndinni. Stjórnvöld lækka mikið tekjuskatt á hæstu tekjur og lækka fjármagnstekjuskatt. Hvernig breytist teikningin?' },
   'L24-49': { q: 'Phillips-kúrfan á Íslandi 1960–1989 hliðraðist ítrekað til. Hvaða þættir geta gert það að verkum að Phillips-kúrfan hliðrist til?' },
   'L25-42': { q: 'AS-AD á Íslandi. Fyrir kosningar eykur ríkisstjórnin útgjöld varanlega án skattabreytinga, en nú hækkar Seðlabankinn stýrivexti í samræmi við áhrifin. Afleiðingar til skamms (1) og langs tíma (2)?' },
   p05: { q: 'Anna tók 100 kr. lán hjá Banka B og lánsféð var lagt inn á reikning hennar í sama banka. Ári síðar greiðir hún 10 kr. afborgun af láninu af þeim reikningi. Hvað gerist við peningamagn (M3)?' },

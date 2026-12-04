@@ -841,7 +841,7 @@ Breyttir rafalar:
   - `adapters/mcq.js` og `adapters/lecture.js` leggja textann ofan á atriðin. Auðkenni, valkostir og rétt svar haldast.
   - 106G: `hag106g-rewrite.js`.
 - **`genText`** er `{ rafall: [[frá, til], …] }`, textaskipti á spurningu rafals (`swapText`). Dæmi: „(360 daga ár)“ í g-flat og g-days.
-- Myndasvæðum er lýst í orðum með `EXPORT_AREAS` og `TARIFF_AREAS` (updates/hag107g.js, notað líka í 103G).
+- Myndasvæðum var fyrst lýst í orðum. Síðan 4. des. sýna v02, v17 (107G), d05, d07 og L24-11 (103G) teiknaða SVG-mynd í staðinn: `figures/tollur-svaedi.svg`, `utflutningur-svaedi.svg` og `lorenz.svg`, tengdar í `FIGS`.
 - **Prófanir:**
   - `tests/rewrite.test.js`: engin spurning eða rafall í fögunum þremur passar við mynstur vísana (DB, AD, dæmablað, glær, myndin, MT, sbr.);
   - `tests/extract.test.js`: orðrétti samanburðurinn tekur `rewrite` með.

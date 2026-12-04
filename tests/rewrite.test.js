@@ -22,7 +22,7 @@ describe.each(COURSES)('%s', id => {
     for (const [k, r] of Object.entries(RW)) {
       const it = by[k];
       expect(it, k).toBeTruthy();
-      expect(it.q).toBe(r.q ?? it.q);
+      expect(it.q.replace(/^<figure class="qfig">[\s\S]*?<\/figure>/, '')).toBe(r.q ?? it.q);   // mynd (figures/) má vera fyrir ofan
       for (const t of [r.q, ...(r.o || []), r.e].filter(Boolean)) for (const m of math(t)) expect(() => katex.renderToString(m, { throwOnError: true }), `${k}: ${m}`).not.toThrow();
     }
   });
