@@ -35,7 +35,7 @@ export function readiness(course, state, { now = Date.now(), exams = EXAMS } = {
   const es = entriesOf(course).filter(e => e.type !== 'card');
   let answers = 0, items = 0, est = 0, varSum = 0, untouched = 0, seenCore = 0, totCore = 0;
   const topics = [];
-  for (const t of course.topics.filter(x => !x.review)) {
+  for (const t of course.topics.filter(x => !x.review && !x.off)) {   // off: ekki til prófs
     const all = es.filter(e => e.topic === t.id);
     const core = imp ? all.filter(e => tierOf(course, e) === 'kjarni') : all;
     const sum = list => {

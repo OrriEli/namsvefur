@@ -19,7 +19,7 @@ import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids
 const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
 
 function stateOf(c) {
-  if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', core: false, review: null, focus: false, fgroups: new Set((c.focus ? c.focus.groups : []).map(g => g.id)),
+  if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.filter(t => !t.off).map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', core: false, review: null, focus: false, fgroups: new Set((c.focus ? c.focus.groups : []).map(g => g.id)),
     player: null, n: 0, c: 0, res: [], recent: [], filtOpen: false });
   return states.get(c.id);
 }
@@ -28,7 +28,9 @@ export function render(ctx) {
   const { el, course: c, store, query } = ctx;
   const S = store.state;
   const P = stateOf(c);
-  const allTopics = c.topics.map(t => t.id);
+  const allTopics = c.topics.filter(t => !t.off).map(t => t.id);   // „Allir“: flokkar til prófs (off: ekki til prófs)
+  const validTopic = t => c.topics.some(x => x.id === t);
+  const isAll = () => P.topics.size === allTopics.length && allTopics.every(t => P.topics.has(t));
   const tname = id => c.topics.find(t => t.id === id).name;
   const parts = [...new Set(c.topics.map(t => t.part).filter(Boolean))];
   const adapt = () => S.settings.adapt[c.id] || (S.settings.adapt[c.id] = { lvl: 1, up: 0, down: 0, msg: '' });
@@ -36,7 +38,7 @@ export function render(ctx) {
 
   // fyrirspurn úr slóð
   if (query.has('m') && modeOf(c, query.get('m')) && P.mode !== query.get('m')) { P.mode = query.get('m'); P.review = null; reset(); P.n = P.c = 0; P.res = []; }
-  if (query.has('t')) { const ts = query.get('t').split(',').filter(t => allTopics.includes(t)); if (ts.length) { P.topics = new Set(ts); P.source = 'all'; P.review = null; reset(); } }
+  if (query.has('t')) { const ts = query.get('t').split(',').filter(validTopic); if (ts.length) { P.topics = new Set(ts); P.source = 'all'; P.review = null; reset(); } }
   else if (query.has('m') || query.has('s') || query.has('k')) { P.topics = new Set(allTopics); }
   if (query.has('s') && SOURCES.includes(query.get('s'))) { P.source = query.get('s'); P.review = null; reset(); }
   if (query.has('l')) { const ls = query.get('l').split(',').map(Number).filter(l => [1, 2, 3].includes(l)); if (ls.length) { P.levels = new Set(ls); reset(); } }
@@ -104,7 +106,7 @@ export function render(ctx) {
       return `<button class="chip" data-part="${esc(p)}" aria-pressed="${ts.length === P.topics.size && ts.every(t => P.topics.has(t))}">${esc(p.split(' · ')[0])}</button>`; }).join('');
     // Flokkar: „Allir“ og hlutarnir efst; einstakir flokkar faldir undir „Einstakir flokkar“, flokkaðir eftir hluta.
     // Opið sjálfkrafa ef valið er hvorki allt né einn hluti, svo valið sjáist.
-    const allSel = P.topics.size === allTopics.length;
+    const allSel = isAll();
     const partSel = parts.some(p => { const ts = c.topics.filter(t => t.part === p); return ts.length === P.topics.size && ts.every(t => P.topics.has(t.id)); });
     const topOpen = P.topOpen ?? !(allSel || partSel);
     const groups = parts.length ? [...parts.map(p => ({ name: p.split(' · ')[0], ts: c.topics.filter(t => t.part === p) })), { name: 'Annað', ts: c.topics.filter(t => !t.part) }].filter(g => g.ts.length) : [{ name: '', ts: c.topics }];
@@ -127,7 +129,7 @@ export function render(ctx) {
     const m = mode();
     if (P.review) return `${pool().length} eftir í villubankanum`;
     if (P.focus) return `${P.fgroups.size === c.focus.groups.length ? `Öll ${c.focus.groups.length} efnin` : plural(P.fgroups.size, 'efni', 'efni') + ' af ' + c.focus.groups.length} · ${pool().length} dæmi`;
-    return `${P.topics.size === allTopics.length ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}${P.core && !(m && m.cards) ? ' · eins og á prófi' : ''}`;
+    return `${isAll() ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}${P.core && !(m && m.cards) ? ' · eins og á prófi' : ''}`;
   }
 
   function draw() {
@@ -159,7 +161,7 @@ export function render(ctx) {
     if (fg) { const g = fg.dataset.fg; if (P.fgroups.has(g) && P.fgroups.size > 1) P.fgroups.delete(g); else P.fgroups.add(g); next(); return draw(); }
     const chip = e.target.closest('.chip[data-t]');
     if (chip) { const t = chip.dataset.t;   // allt valið: smellur velur aðeins þennan flokk; annars kveikt/slökkt
-      if (P.topics.size === allTopics.length) P.topics = new Set([t]); else if (P.topics.has(t) && P.topics.size > 1) P.topics.delete(t); else P.topics.add(t); next(); return draw(); }
+      if (isAll()) P.topics = new Set([t]); else if (P.topics.has(t) && P.topics.size > 1) P.topics.delete(t); else P.topics.add(t); next(); return draw(); }
     const pc = e.target.closest('.chip[data-part]'); if (pc) { P.topics = new Set(c.topics.filter(t => t.part === pc.dataset.part).map(t => t.id)); next(); return draw(); }
     const lv = e.target.closest('[data-lv]'); if (lv) { const l = +lv.dataset.lv; if (P.levels.has(l) && P.levels.size > 1) P.levels.delete(l); else P.levels.add(l); next(); return draw(); }
     const md = e.target.closest('[data-mode]'); if (md) { P.mode = md.dataset.mode; P.source = 'all'; P.review = null; P.n = P.c = 0; P.res = []; next(); return draw(); }

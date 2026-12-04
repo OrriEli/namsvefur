@@ -53,12 +53,6 @@ export const meta = {
       "part": "Seinni hlutinn · nýtt efni"
     },
     {
-      "id": "umh",
-      "name": "Ytri áhrif og loftslag",
-      "ref": "MT34",
-      "part": "Seinni hlutinn · nýtt efni"
-    },
-    {
       "id": "pen",
       "name": "Peningar, bankar og verðbólga",
       "ref": "MT24",
@@ -103,22 +97,28 @@ export const meta = {
     {
       "id": "vid",
       "name": "Alþjóðaviðskipti",
-      "ref": "MT17",
+      "ref": "MT17, tollamál",
       "part": "Fyrri hlutinn · efni hlutaprófsins"
     },
     {
       "id": "gru",
       "name": "Grunnhugtök",
       "ref": "MT1–2",
-      "review": true,
       "part": "Fyrri hlutinn · efni hlutaprófsins"
+    },
+    {
+      "id": "umh",
+      "name": "Ytri áhrif og loftslag",
+      "ref": "MT34",
+      "part": "Ekki til prófs",
+      "off": true
     }
   ],
   "examFormats": [
     {
       "id": "mix",
       "name": "Fullt lokapróf",
-      "desc": "Sama lengd og vægi og alvöru prófið: um 20 spurningar úr seinni hlutanum og 30 úr þeim fyrri. Ný samsetning í hvert sinn.",
+      "desc": "Sama lengd og vægi og alvöru prófið samkvæmt skipulagi lokaprófs 2026: um 19 spurningar úr seinni hlutanum og 31 úr þeim fyrri. Ný samsetning í hvert sinn.",
       "style": "inspera",
       "minutes": 180,
       "pick": {
@@ -126,27 +126,27 @@ export const meta = {
         "quota": {
           "key": 4,
           "asd": 4,
-          "hag": 4,
+          "hag": 3,
           "phi": 4,
           "frb": 1,
           "kre": 1,
-          "evr": 1,
-          "umh": 1,
-          "pen": 6,
+          "evr": 2,
+          "pen": 5,
           "vin": 4,
           "opi": 4,
-          "rei": 4,
+          "rei": 3,
           "vox": 4,
-          "ojo": 3,
-          "spa": 2,
-          "vid": 3
+          "ojo": 2,
+          "spa": 4,
+          "vid": 4,
+          "gru": 1
         }
       }
     },
     {
       "id": "second",
       "name": "Seinni hlutinn",
-      "desc": "Aðeins nýja efnið: Keynes og IS-LM 4, AS-AD 4, hagstjórn 4, Phillips og Taylor 4, og eitt hvert úr MT31–34.",
+      "desc": "Aðeins seinni hlutinn: Keynes og IS-LM 4, AS-AD og hagstjórn 9, Phillips og Taylor 4, myntsvæði 2.",
       "style": "inspera",
       "minutes": 72,
       "pick": {
@@ -154,12 +154,11 @@ export const meta = {
         "quota": {
           "key": 4,
           "asd": 4,
-          "hag": 4,
+          "hag": 3,
           "phi": 4,
           "frb": 1,
           "kre": 1,
-          "evr": 1,
-          "umh": 1
+          "evr": 2
         }
       }
     },
@@ -177,9 +176,9 @@ export const meta = {
     {
       "id": "l25",
       "name": "Lokapróf 2025",
-      "desc": "Raunverulega prófið í réttri röð, án spurninga sem vantar myndir í eða eru utan efnis.",
+      "desc": "Raunverulega prófið í réttri röð, með myndunum. Aðeins endurteknar spurningar og efni utan prófs vantar.",
       "style": "inspera",
-      "minutes": 148,
+      "minutes": 169,
       "pick": {
         "by": "fixed",
         "ids": [
@@ -188,11 +187,14 @@ export const meta = {
           "L25-3",
           "L25-4",
           "L25-5",
+          "L25-6",
+          "L25-7",
           "L25-8",
           "L25-9",
           "L25-10",
           "L25-11",
           "L25-12",
+          "L25-13",
           "L25-14",
           "L25-15",
           "L25-16",
@@ -204,6 +206,8 @@ export const meta = {
           "L25-22",
           "L25-23",
           "L25-24",
+          "L25-25",
+          "L25-26",
           "L25-27",
           "L25-28",
           "L25-29",
@@ -222,6 +226,7 @@ export const meta = {
           "L25-43",
           "L25-44",
           "L25-45",
+          "L25-47",
           "L25-49",
           "L25-50"
         ]
@@ -230,9 +235,9 @@ export const meta = {
     {
       "id": "l24",
       "name": "Lokapróf 2024",
-      "desc": "Sama. Margar spurningar komu aftur 2025, svo þetta segir mikið um hvað kemur aftur.",
+      "desc": "Sama, með myndunum. Margar spurningar komu aftur 2025, svo þetta segir mikið um hvað kemur aftur.",
       "style": "inspera",
-      "minutes": 133,
+      "minutes": 144,
       "pick": {
         "by": "fixed",
         "ids": [
@@ -243,9 +248,11 @@ export const meta = {
           "L24-5",
           "L24-6",
           "L24-7",
+          "L24-9",
           "L24-10",
           "L24-11",
           "L24-14",
+          "L24-17",
           "L24-19",
           "L24-20",
           "L24-21",
@@ -256,6 +263,7 @@ export const meta = {
           "L24-29",
           "L24-30",
           "L24-31",
+          "L24-33",
           "L24-34",
           "L24-35",
           "L24-36",
@@ -686,7 +694,7 @@ export const meta = {
   },
   "examInfo": {
     "title": "Lokaprófið",
-    "note": "Vægið byggir á Lokaprófum 2024–25, Hlutaprófum 2025–26 og efni haustsins 2026. Glærur MT26–27 og MT32 vantaði, svo þeir flokkar byggja á gömlu prófunum, Skilaverkefni 4 og Sýnidæmi 4.",
+    "note": "Vægið fylgir „Skipulagi lokaprófs 2026“ á Canvas (miðgildi hvers bils). Allt efni á Canvas er til prófs nema MT34 (sjálfbærnihagfræði) og glærur merktar „Ítarefni – ekki til prófs“ í MT23. MT32 er ekki nefnt í skiptingunni og fær eina spurningu með AS-AD. Um þriðjungi spurninga fylgir mynd.",
     "facts": [
       {
         "value": "50",
@@ -701,8 +709,8 @@ export const meta = {
         "label": "dregið frá fyrir rangt svar"
       },
       {
-        "value": "~20",
-        "label": "spurningar úr seinni hlutanum"
+        "value": "+4%",
+        "label": "bónusspurning um gestafyrirlestra og efnahagsumræðuna"
       }
     ]
   },

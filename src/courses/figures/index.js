@@ -17,8 +17,10 @@ import auglysingar from './ap3-auglysingar.png';
 import tollSvaedi from './tollur-svaedi.svg';
 import utflSvaedi from './utflutningur-svaedi.svg';
 import lorenz from './lorenz.svg';
+// HAG103G: myndir úr lokaprófunum 2024–25 og hlutaprófunum, og dæmin sem byggja á þeim (figures/hag103g.js)
+import { IMG103, FIGS103, EXTRA103 } from './hag103g.js';
 
-// w, h: stærð myndarinnar í pixlum; hún er sýnd í hálfri stærð (skörp á þéttum skjám)
+// w, h: stærð myndarinnar í pixlum; hún er sýnd í hálfri stærð (skörp á þéttum skjám) nema dw (breidd) sé gefin
 const IMG = {
   verdgolf: { src: verdgolf, w: 960, h: 652, alt: 'Markaður með verðgólfi: framboð, eftirspurn og verðgólf fyrir ofan jafnvægisverðið, svæðin A–I' },
   appelsinur: { src: appelsinur, w: 641, h: 621, alt: 'Eftirspurn eftir appelsínum: verð 50 og magn 90, verð 100 og magn 30' },
@@ -33,7 +35,9 @@ const IMG = {
   lorenz: { src: lorenz, w: 840, h: 700, alt: 'Lorenz-kúrfa (blá) undir 45° línu; svæði A á milli línanna og B undir Lorenz-kúrfunni' }
 };
 
-export const figHTML = k => { const f = IMG[k]; return `<figure class="qfig"><img src="${f.src}" alt="${f.alt}" width="${Math.round(f.w / 2)}" height="${Math.round(f.h / 2)}" decoding="async" loading="lazy"></figure>`; };
+Object.assign(IMG, IMG103);
+
+export const figHTML = k => { const f = IMG[k], w = f.dw || f.w / 2; return `<figure class="qfig"><img src="${f.src}" alt="${f.alt}" width="${Math.round(w)}" height="${Math.round(f.h * w / f.w)}" decoding="async" loading="lazy"></figure>`; };
 
 const FLUG = 'Icelandair og Play ákveða hvort þau fljúga 30 eða 60 sinnum í mánuði til Kaupmannahafnar. Í bitafylkinu er hagnaður Play rauður (neðst til vinstri í hverjum reit) og hagnaður Icelandair blár (efst til hægri).';
 const AUGL = 'Vísir og Morgunblaðið ákveða hvort þau auglýsa eða ekki. Í bitafylkinu er hagnaður Vísis neðst til vinstri í hverjum reit (gulur) og hagnaður Morgunblaðsins efst til hægri (blár).';
@@ -41,7 +45,7 @@ const TOLL = 'Myndin sýnir markað þar sem settur hefur verið á tollur.';
 const KOST = 'Myndin sýnir kostnaðarferla fyrirtækis.';
 
 export const FIGS = {
-  hag103g: { d05: 'utflSvaedi', d07: 'tollSvaedi', 'L24-11': 'lorenz' },
+  hag103g: { d05: 'utflSvaedi', d07: 'tollSvaedi', 'L24-11': 'lorenz', ...FIGS103 },
   hag107g: {
     v02: 'utflSvaedi', v17: 'tollSvaedi',
     'A1-16a': 'appelsinur', 'A1-16b': 'appelsinur',
@@ -56,6 +60,7 @@ export const FIGS = {
 };
 
 export const EXTRA = {
+  hag103g: EXTRA103,
   hag107g: [
     { after: 'A1-9', items: [
       { id: 'A1-10a', t: 'ihl', src: 'Annarpróf 1 #10', pts: 2,
@@ -158,9 +163,10 @@ export function applyFigures(c) {
   done.add(c);
   for (const g of EXTRA[c.id] || []) {
     const at = c.items.findIndex(it => it.id === g.after);
-    const add = g.items.map(q => ({ id: q.id, topic: q.t, source: 'old', src: q.src, ...body(q, c.points) }));
+    const add = g.items.map(q => ({ id: q.id, topic: q.t, source: q.source || 'old', src: q.src, ...body(q, c.points) }));
     c.items.splice(at < 0 ? c.items.length : at + 1, 0, ...add);
   }
-  const figs = FIGS[c.id] || {};
+  // mynd dæmis: úr FIGS, eða `fig` á dæmi sem bætist við hér
+  const figs = { ...(FIGS[c.id] || {}), ...Object.fromEntries((EXTRA[c.id] || []).flatMap(g => g.items.filter(q => q.fig).map(q => [q.id, q.fig]))) };
   for (const it of c.items) if (figs[it.id]) it.q = figHTML(figs[it.id]) + it.q;
 }

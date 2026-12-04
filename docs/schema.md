@@ -884,3 +884,28 @@ Breyttir rafalar:
   - `weight()` er óbreytt og gildir áfram í prófum á tíma og upprifjun.
   - Villubankinn og spjöld eru líka óbreytt.
 - **Prófun:** `tests/mastery.test.js`.
+
+## HAG103G eftir skipulagi lokaprófs 2026 (4. des. 2026)
+
+- **Heimild:** „Skipulag lokaprófs 2026“ á Canvas.
+  - 50 krossar sem gilda jafnt og ekkert dregið frá; +4% bónusspurning.
+  - Allt efni er til prófs nema MT34.
+  - Gróf skipting í tíu efnisþætti með bilum.
+- **Vægi (`updates/hag103g.js`):**
+  - `QUOTA` er miðgildi hvers bils af 50.
+  - `topics` er endurskilgreint: `gru` (MT1–2) er nú til prófs og `umh` (MT34) fær `off: true`, part „Ekki til prófs“.
+  - `mix`, `second`, `l24` og `l25` eru uppfærð með `examFormats.edit`. Gömlu prófin hafa dæmin sem vantaði, í réttri röð.
+  - `examInfo` lýsir skipulaginu.
+- **`off` á flokki:** hvorki í `examShares`, `readiness`, `weakest`, sjálfsmati né sjálfgefnu vali á Æfingu („Allir“). Hann er samt hægt að velja sérstaklega.
+- **Myndir (`figures/hag103g.js`):**
+  - Á lokaprófunum 2024–25 fylgdi mynd 18 og 16 af 50 spurningum. Myndirnar eru teknar beint úr PDF-skjölum prófanna (`h103-*.png`), en `h103-ppf.svg` og `h103-beveridge.svg` eru teiknaðar.
+  - `FIGS103`: myndin sett við um 70 dæmi sem til voru.
+  - `EXTRA103`: dæmi úr prófunum sem vantaði (`L24-9`, `L25-6`, `L25-26`, `L25-47` …, `source: 'old'`), 48 ný dæmi með sömu myndum (`M-…`) og 18 dæmi um efni úr skipulaginu sem var lítið eða ekkert æft (`S-…`).
+  - Alls fylgir mynd um 30% dæmanna. `figHTML` tekur `dw` (birtingarbreidd).
+- **Prófun:** `tests/hag103g-2026.test.js`.
+  - Skiptingin er innan bilanna.
+  - `umh` er utan prófs.
+  - Hlutfall mynda er 27–40%.
+  - Myndir og akkeri eru til.
+  - Hvert nýtt dæmi hefur fimm kosti.
+  - `tests/exam.test.js` ber prófsnið 103G saman við sniðin sjálf, ekki gömlu síðuna.

@@ -11,6 +11,7 @@
  *  @property {string} [part]        hluti námskeiðs, t.d. 'Hluti 1 · framboð, eftirspurn og íhlutanir'
  *  @property {string[]} [members]   eldri auðkenni sem falla undir flokkinn
  *  @property {boolean} [review]     upprifjun: ekki í blönduðu prófi né „veikustu flokkum“
+ *  @property {boolean} [off]        ekki til prófs (t.d. MT34 í HAG103G): hvorki í vægi, mati né sjálfgefnu vali á Æfingu
  */
 
 /** @typedef {Object} Level  @property {string} name  @property {string} desc */

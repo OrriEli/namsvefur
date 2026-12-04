@@ -15,8 +15,12 @@ function legacyExam(id, k) {
 describe('Inspera (HAG103G, HAG107G)', () => {
   for (const [id, formats] of [['hag103g', ['mix', 'second', 'gen', 'l25', 'l24']], ['hag107g', ['lok', 'half', 'p1', 'p2', 'p3', 'gen']]]) {
     for (const f of formats) {
-      it(`${id} ${f}: sama fjöldi, tími og skipting og á gömlu síðunni`, () => {
-        const c = byId[id]; const old = legacyExam(id, f);
+      // HAG103G fylgir „Skipulagi lokaprófs 2026“ (updates/hag103g.js), ekki gömlu síðunni: borið saman við sniðið sjálft
+      const own = id === 'hag103g' && f !== 'gen';
+      it(`${id} ${f}: sama fjöldi, tími og skipting og ${own ? 'í skipulagi lokaprófs 2026' : 'á gömlu síðunni'}`, () => {
+        const c = byId[id], fm = c.examFormats.find(x => x.id === f);
+        const old = own ? (fm.pick.by === 'fixed' ? { keys: fm.pick.ids, minutes: fm.minutes }
+          : { keys: Object.values(fm.pick.quota).flatMap((n, i) => Array(n).fill(i)), topics: Object.entries(fm.pick.quota).flatMap(([t, n]) => Array(n).fill(t)), minutes: fm.minutes }) : legacyExam(id, f);
         for (let k = 0; k < 20; k++) {
           const X = buildExam(c, f, fresh());
           expect(X.items.length).toBe(old.keys.length);
@@ -51,8 +55,8 @@ describe('Inspera (HAG103G, HAG107G)', () => {
     const c = byId.hag103g; const S = fresh(); const X = buildExam(c, 'second', S); S.exams[c.id] = X;
     X.ans = X.items.map((it, i) => i < 15 ? it.a : (it.a + 1) % it.o.length);
     const res = finishExam(S, c, X, { now: X.start + 30 * 60e3 });
-    expect([res.score, res.max, res.used]).toEqual([15, 20, 30 * 60e3]);
-    expect(X.items.filter(it => inBank(S.items[it.gid])).length).toBe(5);
+    expect([res.score, res.max, res.used]).toEqual([15, X.items.length, 30 * 60e3]);   // seinni hlutinn: 19 spurningar (2026)
+    expect(X.items.filter(it => inBank(S.items[it.gid])).length).toBe(X.items.length - 15);
     expect(S.hist).toHaveLength(1);
     expect(S.exams[c.id]).toBeUndefined();
   });

@@ -140,10 +140,10 @@ export function weakest(course, state, k = 2, filter) {
   if (hasSelf(course)) return byPriority(course, state).slice(0, k);
   // með vægi á prófi: forgangur = (1 − hlutfall réttra) × hlutdeild á prófinu, eins og sjálfsmatið í 101
   const sh = examShares(course);
-  if (sh) return course.topics.filter(t => !t.review).map(t => ({ t: t.id, s: topicStats(course, state, t.id, filter) }))
+  if (sh) return course.topics.filter(t => !t.review && !t.off).map(t => ({ t: t.id, s: topicStats(course, state, t.id, filter) }))
     .map(x => ({ ...x, p: (1 - (x.s.pct ?? 0.5)) * sh[x.t] }))
     .sort((a, b) => (b.p - a.p) || (a.s.n - b.s.n)).slice(0, k).map(x => x.t);
-  return course.topics.filter(t => !t.review).map(t => ({ t: t.id, s: topicStats(course, state, t.id, filter) }))
+  return course.topics.filter(t => !t.review && !t.off).map(t => ({ t: t.id, s: topicStats(course, state, t.id, filter) }))
     .sort((a, b) => ((a.s.pct ?? 0.5) - (b.s.pct ?? 0.5)) || (a.s.n - b.s.n)).slice(0, k).map(x => x.t);
 }
 

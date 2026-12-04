@@ -48,7 +48,7 @@ export const topicPriority = (course, state, t) => (1 - mastery(course, state, t
 
 /** Flokkar í forgangsröð, mestur forgangur fyrst (jafnir halda röð flokkanna). */
 export function byPriority(course, state) {
-  return course.topics.filter(t => !t.review).map(t => t.id).sort((a, b) => topicPriority(course, state, b) - topicPriority(course, state, a));
+  return course.topics.filter(t => !t.review && !t.off).map(t => t.id).sort((a, b) => topicPriority(course, state, b) - topicPriority(course, state, a));
 }
 
 /** Litaflokkur mats á bilinu 0–10: lo undir 4, mid undir 7, annars hi. */

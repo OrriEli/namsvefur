@@ -47,6 +47,6 @@ describe('prófmerki', () => {
     const c = byId.hag101g, f = c.examFormats[0];
     expect(formatMeta(c, f)).toBe('6 dæmi · 3 klst.');
     expect(formatMeta(byId.hag103g, byId.hag103g.examFormats[0])).toBe('50 spurningar · 3 klst.');
-    expect(formatMeta(byId.hag103g, byId.hag103g.examFormats.find(x => /41/.test(formatMeta(byId.hag103g, x))))).toBe('41 spurning · 2 klst. 28 mín.');
+    expect(formatMeta(byId.hag103g, byId.hag103g.examFormats.find(x => /47/.test(formatMeta(byId.hag103g, x))))).toBe('47 spurningar · 2 klst. 49 mín.');
   });
 });

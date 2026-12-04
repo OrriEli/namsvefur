@@ -19,7 +19,7 @@ describe('hlutdeild flokka á prófinu', () => {
       const sh = examShares(c);
       expect(sh).not.toBe(null);
       expect(Object.values(sh).reduce((a, b) => a + b, 0)).toBeCloseTo(1);
-      for (const t of c.topics.filter(x => !x.review)) expect(sh[t.id]).toBeGreaterThanOrEqual(MIN_SHARE * 0.9);
+      for (const t of c.topics.filter(x => !x.review && !x.off)) expect(sh[t.id]).toBeGreaterThanOrEqual(MIN_SHARE * 0.9);
     }
   });
 

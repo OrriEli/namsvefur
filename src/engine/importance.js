@@ -39,7 +39,7 @@ export function examShares(course) {
   }
   let out = null;
   if (raw) {
-    const ts = course.topics.filter(t => !t.review).map(t => t.id);
+    const ts = course.topics.filter(t => !t.review && !t.off).map(t => t.id);   // off: ekki til prófs
     const tot = ts.reduce((s, t) => s + (raw[t] || 0), 0);
     const sh = Object.fromEntries(ts.map(t => [t, Math.max((raw[t] || 0) / tot, MIN_SHARE)]));
     const n = Object.values(sh).reduce((a, b) => a + b, 0);

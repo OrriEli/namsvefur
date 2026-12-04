@@ -60,8 +60,55 @@ const rewrite = {
   u06: { q: 'Hvert af eftirfarandi er EKKI leið til að leiðrétta ytri áhrif?' }
 };
 
+// Skipulag lokaprófs 2026 (Canvas, 4. des.): gróf skipting eftir efni, hér miðgildi hvers bils af 50 spurningum.
+//   Mikilvægustu stærðir 6–10% (rei 3, gru 1) · Hagvöxtur 6–10% (vox 4) · Ójöfnuður 4–6% (ojo 2)
+//   Vinnumarkaður 6–10% (vin 4) · Sparnaður, peningar og bankar 16–18% (pen 5, spa 4)
+//   Alþjóðaviðskipti og opin hagkerfi 16–18% (vid 4, opi 4) · Keynes og IS-LM 6–10% (key 4)
+//   AS-AD 16–18% (asd 4, hag 3, frb 1, kre 1; MT32 er ekki nefnt í skiptingunni) · Phillips 6–10% (phi 4) · Myntsvæði 4–6% (evr 2)
+//   MT34 (sjálfbærnihagfræði) er ekki til prófs: flokkurinn umh fær `off` og 0 spurningar.
+const QUOTA = { key: 4, asd: 4, hag: 3, phi: 4, frb: 1, kre: 1, evr: 2, pen: 5, vin: 4, opi: 4, rei: 3, vox: 4, ojo: 2, spa: 4, vid: 4, gru: 1 };
+const SECOND = { key: 4, asd: 4, hag: 3, phi: 4, frb: 1, kre: 1, evr: 2 };
+const S2 = 'Seinni hlutinn · nýtt efni', F1 = 'Fyrri hlutinn · efni hlutaprófsins';
+const topics = [
+  { id: 'key', name: 'Keynes og IS-LM', ref: 'MT26–27', part: S2 },
+  { id: 'asd', name: 'Heildarframboð og -eftirspurn', ref: 'MT28', part: S2 },
+  { id: 'hag', name: 'Peningastefna og ríkisfjármál', ref: 'MT29', part: S2 },
+  { id: 'phi', name: 'Phillips-kúrfan og Taylor-regla', ref: 'MT30', part: S2 },
+  { id: 'frb', name: 'Framboðsstefna', ref: 'MT31', part: S2 },
+  { id: 'kre', name: 'Fjármálakreppur', ref: 'MT32', part: S2 },
+  { id: 'evr', name: 'Evran og myntsvæði', ref: 'MT33', part: S2 },
+  { id: 'pen', name: 'Peningar, bankar og verðbólga', ref: 'MT24', part: F1 },
+  { id: 'vin', name: 'Vinnumarkaður og atvinnuleysi', ref: 'MT15, 22', part: F1 },
+  { id: 'opi', name: 'Opið hagkerfi', ref: 'MT25', part: F1 },
+  { id: 'rei', name: 'Fastir reikningar og mælingar', ref: 'MT20, 23', part: F1 },
+  { id: 'vox', name: 'Hagvöxtur og Solow', ref: 'MT20–21', part: F1 },
+  { id: 'ojo', name: 'Ójöfnuður og fátækt', ref: 'MT16', part: F1 },
+  { id: 'spa', name: 'Sparnaður og lánsfjármarkaður', ref: 'MT23', part: F1 },
+  { id: 'vid', name: 'Alþjóðaviðskipti', ref: 'MT17, tollamál', part: F1 },
+  { id: 'gru', name: 'Grunnhugtök', ref: 'MT1–2', part: F1 },
+  { id: 'umh', name: 'Ytri áhrif og loftslag', ref: 'MT34', part: 'Ekki til prófs', off: true }
+];
+
 export default {
   rewrite,
+  topics,
+  examFormats: { prepend: [], edit: {
+    mix: { desc: 'Sama lengd og vægi og alvöru prófið samkvæmt skipulagi lokaprófs 2026: um 19 spurningar úr seinni hlutanum og 31 úr þeim fyrri. Ný samsetning í hvert sinn.', pick: { by: 'quota', quota: QUOTA } },
+    second: { desc: 'Aðeins seinni hlutinn: Keynes og IS-LM 4, AS-AD og hagstjórn 9, Phillips og Taylor 4, myntsvæði 2.', pick: { by: 'quota', quota: SECOND } },
+    l25: { desc: 'Raunverulega prófið í réttri röð, með myndunum. Aðeins endurteknar spurningar og efni utan prófs vantar.', minutes: 169,
+      pick: { by: 'fixed', ids: ['L25-1', 'L25-2', 'L25-3', 'L25-4', 'L25-5', 'L25-6', 'L25-7', 'L25-8', 'L25-9', 'L25-10', 'L25-11', 'L25-12', 'L25-13', 'L25-14', 'L25-15', 'L25-16', 'L25-17', 'L25-18', 'L25-19', 'L25-20', 'L25-21', 'L25-22', 'L25-23', 'L25-24', 'L25-25', 'L25-26', 'L25-27', 'L25-28', 'L25-29', 'L25-30', 'L25-31', 'L25-32', 'L25-34', 'L25-35', 'L25-36', 'L25-37', 'L25-38', 'L25-39', 'L25-40', 'L25-41', 'L25-42', 'L25-43', 'L25-44', 'L25-45', 'L25-47', 'L25-49', 'L25-50'] } },
+    l24: { desc: 'Sama, með myndunum. Margar spurningar komu aftur 2025, svo þetta segir mikið um hvað kemur aftur.', minutes: 144,
+      pick: { by: 'fixed', ids: ['L24-1', 'L24-2', 'L24-3', 'L24-4', 'L24-5', 'L24-6', 'L24-7', 'L24-9', 'L24-10', 'L24-11', 'L24-14', 'L24-17', 'L24-19', 'L24-20', 'L24-21', 'L24-23', 'L24-24', 'L24-26', 'L24-27', 'L24-29', 'L24-30', 'L24-31', 'L24-33', 'L24-34', 'L24-35', 'L24-36', 'L24-37', 'L24-38', 'L24-39', 'L24-40', 'L24-41', 'L24-42', 'L24-43', 'L24-44', 'L24-45', 'L24-46', 'L24-47', 'L24-48', 'L24-49', 'L24-50'] } }
+  } },
+  examInfo: {
+    note: 'Vægið fylgir „Skipulagi lokaprófs 2026“ á Canvas (miðgildi hvers bils). Allt efni á Canvas er til prófs nema MT34 (sjálfbærnihagfræði) og glærur merktar „Ítarefni – ekki til prófs“ í MT23. MT32 er ekki nefnt í skiptingunni og fær eina spurningu með AS-AD. Um þriðjungi spurninga fylgir mynd.',
+    facts: [
+      { value: '50', label: 'krossaspurningar, 5 valkostir' },
+      { value: '3 klst.', label: 'um 3,6 mín. á spurningu' },
+      { value: '0', label: 'dregið frá fyrir rangt svar' },
+      { value: '+4%', label: 'bónusspurning um gestafyrirlestra og efnahagsumræðuna' }
+    ]
+  },
   genText: { 'gen-taylor': [['Taylor-reglan í MT30:', 'Taylor-reglan:']] },
   planIntroAppend: ' Fyrra fulla prófið var fært 26. nóv. → 2. des. svo HAG108G hafi dagana fram að 1. des.',
   planDays: {
