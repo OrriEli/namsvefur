@@ -454,3 +454,11 @@ details.case:not([open])>summary::after{content:'Sýna'}
 /* myndir sem fylgja dæmunum (src/courses/figures/): hvítur grunnur líka í dökku þema, því myndirnar eru teiknaðar á hvítt */
 .qfig{margin:0 0 var(--sp-3);padding:var(--sp-2);background:#fff;border:1px solid var(--line);border-radius:8px;width:fit-content;max-width:100%}
 .qfig img{display:block;max-width:100%;height:auto}
+
+/* Síur á Æfingu: einstakir flokkar faldir undir „Einstakir flokkar“ (views/practice.js) */
+.frow:has(.tpick){align-items:flex-start}.frow:has(.tpick)>.eyebrow{padding-top:8px}
+.tpick{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tsel{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--ink-2);font:inherit;cursor:pointer}
+.tsel:hover{color:var(--ink)}
+.tgrps{display:flex;flex-direction:column;gap:10px;padding-left:12px;border-left:2px solid var(--rule)}
+.tgrp{display:flex;flex-direction:column;gap:6px}

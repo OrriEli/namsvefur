@@ -102,8 +102,18 @@ export function render(ctx) {
     const srcs = SOURCES.filter(s => entriesOf(c).some(e => e.source === s && inMode(e, m)));
     const partChips = parts.map(p => { const ts = c.topics.filter(t => t.part === p).map(t => t.id);
       return `<button class="chip" data-part="${esc(p)}" aria-pressed="${ts.length === P.topics.size && ts.every(t => P.topics.has(t))}">${esc(p.split(' · ')[0])}</button>`; }).join('');
+    // Flokkar: „Allir“ og hlutarnir efst; einstakir flokkar faldir undir „Einstakir flokkar“, flokkaðir eftir hluta.
+    // Opið sjálfkrafa ef valið er hvorki allt né einn hluti, svo valið sjáist.
+    const allSel = P.topics.size === allTopics.length;
+    const partSel = parts.some(p => { const ts = c.topics.filter(t => t.part === p); return ts.length === P.topics.size && ts.every(t => P.topics.has(t.id)); });
+    const topOpen = P.topOpen ?? !(allSel || partSel);
+    const groups = parts.length ? [...parts.map(p => ({ name: p.split(' · ')[0], ts: c.topics.filter(t => t.part === p) })), { name: 'Annað', ts: c.topics.filter(t => !t.part) }].filter(g => g.ts.length) : [{ name: '', ts: c.topics }];
+    const tchip = t => `<button class="chip" data-t="${t.id}" aria-pressed="${P.topics.has(t.id)}">${esc(t.label || t.name)}</button>`;
+    const tpick = `<div class="tpick"><div class="chips"><button class="chip" data-act="allt" aria-pressed="${allSel}">Allir</button>${partChips}</div>
+        <button class="tsel" data-act="topen" aria-expanded="${topOpen}" aria-controls="tgrps">${topOpen ? '▾' : '▸'} Einstakir flokkar <span class="hint">${allSel ? plural(allTopics.length, 'flokkur', 'flokkar') : `${P.topics.size} af ${allTopics.length} valdir`}</span></button>
+        ${topOpen ? `<div id="tgrps" class="tgrps">${groups.map(g => `<div class="tgrp">${g.name ? `<span class="hint">${esc(g.name)}</span>` : ''}<div class="chips">${g.ts.map(tchip).join('')}</div></div>`).join('')}</div>` : ''}</div>`;
     return `<div class="fsheet panel" id="fsheet" ${P.filtOpen ? '' : 'hidden'}><div class="filters">
-      <div class="frow"><span class="eyebrow">Flokkar</span><div class="chips">${partChips}${c.topics.map(t => `<button class="chip" data-t="${t.id}" aria-pressed="${P.topics.has(t.id)}">${esc(t.label || t.name)}</button>`).join('')}<button class="chip" data-act="allt">Allir</button></div></div>
+      <div class="frow"><span class="eyebrow">Flokkar</span>${tpick}</div>
       ${c.modes ? `<div class="frow"><span class="eyebrow">Háttur</span><div class="seg">${c.modes.map(x => `<button data-mode="${x.id}" aria-pressed="${P.mode === x.id}">${x.label}</button>`).join('')}</div></div>` : ''}
       ${c.levels && !(m && (m.cards || m.adapt)) ? `<div class="frow"><span class="eyebrow">Stig</span><div class="chips">${[1, 2, 3].map(l => `<button class="chip l${l}" data-lv="${l}" aria-pressed="${P.levels.has(l)}">${l} · ${c.levels[l].name}</button>`).join('')}</div></div>` : ''}
       ${m && m.cards ? '' : `<div class="frow"><span class="eyebrow">Uppruni</span><div class="seg">${['all', ...srcs].map(s => `<button data-s="${s}" aria-pressed="${P.source === s}">${s === 'all' ? 'Allt' : esc(sourceLabel(c, s, SOURCE_LABELS))}</button>`).join('')}</div></div>`}
@@ -148,7 +158,8 @@ export function render(ctx) {
     const fg = e.target.closest('.chip[data-fg]');
     if (fg) { const g = fg.dataset.fg; if (P.fgroups.has(g) && P.fgroups.size > 1) P.fgroups.delete(g); else P.fgroups.add(g); next(); return draw(); }
     const chip = e.target.closest('.chip[data-t]');
-    if (chip) { const t = chip.dataset.t; if (P.topics.has(t) && P.topics.size > 1) P.topics.delete(t); else P.topics.add(t); next(); return draw(); }
+    if (chip) { const t = chip.dataset.t;   // allt valið: smellur velur aðeins þennan flokk; annars kveikt/slökkt
+      if (P.topics.size === allTopics.length) P.topics = new Set([t]); else if (P.topics.has(t) && P.topics.size > 1) P.topics.delete(t); else P.topics.add(t); next(); return draw(); }
     const pc = e.target.closest('.chip[data-part]'); if (pc) { P.topics = new Set(c.topics.filter(t => t.part === pc.dataset.part).map(t => t.id)); next(); return draw(); }
     const lv = e.target.closest('[data-lv]'); if (lv) { const l = +lv.dataset.lv; if (P.levels.has(l) && P.levels.size > 1) P.levels.delete(l); else P.levels.add(l); next(); return draw(); }
     const md = e.target.closest('[data-mode]'); if (md) { P.mode = md.dataset.mode; P.source = 'all'; P.review = null; P.n = P.c = 0; P.res = []; next(); return draw(); }
@@ -157,6 +168,7 @@ export function render(ctx) {
     const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
     if (a.dataset.act === 'filt') { P.filtOpen = !P.filtOpen; draw(); if (P.filtOpen) el.querySelector('#fsheet button')?.focus(); else el.querySelector('.fbar [data-act="filt"]')?.focus(); return; }
     if (a.dataset.act === 'allt') { P.topics = new Set(allTopics); next(); draw(); }
+    if (a.dataset.act === 'topen') { const on = a.getAttribute('aria-expanded') !== 'true'; P.topOpen = on; draw(); el.querySelector('[data-act="topen"]')?.focus(); }
     if (a.dataset.act === 'exitrev') { P.review = null; next(); draw(); }
     if (a.dataset.act === 'fgall') { P.fgroups = new Set(c.focus.groups.map(g => g.id)); next(); draw(); }
     if (a.dataset.act === 'exitfocus') { P.focus = false; P.filtOpen = false; history.replaceState(null, '', `#/fag/${c.id}/aefing`); next(); draw(); }
