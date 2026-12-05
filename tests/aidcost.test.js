@@ -28,12 +28,14 @@ function player(aids = true) {
 beforeEach(() => closeAids(c));
 
 describe('formúlublað HAG103G kostar hálft stig', () => {
-  it('blaðið: ein síða, hálft stig, engin flipastika og sagt frá kostnaðinum', () => {
+  it('blaðið: báðar síður, hálft stig, engin flipastika og sagt frá kostnaðinum', () => {
     expect(aidCost(c)).toBe(0.5);
     expect(aidCost(byId.hag108g)).toBe(null);
     aidsKey(T, c, () => {});
     const html = withAids(c, fresh(), '<p>dæmi</p>');
-    expect(html).toMatch(/<img src="[^"]*hag103g-blad[^"]*\.png"/);
+    expect(html).toMatch(/<img src="[^"]*hag103g-blad-1[^"]*\.png"/);
+    expect(html).toMatch(/<img src="[^"]*hag103g-blad-2[^"]*\.png"/);
+    expect(html).toContain('alt="Formúlublað HAG103G, bls. 2"');
     expect(html).toContain('gefur hálft stig');
     expect(html).not.toContain('data-aid-tab');
   });

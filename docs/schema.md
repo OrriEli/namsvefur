@@ -819,7 +819,7 @@ Breyttir rafalar:
   - Myndasíður (flipi með `pages`) má þysja 100–500 %: − / + / Passa, Ctrl + skrun eða klíp á snertifleti, klíp með tveimur fingrum og tvísmellur. Músin dregur blaðið til. `zoomTo` breytir aðeins DOM-inu og heldur punktinum undir bendlinum kyrrum.
 
 ### Formúlublað HAG103G kostar hálft stig (5. des. 2026)
-- **Gögn:** `AIDS.hag103g` með einum flipa, formúlublaði Orra (`hag103g-blad.png`, 1786×2526 px, teiknað úr PDF í 216 dpi, 64 litir), og `cost: 0.5`.
+- **Gögn:** `AIDS.hag103g` með einum flipa, formúlublaði Orra, tvær síður (`hag103g-blad-1/2.png`, 1786×2526 px hvor, teiknað úr PDF í 216 dpi, 64 litir), og `cost: 0.5`.
 - **Reglan:** á lokaprófinu eru engin hjálpargögn. Dæmi sem er svarað með blaðið opið gefur því hálft stig.
 - **Hvenær það gildir:** ef blaðið er opið einhvern tímann áður en svarað er.
   - Að opna það eftir svar kostar ekkert.

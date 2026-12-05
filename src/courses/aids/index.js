@@ -9,8 +9,9 @@
 // Formúlublað Orra í HAG108G (Formulublad_HAG108G.pdf), tvær síður: líkindafræði og tölfræði.
 import blad1 from './hag108g-blad-1.png';
 import blad2 from './hag108g-blad-2.png';
-// Formúlublað Orra í HAG103G (Formúlublað HAG103G.pdf), ein síða, 64 litir.
-import blad103 from './hag103g-blad.png';
+// Formúlublað Orra í HAG103G (Formúlublað HAG103G.pdf), tvær síður (kaflar 1–5 og 6–10), 64 litir.
+import blad103a from './hag103g-blad-1.png';
+import blad103b from './hag103g-blad-2.png';
 
 // Formúlublað HAG108G: sömu formúlur og blaðið sem fylgir prófinu, í eigin uppsetningu (blaðið sjálft lítur öðruvísi út).
 const F108 = `<p class="hint">Sömu formúlur og á blaðinu sem fylgir prófinu, í eigin uppsetningu. Á blaðinu eru <b>engin</b> væntigildi, dreifnir, öryggisbil eða prófstærðir.</p>
@@ -40,7 +41,7 @@ export const AIDS = {
   hag103g: {
     title: 'Formúlublað',
     cost: 0.5,
-    tabs: [{ id: 'blad', label: 'Formúlublaðið', pages: [blad103], w: 1786, h: 2526, alt: 'Formúlublað HAG103G' }]
+    tabs: [{ id: 'blad', label: 'Formúlublaðið', pages: [blad103a, blad103b], w: 1786, h: 2526, alt: 'Formúlublað HAG103G' }]
   },
   hag106g: {
     title: 'Formúlublaðið þitt',
