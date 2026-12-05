@@ -6,7 +6,7 @@ import { buildExam, finishExam, timeLeft, needsGrading, toGrade, scoreExam, brea
 import { answered, renderAnswer, renderSteps, verdictHTML, clickAnswer, inputAnswer, keyToIndex, stepTotal, ptsTxt } from '../engine/items/index.js';
 import { fmtDur, grade10, fmtWhen, durText, plural } from '../ui/format.js';
 import { esc, plain, clip, barCls, setTopH, setFocus } from '../ui/dom.js';
-import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids.js';
+import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll, aidCost, aidsOpen, closeAids } from './aids.js';
 import { itemMeta, topicLabel, topicNoun, caseHTML } from './itemmeta.js';
 
 const results = new Map();   // nýjasta niðurstaða hvers fags, sýnd þar til nýtt próf hefst
@@ -106,9 +106,22 @@ export function render(ctx) {
     return `<div class="timer"><a class="fback" href="#/fag/${c.id}" title="Prófið bíður á meðan">← <span>${c.code}</span></a><span class="clock" id="clk">--:--</span><div class="tbar"><i id="tb" style="width:100%"></i></div>${extra}${aidsButton(c)}<button class="btn small ${x.style === 'written' ? 'primary' : ''}" data-act="submit">Skila</button></div>`;
   }
 
+  // Blað sem kostar stig (HAG103G): spurningin sem það er opið í gefur hálft stig (x.aid, engine/exam.js).
+  // Blaðið lokast þegar farið er í aðra spurningu, svo það kosti ekki í henni líka.
+  let aidQ = null;
+  function chargeAid(x) {
+    if (!aidCost(c)) return;
+    if (aidsOpen(c) && aidQ !== null && aidQ !== x.cur) closeAids(c);
+    if (!aidsOpen(c)) { aidQ = null; return; }
+    aidQ = x.cur;
+    if (!(x.aid || (x.aid = {}))[x.cur]) { x.aid[x.cur] = true; store.save(); }
+  }
+
   function drawOne() {
     setFocus(true);
     const x = X(); const it = x.items[x.cur]; const r = x.ans[x.cur];
+    chargeAid(x);
+    const aidNote = x.aid && x.aid[x.cur] && it.type !== 'card' ? `<p class="aidnote"><span class="tag">Blaðið opnað</span><span class="hint">Þessi spurning gefur ${aidCost(c) === 0.5 ? 'hálft stig' : `${Math.round(aidCost(c) * 100)}% stiga`}.</span></p>` : '';
     const nAns = x.items.filter((q, i) => answered(q, x.ans[i])).length;
     const fmt = c.examFormats.find(f => f.id === x.format);
     const tot = x.items.reduce((s, q) => s + (q.type === 'card' ? 0 : pointsOf(q, fmt)), 0);
@@ -120,7 +133,7 @@ export function render(ctx) {
     const back = keepAidsScroll(el);
     el.innerHTML = withAids(c, S, `<div class="stack">
       ${timerBar(x, `<span class="hint mono">${nAns}/${x.items.length} svarað</span>`)}
-      <div class="qcard">${itemMeta(c, it, `${x.style === 'inspera' ? 'Spurning' : 'Dæmi'} ${x.cur + 1} af ${x.items.length}`)}${main}
+      <div class="qcard">${itemMeta(c, it, `${x.style === 'inspera' ? 'Spurning' : 'Dæmi'} ${x.cur + 1} af ${x.items.length}`)}${aidNote}${main}
         <div class="row" style="justify-content:space-between">
           <button class="btn small" data-act="prev" ${x.cur === 0 ? 'disabled' : ''}>← Fyrri</button>
           <button class="btn small" data-act="flag">${x.flag[x.cur] ? 'Taka merki af' : 'Merkja til að skoða aftur'}</button>
@@ -210,7 +223,7 @@ export function render(ctx) {
       if (it.type === 'steps') body = `<div class="qtext">${it.q}</div>${renderSteps(it, a, { reveal: true, noMark: true })}`;
       else if (it.type === 'card') body = renderAnswer(it, a, { reveal: true, exam: true });
       else body = `${caseHTML(c, it, { open: false })}<div class="qtext">${it.q}</div>${renderAnswer(it, a, { reveal: true })}<div class="expl">${verdictHTML(it, a, s.max !== 1 ? s.max : undefined)}${it.e ? `<div>${it.e}</div>` : ''}</div>`;
-      return `<details class="rv" ${dot === 'b' || (it.type === 'steps' && s.frac < 0.999) ? 'open' : ''}><summary><span class="dot ${dot}"></span><span class="mono">${i + 1}.</span><span style="min-width:0">${esc(clip(plain(it.q), 90))}</span><span class="tag" style="margin-left:auto">${it.type === 'card' ? 'skýring' : `${fmtPts(s.pts)}/${fmtPts(s.max)}`}</span></summary><div>${body}</div></details>`;
+      return `<details class="rv" ${dot === 'b' || (it.type === 'steps' && s.frac < 0.999) ? 'open' : ''}><summary><span class="dot ${dot}"></span><span class="mono">${i + 1}.</span><span style="min-width:0">${esc(clip(plain(it.q), 90))}</span><span class="tag" style="margin-left:auto">${it.type === 'card' ? 'skýring' : `${fmtPts(s.pts)}/${fmtPts(s.max)}`}</span>${s.aid ? '<span class="tag" title="Formúlublaðið var opið: hálft stig">blað</span>' : ''}</summary><div>${body}</div></details>`;
     }).join('');
     el.innerHTML = `<div class="stack calm">
       <span class="eyebrow">${esc(res.label)}${res.timeout ? ' · tíminn rann út' : ''} · ${fmtDur(res.used)} notaðar</span>

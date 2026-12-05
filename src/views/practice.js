@@ -14,7 +14,7 @@ import { esc, setFocus, dotsHTML } from '../ui/dom.js';
 import { createPlayer } from './player.js';
 import { importanceWeight, hasImportance, tierOf } from '../engine/importance.js';
 import { readiness } from '../engine/readiness.js';
-import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids.js';
+import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll, aidCost, closeAids } from './aids.js';
 
 const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
 
@@ -64,7 +64,7 @@ export function render(ctx) {
     tally: it => it.type === 'card' ? '<span class="hint">Spjöld telja ekki í einkunn</span>' : '',
     onDone: (score, ok) => { if (P.player.item.type === 'card') return; P.n++; P.c += score; P.res.push(!!ok); P.adaptWas = null; const mm = mode(); if (mm && mm.adapt && !P.review) { P.adaptWas = { ...adapt() }; adaptAfter(ok); } },
     // „Merkja sem rétt“: einkunn æfingarinnar og aðlögun stigs eins og svarið hefði verið rétt frá upphafi
-    onFix: old => { P.c += 1 - old; P.res[P.res.length - 1] = true; if (P.adaptWas) { S.settings.adapt[c.id] = P.adaptWas; P.adaptWas = null; adaptAfter(true); } else store.save(); },
+    onFix: (old, nv = 1) => { P.c += nv - old; P.res[P.res.length - 1] = true; if (P.adaptWas) { S.settings.adapt[c.id] = P.adaptWas; P.adaptWas = null; adaptAfter(true); } else store.save(); },
     onNext: () => { next(); draw(); window.scrollTo(0, 0); }
   });
 
@@ -75,7 +75,8 @@ export function render(ctx) {
     const R = cards || P.review ? null : readiness(c, S);   // kunnátta í hverjum flokki núna: veikt kemur oftar
     const acc = R ? Object.fromEntries(R.topics.map(x => [x.t, x.acc])) : null;
     const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : P.review ? undefined : importanceWeight(c, list, Date.now(), acc));
-    P.player = createPlayer({ course: c, item: instantiate(c, e), store, ...hooks() });
+    if (aidCost(c)) closeAids(c);   // blað sem kostar stig lokast við hvert nýtt dæmi (views/aids.js)
+    P.player = createPlayer({ course: c, item: instantiate(c, e), store, aids: true, ...hooks() });
     P.recent.push(e.gid);
     const keep = cards ? 8 : m && m.quick ? 20 : 12;
     if (P.recent.length > Math.min(keep, Math.floor(list.length / 2))) P.recent.shift();

@@ -6,8 +6,8 @@ import { withAids, aidsClick, aidsKey, hasAids } from '../src/views/aids.js';
 import { fresh } from '../src/store/store.js';
 
 describe('formúlublaðið við hliðina á dæmunum', () => {
-  it('aðeins HAG108G og HAG106G; kaflarnir sem flipar vísa í eru til á Blaðinu', () => {
-    expect(courses.filter(hasAids).map(c => c.id).sort()).toEqual(['hag106g', 'hag108g']);
+  it('aðeins HAG103G, HAG108G og HAG106G; kaflarnir sem flipar vísa í eru til á Blaðinu', () => {
+    expect(courses.filter(hasAids).map(c => c.id).sort()).toEqual(['hag103g', 'hag106g', 'hag108g']);
     for (const c of courses.filter(hasAids)) for (const t of c.aids.tabs) {
       if (t.section) expect(c.sheet.sections.some(s => s.id === t.section), t.section).toBe(true);
       if (t.page !== undefined) expect(!!c.sheet.a4).toBe(true);
@@ -63,7 +63,7 @@ describe('formúlublaðið við hliðina á dæmunum', () => {
   });
 
   it('fög án blaðs fá dæmið óbreytt og engan hnapp', () => {
-    const c = byId.hag103g;
+    const c = byId.hag107g;
     expect(withAids(c, fresh(), '<p>x</p>')).toBe('<p>x</p>');
     expect(aidsKey({ key: 't', preventDefault() {} }, c, () => {})).toBe(false);
   });

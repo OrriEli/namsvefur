@@ -5,6 +5,9 @@
 // reiknivélina: skráningunni er þá snúið við og svarið skráð aftur sem rétt (fullt hús).
 // Eftir rétt svar má merkja „Ekki viss?“ (lykill G) ef það var gisk: svarið er skráð aftur með öryggismatinu
 // „Gisk“, svo það telst hálft í matinu á prófinu og dæmið fer í villubankann. Aftur G afturkallar.
+// Formúlublað sem kostar (HAG103G, views/aids.js): ef blaðið er opið einhvern tímann áður en svarað er gefur
+// rétt svar aðeins hluta stiganna (hálft) og er skráð eins og „Gisk“ (engine/review.js). Hýsill sem sýnir
+// blaðið sendir `aids: true`; í blandaðri upprifjun sést blaðið ekki og kostar því ekkert.
 // Hýsillinn teiknar spilarann með html(), sendir smelli, innslátt og lykla áfram og fær tilkynningar
 // í onDone(score, ok) og onNext().
 
@@ -14,12 +17,13 @@ import { blank, answered, grade, renderAnswer, renderSteps, verdictHTML, clickAn
 import { logActivity } from '../store/store.js';
 import { esc } from '../ui/dom.js';
 import { itemMeta, topicLabel, caseHTML } from './itemmeta.js';
+import { aidCost, aidCharged } from './aids.js';
 
 export const CONF = [['viss', 'Viss', 'v'], ['halfviss', 'Hálfviss', 'h'], ['gisk', 'Gisk', 'g']];
 
 /**
- * @param {{course:Object, item:Object, store:Object, hideCourse?:boolean, tally?:() => string,
- *          onDone?:(score:number, ok:boolean) => void, onFix?:(oldScore:number) => void, onNext?:() => void, redraw:() => void}} o
+ * @param {{course:Object, item:Object, store:Object, hideCourse?:boolean, aids?:boolean, tally?:() => string,
+ *          onDone?:(score:number, ok:boolean) => void, onFix?:(oldScore:number, newScore:number) => void, onNext?:() => void, redraw:() => void}} o
  */
 export function createPlayer(o) {
   const { course: c, item: it, store } = o;
@@ -27,6 +31,10 @@ export function createPlayer(o) {
   const st = { resp: blank(it), done: false, ok: null, conf: null, pending: null, showSol: false, shown: Date.now() };
   const confOn = () => S.settings.prefs.confidence;
   const prog = () => S.items[it.gid] || (S.items[it.gid] = { n: 0, c: 0, streak: 0 });
+
+  // blaðið opið á meðan dæmið er ósvarað: rétt svar gefur aðeins hluta stiganna
+  const seeAid = () => { if (!st.done && o.aids && aidCharged(c)) st.aid = true; };
+  const aid = () => st.aid ? aidCost(c) : undefined;
 
   const ptsOf = score => c.engine === 'written' && it.type === 'steps' ? { pts: score * stepTotal(it), max: stepTotal(it) } : {};
 
@@ -41,17 +49,18 @@ export function createPlayer(o) {
 
   function finish(score) {
     if (st.done) return;
+    seeAid();
     st.done = true;
     const pts = ptsOf(score);
     const before = topicStats(c, S, it.topic).pct;
-    st.score = score; st.at = Date.now();
+    st.score = score * (aid() || 1); st.at = Date.now();
     st.undo = S.items[it.gid] ? JSON.parse(JSON.stringify(S.items[it.gid])) : null;
-    st.ok = recordAnswer(S, it.gid, score, { passScore: c.passScore, conf: st.conf || undefined, now: st.at, ...pts });
+    st.ok = recordAnswer(S, it.gid, score, { passScore: c.passScore, conf: st.conf || undefined, now: st.at, aid: aid(), ...pts });
     // hreyfing 1 af 3: við rétt svar fyllist stika flokksins frá gamla hlutfallinu í það nýja
     if (st.ok) st.grow = { from: Math.round((before || 0) * 100), to: Math.round((topicStats(c, S, it.topic).pct || 0) * 100), played: false };
-    st.sess = logActivity(S, c.id, 'practice', score, st.at, { from: st.shown, conf: st.conf, ok: st.ok });
+    st.sess = logActivity(S, c.id, 'practice', st.score, st.at, { from: st.shown, conf: st.conf, ok: st.ok });
     store.save();
-    if (o.onDone) o.onDone(score, st.ok);
+    if (o.onDone) o.onDone(st.score, st.ok);
     o.redraw();
   }
 
@@ -64,18 +73,19 @@ export function createPlayer(o) {
     if (!canFix()) return;
     restore();
     const before = topicStats(c, S, it.topic).pct;
-    st.ok = recordAnswer(S, it.gid, 1, { passScore: c.passScore, conf: st.conf || undefined, now: st.at });
+    st.ok = recordAnswer(S, it.gid, 1, { passScore: c.passScore, conf: st.conf || undefined, now: st.at, aid: aid() });
     st.grow = { from: Math.round((before || 0) * 100), to: Math.round((topicStats(c, S, it.topic).pct || 0) * 100), played: false };
-    if (st.sess) { st.sess.c += 1 - st.score; if (st.conf === 'viss' && st.sess.sureWrong) st.sess.sureWrong--; }
-    const old = st.score; st.score = 1; st.fixed = true;
+    const nv = aid() || 1;
+    if (st.sess) { st.sess.c += nv - st.score; if (st.conf === 'viss' && st.sess.sureWrong) st.sess.sureWrong--; }
+    const old = st.score; st.score = nv; st.fixed = true;
     store.save();
-    if (o.onFix) o.onFix(old);
+    if (o.onFix) o.onFix(old, nv);
     o.redraw();
   }
 
   // „Ekki viss?“: rétt svar sem var gisk. Skráð aftur með „Gisk“ (eða upphaflega matinu ef afturkallað).
-  // Ekki í boði ef „Gisk“ var valið áður en svarað var, því þá er það þegar skráð þannig.
-  const canUnsure = () => st.done && st.ok && it.type !== 'card' && (st.unsure || st.conf !== 'gisk');
+  // Ekki í boði ef „Gisk“ var valið áður en svarað var, eða blaðið var opið, því þá er það þegar skráð þannig.
+  const canUnsure = () => st.done && st.ok && it.type !== 'card' && !st.aid && (st.unsure || st.conf !== 'gisk');
   function markUnsure() {
     if (!canUnsure()) return;
     st.unsure = !st.unsure;
@@ -144,18 +154,27 @@ export function createPlayer(o) {
       ${st.conf === 'viss' ? '<span class="tag sure">Viss en rangt</span>' : ''}</div>`;
   }
 
+  // „Blaðið opið“: fyrir svar sem áminning, eftir rétt svar sem skýring á hálfa stiginu
+  function aidRow() {
+    if (it.type === 'card' || !st.aid) return '';
+    const part = aid() === 0.5 ? 'hálft stig' : `${Math.round(aid() * 100)}% stiga`;
+    if (!st.done) return `<p class="aidnote"><span class="tag">Blaðið opið</span><span class="hint">Rétt svar gefur ${part}.</span></p>`;
+    return st.ok ? `<div class="fixrow"><span class="tag">Blaðið var opið</span><span class="hint">Rétt, en ${part}. Dæmið kemur aftur á morgun: reyndu þá án blaðsins.</span></div>` : '';
+  }
+
   function html() {
+    seeAid();
     const r = st.resp, done = st.done;
     const tally = o.tally ? o.tally(it) : '';
     let main, foot;
     if (it.type === 'steps') {
       const tot = stepTotal(it), shown = r.st.filter(x => x === 2).length;
       const got = it.steps.reduce((s, x, i) => s + (r.mk[i] ? x.p : 0), 0);
-      const ctrl = done ? `<div class="result"><span class="verdict ${got === tot ? 'ok' : 'no'}">${got}/${tot} stig</span><span class="hint">${st.ok ? (got === tot ? 'Fullt hús.' : 'Nóg til að teljast rétt.') : 'Dæmið fer í villubankann og kemur aftur' + (it.source === 'gen' ? ' með nýjum tölum.' : '.')}</span><button class="btn primary" data-act="next" style="margin-left:auto">Næsta dæmi <kbd style="margin-left:6px">Enter</kbd></button></div>${unsureRow()}`
+      const ctrl = done ? `<div class="result"><span class="verdict ${got === tot ? 'ok' : 'no'}">${got}/${tot} stig</span><span class="hint">${st.ok ? (got === tot ? 'Fullt hús.' : 'Nóg til að teljast rétt.') : 'Dæmið fer í villubankann og kemur aftur' + (it.source === 'gen' ? ' með nýjum tölum.' : '.')}</span><button class="btn primary" data-act="next" style="margin-left:auto">Næsta dæmi <kbd style="margin-left:6px">Enter</kbd></button></div>${aidRow()}${unsureRow()}`
         : st.pending ? '' : `<div class="row"><button class="btn small" data-act="hint" ${r.st.every(x => x >= 1) ? 'disabled' : ''}>Vísbending <kbd>H</kbd></button><button class="btn small" data-act="step" ${shown === it.steps.length ? 'disabled' : ''}>Næsta skref <kbd>N</kbd></button><button class="btn small" data-act="all" ${shown === it.steps.length ? 'disabled' : ''}>Sýna alla lausnina <kbd>A</kbd></button>${shown === it.steps.length ? '<button class="btn small good" data-act="allok">Allt rétt hjá mér</button>' : ''}<button class="btn small" data-act="skip" style="margin-left:auto">Sleppa <kbd>→</kbd></button></div>`;
       main = `<div class="qtext">${it.q}</div>
         <div class="solhead"><span class="hint">Leystu á blað fyrst. Lausnin er í ${it.steps.length} skrefum, ${tot} stig.</span>${tally}</div>
-        ${confRow()}${ctrl}${growHTML()}${renderSteps(it, r, {})}${done && it.e ? `<div class="expl">${it.e}</div>` : ''}${noteRow()}`;
+        ${done ? '' : aidRow()}${confRow()}${ctrl}${growHTML()}${renderSteps(it, r, {})}${done && it.e ? `<div class="expl">${it.e}</div>` : ''}${noteRow()}`;
       foot = '';
     } else if (it.type === 'card') {
       const p = S.items[it.gid];
@@ -165,7 +184,7 @@ export function createPlayer(o) {
       const sol = it.solution ? (st.showSol ? `<div class="qtext">${it.solution.q}</div>${renderSteps(it.solution, { st: [], mk: it.solution.steps.map(() => null) }, { reveal: true, noMark: true })}` : '<button class="btn small" data-act="sol" style="width:fit-content">Sýna allan útreikninginn</button>') : '';
       const fix = canFix() ? `<div class="fixrow"><button class="btn small" data-act="fix">Merkja sem rétt <kbd>M</kbd></button><span class="hint">${it.type === 'num' ? 'Ef villan var smávægileg, t.d. innsláttarvilla í reiknivél.' : 'Ef þú valdir óvart rangan kost.'}</span></div>`
         : st.fixed ? '<div class="fixrow"><span class="tag fixed">✓ Merkt sem rétt</span><span class="hint">Svarið telst rétt.</span></div>' : '';
-      main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${unsureRow()}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
+      main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${done ? '' : aidRow()}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${aidRow()}${unsureRow()}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
       foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? '<button class="btn primary" data-act="next">Næsta spurning <kbd style="margin-left:6px">Enter</kbd></button>'
         : st.pending ? '' : `${it.type !== 'mc' ? `<button class="btn primary small" data-act="submit" ${answered(it, r) ? '' : 'disabled'}>Svara <kbd style="margin-left:6px">Enter</kbd></button>` : ''}<button class="btn small" data-act="skip">Sleppa <kbd>→</kbd></button>`}</span></div>`;
     }

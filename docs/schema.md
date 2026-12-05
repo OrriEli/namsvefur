@@ -818,6 +818,28 @@ Breyttir rafalar:
   - Staðan (opið, flipi, stærð, aðdráttur) lifir í minni og er sameiginleg fyrir æfingu og próf. Ekkert er vistað.
   - Myndasíður (flipi með `pages`) má þysja 100–500 %: − / + / Passa, Ctrl + skrun eða klíp á snertifleti, klíp með tveimur fingrum og tvísmellur. Músin dregur blaðið til. `zoomTo` breytir aðeins DOM-inu og heldur punktinum undir bendlinum kyrrum.
 
+### Formúlublað HAG103G kostar hálft stig (5. des. 2026)
+- **Gögn:** `AIDS.hag103g` með einum flipa, formúlublaði Orra (`hag103g-blad.png`, 1786×2526 px, teiknað úr PDF í 216 dpi, 64 litir), og `cost: 0.5`.
+- **Reglan:** á lokaprófinu eru engin hjálpargögn. Dæmi sem er svarað með blaðið opið gefur því hálft stig.
+- **Hvenær það gildir:** ef blaðið er opið einhvern tímann áður en svarað er.
+  - Að opna það eftir svar kostar ekkert.
+  - Blaðið lokast sjálfkrafa við næsta dæmi.
+  - Hnappurinn og spjaldið segja frá reglunni, og við dæmið stendur „Blaðið opið“.
+- **`recordAnswer(…, { aid })`:**
+  - Rétt eða rangt ræðst af fullu svarinu.
+  - `score` og `pts` margfaldast með `aid`.
+  - Rétt svar er skráð með `conf: 'gisk'`: það telst hálft í matinu og kemur aftur eftir 1 dag.
+- **Æfing (`src/views/player.js`):**
+  - `seeAid()` merkir dæmið (`st.aid`) þegar það er teiknað eða því svarað með blaðið opið.
+  - Aðeins hýsill sem sýnir blaðið (`aids: true`, þ.e. Æfing) tekur af. Blandaða upprifjunin sýnir ekki blaðið og tekur því ekkert af.
+  - „Ekki viss?“ birtist ekki eftir slíkt svar.
+  - Æfingin, lotan og `onFix(gamla, nýja)` fá helminginn.
+- **Próf á tíma (`src/views/exam.js`, `src/engine/exam.js`):**
+  - Spurningin sem blaðið er opið í fær `exam.aid[i] = true`. Þetta er nýr valkvæður reitur á prófi í gangi; eldri próf án hans virka eins og áður.
+  - `scoreExam` skilar `raw` (svarið sjálft), `frac` (eftir frádrátt) og `aid`. `finishExam` skráir `raw` með `aid`.
+  - Í yfirferðinni stendur „blað“ við slíkar spurningar.
+- **Geymsla:** óbreytt (`namsvefur-v1`).
+
 ## Merkja sem rétt (30. nóv. 2026)
 
 - Eftir rangt innslegið svar (`num`) eða rangt svar í krossi (`mc`, `multi`; bætt við 3. des.) á Æfingu og í blandaðri upprifjun birtist hnappurinn „Merkja sem rétt“ (lykill M).

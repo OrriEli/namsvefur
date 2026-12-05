@@ -4,6 +4,8 @@
 // skjá rennur það upp neðan frá og dæmið skrunast fyrir ofan. Flýtilykill: T.
 // Síður sem eru myndir (flipi með `pages`) má þysja: hnapparnir − / + / Passa, Ctrl + skrun (eða klípa á
 // snertifleti), klípa með tveimur fingrum, tvísmella; músin dregur blaðið til.
+// Blað með `cost` (HAG103G) kostar: dæmi sem er svarað með blaðið opið gefur aðeins það hlutfall stiganna
+// (views/player.js, engine/exam.js). Hnappurinn og spjaldið segja frá því og blaðið lokast við næsta dæmi.
 //
 // Notkun í sýn:  html = withAids(c, state, efni) · smell: if (aidsClick(e, c, endurteikna)) return;
 //                lykill: if (aidsKey(e, c, endurteikna)) return; · skrunstaða: const back = keepAidsScroll(el); …; back();
@@ -18,12 +20,19 @@ const a4cache = new Map();   // fag → { ts, pages }: blaðið er sett saman a�
 
 export const hasAids = c => !!c.aids;
 export const aidsOpen = c => hasAids(c) && uiOf(c).open;
+/** Hlutfall stiga sem dæmi gefur ef blaðið er opið á meðan því er svarað, eða null ef blaðið kostar ekkert. */
+export const aidCost = c => (hasAids(c) && c.aids.cost) || null;
+/** Er blaðið opið og kostar það stig (dæmið sem er á skjánum fær þá aðeins hluta stiganna)? */
+export const aidCharged = c => !!aidCost(c) && aidsOpen(c);
+/** Lokar spjaldinu (þegar næsta dæmi birtist, svo blaðið kosti ekki í því líka). */
+export function closeAids(c) { if (hasAids(c)) uiOf(c).open = false; }
+const costText = c => `Dæmi sem þú svarar með blaðið opið gefur ${c.aids.cost === 0.5 ? 'hálft stig' : `${Math.round(c.aids.cost * 100)}% stiga`}`;
 
 /** Hnappurinn sem opnar og lokar spjaldinu (í stiku æfingar eða prófs). */
 export function aidsButton(c) {
   if (!hasAids(c)) return '';
   const open = uiOf(c).open;
-  return `<button class="btn small" data-act="aids" aria-expanded="${open}" aria-controls="aids" title="${esc(c.aids.title)} (T)">${open ? 'Loka blaði' : 'Blað'} <kbd>T</kbd></button>`;
+  return `<button class="btn small" data-act="aids" aria-expanded="${open}" aria-controls="aids" title="${esc(c.aids.title)} (T)${aidCost(c) ? `. ${costText(c)}.` : ''}">${open ? 'Loka blaði' : 'Blað'} <kbd>T</kbd></button>`;
 }
 
 function a4pages(c, state) {
@@ -58,7 +67,7 @@ export function withAids(c, state, inner) {
   return `<div class="aidlay open"><div class="aidmain">${inner}</div>
     <aside class="aids" id="aids" data-aids="${c.id}" aria-label="${esc(c.aids.title)}">
       <div class="aids-head"><b>${esc(c.aids.title)}</b><span class="row" style="gap:6px">${c.aids.a4 ? `<button class="btn small" data-act="aid-big" aria-pressed="${u.big}">${u.big ? 'Minnka' : 'Stækka'}</button>` : ''}<button class="btn small" data-act="aids" aria-label="Loka blaðinu">×</button></span></div>
-      <div class="seg aids-tabs" role="tablist">${tabs}</div>
+      ${aidCost(c) ? `<p class="hint aids-cost">${costText(c)}. Á prófinu eru engin hjálpargögn.</p>` : ''}${c.aids.tabs.length > 1 ? `<div class="seg aids-tabs" role="tablist">${tabs}</div>` : ''}
       ${zbar}<div class="aids-body sheet${u.big ? ' big' : ''}${tab.pages ? ' zoombody' : ''}">${body(c, state, tab)}</div>
     </aside></div>`;
 }

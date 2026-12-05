@@ -44,7 +44,7 @@ describe('Inspera (HAG103G, HAG107G)', () => {
     X.items.forEach((it, i) => { if (it.type === 'mc') X.ans[i] = it.a; if (it.type === 'multi') X.ans[i] = it.a.slice(0, 1); });
     const sc = scoreExam(c, X);
     X.items.forEach((it, i) => {
-      if (it.type === 'mc') expect(sc[i]).toEqual({ frac: 1, max: 2, pts: 2 });
+      if (it.type === 'mc') expect(sc[i]).toMatchObject({ frac: 1, max: 2, pts: 2, aid: false });
       if (it.type === 'multi') expect(sc[i].frac).toBeCloseTo(1 / it.a.length);
     });
     const res = finishExam(S, c, X);

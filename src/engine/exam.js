@@ -121,13 +121,19 @@ export function toGrade(exam, { timeout = false, now = Date.now() } = {}) {
   exam.items.forEach((it, i) => { if (it.type === 'steps') exam.ans[i].st = it.steps.map(() => 2); });
 }
 
-/** Stig á hvert atriði: {frac, pts, max}. Spjöld gefa 0 af 0. */
+/**
+ * Stig á hvert atriði: {frac, pts, max, raw, aid}. Spjöld gefa 0 af 0. Spurning sem formúlublaðið var opið í
+ * (`exam.aid[i]`, blað með `cost`, HAG103G) gefur aðeins þann hluta: `raw` er svarið sjálft, `frac` eftir frádrátt.
+ */
 export function scoreExam(course, exam) {
   const format = course.examFormats.find(f => f.id === exam.format);
+  const cost = course.aids && course.aids.cost;
   return exam.items.map((it, i) => {
     const max = it.type === 'card' ? 0 : pointsOf(it, format);
-    const frac = it.type === 'card' ? 0 : grade(it, exam.ans[i]);
-    return { frac, max, pts: frac * max };
+    const raw = it.type === 'card' ? 0 : grade(it, exam.ans[i]);
+    const aid = !!(cost && exam.aid && exam.aid[i]) && it.type !== 'card';
+    const frac = aid ? raw * cost : raw;
+    return { frac, max, pts: frac * max, raw, aid };
   });
 }
 
@@ -136,8 +142,9 @@ export function finishExam(state, course, exam, { timeout = false, now = Date.no
   const scores = scoreExam(course, exam);
   exam.items.forEach((it, i) => {
     if (it.type === 'card') return;
-    const pts = course.engine === 'written' && it.type === 'steps' ? { pts: scores[i].frac * stepTotal(it), max: stepTotal(it) } : {};
-    recordAnswer(state, it.gid, scores[i].frac, { passScore: course.passScore, now, ...pts });
+    const s = scores[i];
+    const pts = course.engine === 'written' && it.type === 'steps' ? { pts: s.raw * stepTotal(it), max: stepTotal(it) } : {};
+    recordAnswer(state, it.gid, s.raw, { passScore: course.passScore, now, aid: s.aid ? course.aids.cost : undefined, ...pts });
   });
   const score = scores.reduce((s, x) => s + x.pts, 0), max = scores.reduce((s, x) => s + x.max, 0);
   const used = exam.used ?? Math.min(exam.dur, now - exam.start);

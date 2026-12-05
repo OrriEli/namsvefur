@@ -416,7 +416,10 @@ details.case:not([open])>summary::after{content:'Sýna'}
 .aids{position:sticky;top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);max-height:calc(100dvh - 2 * var(--sp-3));padding:var(--sp-3);border:1px solid var(--rule);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0}
 .aids-head{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2)}
 .aids-head b{font-family:var(--font-serif);font-weight:500;font-size:var(--fs-lg)}
-.aids-head,.aids-tabs{flex:none}
+.aids-head,.aids-tabs,.aids-cost{flex:none}
+.aids-cost{margin:0}
+/* „Blaðið opið“ við dæmið: blað sem kostar stig (HAG103G) */
+.aidnote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
 .aids-tabs{flex-wrap:wrap;align-self:flex-start}
 .aids-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:var(--fs-sm)}
 .aids-body section h2{font-size:var(--fs-md);margin-top:0}

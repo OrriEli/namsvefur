@@ -3,6 +3,8 @@
 //  - rétt svar þegar atriðið er á tíma → næsta hólf: 1, 3, 7, 16 dagar; rétt í hólfi 16 → út
 //  - rétt svar áður en atriðið er á tíma breytir ekki hólfinu
 //  - rétt svar merkt „Gisk“ → hólf 1 (kemur aftur eftir 1 dag), því það sýnir ekki að atriðið sé lært
+//  - rétt svar með formúlublaðið opið (`aid`, HAG103G) gefur aðeins hluta stiganna og telst eins og „Gisk“:
+//    hálft í matinu á prófinu og aftur á morgun, því það sýnir ekki að atriðið sé lært án blaðsins
 //  - rangt svar þótt merkt væri „Viss“ fær sérmerki (sureWrong) sem fylgir atriðinu þar til það fer út
 // Rafalar koma aftur með nýjum tölum, því hver keyrsla er nýtt tilvik sama rafals.
 //  - þegar lokapróf fags er búið hverfa dæmi þess úr bankanum (síað, ekki eytt: framvindan helst óbreytt)
@@ -16,10 +18,13 @@ export const DAY = 864e5;
  * Skráir svar á atriði og uppfærir bankann. Skilar true ef svarið telst rétt.
  * `pts`/`max`: stig skriflegs dæmis (HAG101G), svo staðan sé hlutfall stiga eins og á gömlu síðunni.
  * `conf`: öryggismat ('viss' | 'halfviss' | 'gisk').
+ * `aid`: formúlublaðið var opið; hlutfall stiganna sem svarið gefur (0,5 í HAG103G). Rétt eða rangt ræðst af
+ * fullu svarinu, en `score` og `pts` lækka og rétt svar er skráð eins og „Gisk“.
  */
-export function recordAnswer(state, gid, score, { passScore = 1, now = Date.now(), pts, max, conf } = {}) {
+export function recordAnswer(state, gid, score, { passScore = 1, now = Date.now(), pts, max, conf, aid } = {}) {
   const p = state.items[gid] || (state.items[gid] = { n: 0, c: 0, streak: 0 });
   const ok = score >= passScore - 1e-9;
+  if (aid) { score *= aid; if (pts !== undefined) pts *= aid; if (ok) conf = 'gisk'; }
   p.n++; p.c += score; p.last = now;
   if (max !== undefined) { p.p = (p.p || 0) + pts; p.m = (p.m || 0) + max; }
   if (conf) p.conf = conf; else delete p.conf;
