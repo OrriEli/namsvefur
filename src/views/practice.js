@@ -5,6 +5,9 @@
 // Fyrirspurnir: ?t=flokkar ?s=uppruni ?m=háttur ?l=stig ?k=1 (aðeins eins og á prófi) ?r=due (villur á tíma) ?r=1 (allar villur)
 // ?f=1 (erfiðu efnin, course.focus: aðeins dæmin í hópunum sem eru valdir, aðrar síur gilda ekki)
 // Valið vegur hvern flokk eftir hlutdeild á prófinu og hvert dæmi eftir mikilvægi (engine/importance.js).
+// Tvær viðbætur í síunum (6. des. 2026), ekki í villubanka eða spjöldum:
+//   „Dæmi: Aðeins ný“ (P.fresh, ?n=1): aðeins dæmi sem þú hefur aldrei svarað (eins og „séð“ á yfirlitinu).
+//   „Vægi: Jafnt“ (P.even, ?j=1): öll dæmin í pottinum jafn líkleg; vægi eftir mikilvægi og kunnáttu af.
 
 import { entriesOf, weightedPick, cardWeight, instantiate, sourceLabel, inMode, modeOf } from '../engine/practice.js';
 import { inBank, isDue, nextDue, examOver } from '../engine/review.js';
@@ -20,7 +23,7 @@ const states = new Map();   // æfingastaða hvers fags lifir á milli flipa
 
 function stateOf(c) {
   if (!states.has(c.id)) states.set(c.id, { mode: c.modes ? c.modes[0].id : null, topics: new Set(c.topics.filter(t => !t.off).map(t => t.id)), levels: new Set([1, 2, 3]), source: 'all', core: false, review: null, focus: false, fgroups: new Set((c.focus ? c.focus.groups : []).map(g => g.id)),
-    player: null, n: 0, c: 0, res: [], recent: [], filtOpen: false });
+    fresh: false, even: false, player: null, n: 0, c: 0, res: [], recent: [], filtOpen: false });
   return states.get(c.id);
 }
 
@@ -45,11 +48,17 @@ export function render(ctx) {
   if (query.has('k')) { const k = query.get('k') === '1'; if (P.core !== k) { P.core = k; reset(); } }
   if (c.focus && query.get('f') === '1') { if (!P.focus) { P.focus = true; P.review = null; reset(); } }
   else if (P.focus && [...query.keys()].length) { P.focus = false; reset(); }
+  if (query.has('n')) { const v = query.get('n') === '1'; if (P.fresh !== v) { P.fresh = v; reset(); } }
+  if (query.has('j')) { const v = query.get('j') === '1'; if (P.even !== v) { P.even = v; reset(); } }
   if (query.has('r')) { const r = query.get('r') === 'due' ? 'due' : 'all'; if (P.review !== r) { P.review = r; reset(); } }
 
   const mode = () => modeOf(c, P.mode);
   const focusSet = () => new Set(c.focus.groups.filter(g => P.fgroups.has(g.id)).flatMap(g => g.ids.map(id => `${c.id}:${id}`)));
-  const pool = () => {
+  // „Aðeins ný“ og „Jafnt“ gilda á Æfingu og í erfiðu efnunum, ekki í villubankanum eða spjöldum
+  const extrasOn = () => !P.review && !(mode() && mode().cards);
+  const isNew = e => { const p = S.items[e.gid]; return !p || !p.n; };
+  const pool = () => { const l = basePool(); return P.fresh && extrasOn() ? l.filter(isNew) : l; };
+  const basePool = () => {
     const m = mode();
     if (P.focus && !P.review) { const fs = focusSet(); return entriesOf(c).filter(e => fs.has(e.gid)); }
     if (P.review) return examOver(c.id) ? [] : entriesOf(c).filter(e => (P.review === 'due' ? isDue(S.items[e.gid]) : inBank(S.items[e.gid])) && (!m || m.cards || inMode(e, m)));
@@ -72,9 +81,10 @@ export function render(ctx) {
     const list = pool(); const m = mode();
     if (!list.length) { P.player = null; return; }
     const cards = m && m.cards && !P.review;
-    const R = cards || P.review ? null : readiness(c, S);   // kunnátta í hverjum flokki núna: veikt kemur oftar
+    const R = cards || P.review || (P.even && extrasOn()) ? null : readiness(c, S);   // kunnátta í hverjum flokki núna: veikt kemur oftar
     const acc = R ? Object.fromEntries(R.topics.map(x => [x.t, x.acc])) : null;
-    const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : P.review ? undefined : importanceWeight(c, list, Date.now(), acc));
+    const even = P.even && extrasOn();
+    const e = weightedPick(list, P.recent, S, Math.random, cards ? cardWeight : P.review ? undefined : even ? () => 1 : importanceWeight(c, list, Date.now(), acc));
     if (aidCost(c)) closeAids(c);   // blað sem kostar stig lokast við hvert nýtt dæmi (views/aids.js)
     P.player = createPlayer({ course: c, item: instantiate(c, e), store, aids: true, ...hooks() });
     P.recent.push(e.gid);
@@ -89,6 +99,15 @@ export function render(ctx) {
     store.save();
   }
 
+  // „Dæmi“ og „Vægi“: línurnar tvær sem bættust við síurnar
+  function extrasHTML() {
+    if (!extrasOn()) return '';
+    const nNew = basePool().filter(isNew).length;
+    return `<div class="frow"><span class="eyebrow">Dæmi</span><div class="seg"><button data-fresh="0" aria-pressed="${!P.fresh}">Öll</button><button data-fresh="1" aria-pressed="${P.fresh}">Aðeins ný (${nNew})</button></div></div>
+      <div class="frow"><span class="eyebrow">Vægi</span><div class="seg"><button data-even="0" aria-pressed="${!P.even}">Eftir mikilvægi og kunnáttu</button><button data-even="1" aria-pressed="${P.even}">Jafnt</button></div></div>`;
+  }
+  const weighHint = () => P.even ? 'öll dæmin jafn líkleg' : 'veikt efni kemur oftar, það sem þú kannt sjaldnar';
+
   function filtersHTML() {
     const m = mode();
     if (P.review) {
@@ -99,7 +118,8 @@ export function render(ctx) {
     if (P.focus) {
       return `<div class="fsheet panel" id="fsheet" ${P.filtOpen ? '' : 'hidden'}><div class="filters">
         <div class="frow"><span class="eyebrow">Efni</span><div class="chips">${c.focus.groups.map(g => `<button class="chip" data-fg="${g.id}" aria-pressed="${P.fgroups.has(g.id)}">${esc(g.name)}</button>`).join('')}<button class="chip" data-act="fgall">Öll</button></div></div>
-        <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum · veikt efni kemur oftar</span><span class="row" style="gap:6px"><button class="btn small" data-act="exitfocus">Öll æfingin</button><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></span></div>
+        ${extrasHTML()}
+        <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum · ${P.even ? 'öll dæmin jafn líkleg' : 'veikt efni kemur oftar'}</span><span class="row" style="gap:6px"><button class="btn small" data-act="exitfocus">Öll æfingin</button><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></span></div>
       </div></div>`;
     }
     const srcs = SOURCES.filter(s => entriesOf(c).some(e => e.source === s && inMode(e, m)));
@@ -121,7 +141,8 @@ export function render(ctx) {
       ${c.levels && !(m && (m.cards || m.adapt)) ? `<div class="frow"><span class="eyebrow">Stig</span><div class="chips">${[1, 2, 3].map(l => `<button class="chip l${l}" data-lv="${l}" aria-pressed="${P.levels.has(l)}">${l} · ${c.levels[l].name}</button>`).join('')}</div></div>` : ''}
       ${m && m.cards ? '' : `<div class="frow"><span class="eyebrow">Uppruni</span><div class="seg">${['all', ...srcs].map(s => `<button data-s="${s}" aria-pressed="${P.source === s}">${s === 'all' ? 'Allt' : esc(sourceLabel(c, s, SOURCE_LABELS))}</button>`).join('')}</div></div>`}
       ${hasImportance(c) && !(m && m.cards) ? `<div class="frow"><span class="eyebrow">Mikilvægi</span><div class="seg"><button data-core="0" aria-pressed="${!P.core}">Allt</button><button data-core="1" aria-pressed="${P.core}">Eins og á prófi</button></div></div>` : ''}
-      <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum · veikt efni kemur oftar, það sem þú kannt sjaldnar</span><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></div>
+      ${extrasHTML()}
+      <div class="frow"><span class="eyebrow"></span><span class="row" style="justify-content:space-between;flex:1"><span class="hint mono">${pool().length} í pottinum · ${weighHint()}</span><button class="btn small" data-act="filt">Loka <kbd>Esc</kbd></button></span></div>
     </div></div>`;
   }
 
@@ -129,8 +150,9 @@ export function render(ctx) {
   function summary() {
     const m = mode();
     if (P.review) return `${pool().length} eftir í villubankanum`;
-    if (P.focus) return `${P.fgroups.size === c.focus.groups.length ? `Öll ${c.focus.groups.length} efnin` : plural(P.fgroups.size, 'efni', 'efni') + ' af ' + c.focus.groups.length} · ${pool().length} dæmi`;
-    return `${isAll() ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}${P.core && !(m && m.cards) ? ' · eins og á prófi' : ''}`;
+    const ex = extrasOn() ? `${P.fresh ? ' · aðeins ný' : ''}${P.even ? ' · jafnt vægi' : ''}` : '';
+    if (P.focus) return `${P.fgroups.size === c.focus.groups.length ? `Öll ${c.focus.groups.length} efnin` : plural(P.fgroups.size, 'efni', 'efni') + ' af ' + c.focus.groups.length} · ${pool().length} dæmi${ex}`;
+    return `${isAll() ? 'Allir flokkar' : [...P.topics].map(tname).map(esc).join(', ')}${c.levels && !(m && (m.cards || m.adapt)) ? ' · stig ' + [...P.levels].sort().join(', ') : ''}${P.core && !(m && m.cards) ? ' · eins og á prófi' : ''}${ex}`;
   }
 
   function draw() {
@@ -140,6 +162,7 @@ export function render(ctx) {
     let body;
     if (P.player) body = P.player.html();
     else if (P.review === 'due') { const t = nextDue(S, c.id); body = `<div class="qcard empty">Engin villa er á tíma núna.${t ? ` Næsta verður á tíma ${fmtWhen(t)}.` : ''} <button class="btn small" data-rv="all">Æfa allar villur</button></div>`; }
+    else if (P.fresh && extrasOn() && basePool().length) body = `<div class="qcard empty">Þú hefur svarað öllum dæmunum í valinu. <button class="btn small" data-fresh="0">Sýna öll dæmi</button></div>`;
     else body = `<div class="qcard empty">${P.review ? 'Villubankinn er tómur. Vel gert.' : 'Ekkert passar við valið. Veldu fleiri flokka eða stig.'}</div>`;
     const title = P.review ? 'Villurnar þínar' + (m ? ': ' + m.label.toLowerCase() : '') : P.focus ? c.focus.label : m ? m.label : 'Æfing';
     const fbar = `<div class="fbar">
@@ -168,6 +191,8 @@ export function render(ctx) {
     const md = e.target.closest('[data-mode]'); if (md) { P.mode = md.dataset.mode; P.source = 'all'; P.review = null; P.n = P.c = 0; P.res = []; next(); return draw(); }
     const seg = e.target.closest('.seg button[data-s]'); if (seg) { P.source = seg.dataset.s; next(); return draw(); }
     const core = e.target.closest('.seg button[data-core]'); if (core) { P.core = core.dataset.core === '1'; next(); return draw(); }
+    const fr = e.target.closest('[data-fresh]'); if (fr) { P.fresh = fr.dataset.fresh === '1'; next(); return draw(); }
+    const ev = e.target.closest('.seg button[data-even]'); if (ev) { P.even = ev.dataset.even === '1'; next(); return draw(); }
     const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
     if (a.dataset.act === 'filt') { P.filtOpen = !P.filtOpen; draw(); if (P.filtOpen) el.querySelector('#fsheet button')?.focus(); else el.querySelector('.fbar [data-act="filt"]')?.focus(); return; }
     if (a.dataset.act === 'allt') { P.topics = new Set(allTopics); next(); draw(); }

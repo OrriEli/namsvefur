@@ -931,3 +931,18 @@ Breyttir rafalar:
   - Myndir og akkeri eru til.
   - Hvert nýtt dæmi hefur fimm kosti.
   - `tests/exam.test.js` ber prófsnið 103G saman við sniðin sjálf, ekki gömlu síðuna.
+
+## Aðeins ný dæmi og jafnt vægi (6. des. 2026)
+
+Tvær viðbætur í síunum á Æfingu (`src/views/practice.js`). Ekkert sem var fyrir breytist, og sjálfgefið er eins og áður.
+
+- **„Dæmi: Öll · Aðeins ný (N)“** (`P.fresh`, `?n=1`): potturinn er aðeins dæmi sem hafa aldrei verið svöruð (`!S.items[gid]?.n`, eins og „séð“ á yfirlitinu).
+  - N er fjöldi nýrra dæma í valinu.
+  - Dæmi sem er sleppt helst nýtt.
+  - Rafall telst séður eftir fyrsta svar.
+  - Þegar öll dæmi í valinu hafa verið svöruð stendur „Þú hefur svarað öllum dæmunum í valinu“, með hnappi sem sýnir öll dæmin.
+- **„Vægi: Eftir mikilvægi og kunnáttu · Jafnt“** (`P.even`, `?j=1`): `weightedPick` fær `() => 1`, svo öll dæmin í pottinum eru jafn líkleg.
+  - Hvorki `importanceWeight` (mikilvægi, hlutdeild á prófi, kunnátta) né `readiness` er notað.
+  - Síðustu dæmin eru samt forðuð (`P.recent`).
+- **Hvar þær gilda:** á Æfingu og í erfiðu efnunum, ekki í villubankanum eða spjöldum. Undir titlinum stendur „· aðeins ný“ og „· jafnt vægi“.
+- **Geymsla:** stillingarnar lifa í minni eins og hinar síurnar. Ekkert er vistað og `namsvefur-v1` er óbreytt.
