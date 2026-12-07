@@ -946,3 +946,9 @@ Tvær viðbætur í síunum á Æfingu (`src/views/practice.js`). Ekkert sem var
   - Síðustu dæmin eru samt forðuð (`P.recent`).
 - **Hvar þær gilda:** á Æfingu og í erfiðu efnunum, ekki í villubankanum eða spjöldum. Undir titlinum stendur „· aðeins ný“ og „· jafnt vægi“.
 - **Geymsla:** stillingarnar lifa í minni eins og hinar síurnar. Ekkert er vistað og `namsvefur-v1` er óbreytt.
+
+## Formúlublað HAG106G sem PDF (7. des. 2026)
+Spjaldið „Formúlublaðið þitt“ í HAG106G opnar á nýjum flipa, „Blaðið (PDF)“: framhlið og bakhlið útprentaða
+blaðsins (formulublad106.pdf) sem myndir í 216 dpi og 64 litum (`src/courses/aids/hag106g-blad-1.png`, `-2.png`).
+Þær má þysja eins og blöðin í HAG108G og HAG103G. Flipunum „Framhlið“ og „Bakhlið“ (blaðið eins og það er sett upp
+á Blaðinu) er haldið. Blaðið kostar ekkert. Ekkert breytist í geymslunni.

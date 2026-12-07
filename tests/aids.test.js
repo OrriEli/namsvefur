@@ -53,9 +53,22 @@ describe('formúlublaðið við hliðina á dæmunum', () => {
     zoomTo(b, u, 0.1); expect(u.zoom).toBe(1);
   });
 
+  it('HAG106G opnar á PDF-blaðinu: báðar síður og þysjun', () => {
+    const c = byId.hag106g;
+    aidsKey({ key: 'T', preventDefault() {} }, c, () => {});
+    const h = withAids(c, fresh(), '');
+    expect(h).toMatch(/<img src="[^"]*hag106g-blad-1[^"]*\.png"/);
+    expect(h).toMatch(/<img src="[^"]*hag106g-blad-2[^"]*\.png"/);
+    expect(h).toContain('alt="Formúlublað HAG106G, bls. 2"');
+    expect(h).toContain('data-zoom="in"');
+    expect(h).toContain('data-aid-tab="p0"');
+    aidsKey({ key: 'Escape', preventDefault() {} }, c, () => {});
+  });
+
   it('HAG106G sýnir eigið blað: falinn kafli sést ekki í spjaldinu', () => {
     const c = byId.hag106g, S = fresh();
     aidsKey({ key: 'T', preventDefault() {} }, c, () => {});
+    aidsClick({ target: { closest: s => (s === '[data-aid-tab]' ? { dataset: { aidTab: 'p0' } } : null) } }, c, () => {});
     expect(withAids(c, S, '')).toContain('Bankar (3.8)');
     S.settings.sheet.hag106g = { hide: ['F3 Bankar (3.8)'], side: {}, notes: [], ts: 5 };
     expect(withAids(c, S, '')).not.toContain('Bankar (3.8)');
