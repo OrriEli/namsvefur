@@ -12,6 +12,7 @@ import { topicNoun } from './itemmeta.js';
 import { hasSelf, selfOf, selfScore, writtenStats } from '../engine/self.js';
 import { hasImportance, tierOf, examShares } from '../engine/importance.js';
 import { readiness } from '../engine/readiness.js';
+import { hasKinds, kindOf, kindsOf } from '../engine/kinds.js';
 
 export function render({ el, course: c, store, go }) {
   const S = store.state;
@@ -119,6 +120,25 @@ export function render({ el, course: c, store, go }) {
     table = `<div class="scroll"><table class="tt"><thead>${head}</thead><tbody>${rows}</tbody></table></div>${c.examInfo.note ? `<p class="hint">${c.examInfo.note}</p>` : ''}`;
   }
 
+  // ---------- staðan eftir tegundum (src/courses/kinds/, engine/kinds.js) ----------
+  // Innan hvers flokks: veikasta tegundin efst, óæfðar síðast. „Æfa“ opnar æfingu í þeirri tegund einni.
+  const kinds = !hasKinds(c) ? '' : (() => {
+    const rows = c.topics.filter(t => !t.off).map(t => {
+      const ks = kindsOf(c, t.id).map(k => ({ k, s: topicStats(c, S, t.id, e => e.type !== 'card' && kindOf(c, e) === k) }))
+        .sort((a, b) => (a.s.pct === null) - (b.s.pct === null) || (a.s.pct ?? 0) - (b.s.pct ?? 0));
+      if (!ks.length) return '';
+      return `<tr class="grp"><td colspan="4">${esc(t.label || t.id)} · ${esc(t.name)}</td></tr>${ks.map(({ k, s }) => `<tr><td>${esc(k.name)}</td>
+        <td class="mono">${s.seen ? `${s.seen}/${s.total}` : `<span class="hint">${s.total} ný</span>`}</td>
+        <td style="width:28%">${s.seen ? bar(s.pct, pctTxt(s.pct)) : '<span class="hint">óæft</span>'}</td>
+        <td><button class="btn small" data-act="kind" data-t="${t.id}" data-y="${k.id}" aria-label="Æfa ${esc(k.name)}">Æfa</button></td></tr>`).join('')}`;
+    }).join('');
+    return `<div class="panel stack" style="gap:10px">
+      <div class="row" style="justify-content:space-between"><h2>Staðan eftir tegundum</h2><span class="hint">Veikasta tegundin efst í hverjum flokki</span></div>
+      <div class="scroll"><table class="tt"><thead><tr><th>Tegund</th><th>Séð</th><th>Rétt</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="hint">Í síunum á Æfingu má líka velja tegundir og hvort þú viljir reikni- eða skilningsdæmi.</p>
+    </div>`;
+  })();
+
   // ---------- forgangsröð (sjálfsmat) ----------
   const maxW = self ? Math.max(...Object.values(c.examWeights)) : 1;
   const prio = !self ? '' : `<div class="panel stack" style="gap:10px">
@@ -140,6 +160,7 @@ export function render({ el, course: c, store, go }) {
       <div class="row" style="justify-content:space-between"><h2>${lecture ? `Staðan: ${esc(noun.many.toLowerCase())} × stig` : 'Staðan eftir flokkum'}</h2>${last ? `<p class="hint">Síðasta próf: <span class="mono">${ptsTxt(last.score)}/${ptsTxt(last.max)}</span> · ${esc(last.label)}</p>` : ''}</div>
       ${table}
     </div>
+    ${kinds}
     ${c.examInfo.callout || ''}
     <p class="foot">Flýtilyklar: <kbd>1</kbd>–<kbd>9</kbd> velja svar, <kbd>Enter</kbd> svarar eða fer í næstu spurningu og <kbd>→</kbd> sleppir spurningunni.${written ? ' Í skriflegum dæmum: <kbd>H</kbd> vísbending, <kbd>N</kbd> næsta skref, <kbd>A</kbd> öll skref, <kbd>R</kbd>/<kbd>V</kbd> rétt eða vantaði.' : ''}</p>
   </div>`;
@@ -156,6 +177,7 @@ export function render({ el, course: c, store, go }) {
     if (a === 'rtopic') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : written ? 'm=written&' : ''}t=${b.dataset.t}&k=1`);
     if (a === 'core') go(`#/fag/${c.id}/aefing?${lecture ? 'm=pick&' : ''}k=1`);
     if (a === 'focus') go(`#/fag/${c.id}/aefing?f=1`);
+    if (a === 'kind') go(`#/fag/${c.id}/aefing?m=pick&t=${b.dataset.t}&y=${b.dataset.y}`);
     if (a === 'cards') go(`#/fag/${c.id}/aefing?m=cards`);
     if (a === 'wrong') go(`#/fag/${c.id}/aefing?r=1`);
     if (a === 'topic') go(`#/fag/${c.id}/aefing?${written ? 'm=written&' : ''}t=${b.dataset.t}`);

@@ -9,6 +9,7 @@ import { IMPORTANCE } from './importance/index.js';
 import { AIDS } from './aids/index.js';
 import { applyFigures } from './figures/index.js';
 import { FOCUS } from './focus/index.js';
+import { KINDS } from './kinds/index.js';
 
 /** @type {import('../schema.js').Course[]} */
 export const COURSES = [hag101g, hag108g, hag107g, hag103g, hag106g];
@@ -21,5 +22,7 @@ for (const c of COURSES) if (AIDS[c.id]) c.aids = AIDS[c.id];
 for (const c of COURSES) applyFigures(c);
 // „Erfiðu efnin“: efni sem Orri valdi að læra betur (src/courses/focus/, æfing með ?f=1)
 for (const c of COURSES) if (FOCUS[c.id]) c.focus = FOCUS[c.id];
+// tegundir dæma innan flokka og reikni/skilnings (src/courses/kinds/, engine/kinds.js)
+for (const c of COURSES) if (KINDS[c.id]) c.kinds = KINDS[c.id];
 
 export const courseById = id => COURSES.find(c => c.id === id) || null;

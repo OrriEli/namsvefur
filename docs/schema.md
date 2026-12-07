@@ -952,3 +952,20 @@ Spjaldið „Formúlublaðið þitt“ í HAG106G opnar á nýjum flipa, „Bla�
 blaðsins (formulublad106.pdf) sem myndir í 216 dpi og 64 litum (`src/courses/aids/hag106g-blad-1.png`, `-2.png`).
 Þær má þysja eins og blöðin í HAG108G og HAG103G. Flipunum „Framhlið“ og „Bakhlið“ (blaðið eins og það er sett upp
 á Blaðinu) er haldið. Blaðið kostar ekkert. Ekkert breytist í geymslunni.
+
+## Tegundir dæma í HAG106G (7. des. 2026)
+Hvert dæmi og hver rafall í HAG106G er í einni af 34 tegundum, 2–5 í hverjum flokki (`src/courses/kinds/hag106g.js`).
+Dæmi eru „Fisher, verðtrygging og verðbólguvæntingar“ og „Vaxtaróf: kenningar og framvirkir vextir“ í F3. Hvert dæmi
+er líka annað hvort reikni- eða skilningsdæmi (`engine/kinds.js`):
+- rafalar, tölusvör og dæmi í skrefum eru reikni;
+- spjöld eru skilnings;
+- krossar eru reikni ef rétta svarið inniheldur tölu;
+- undantekningarnar eru í `text` og `calc`.
+
+Tegundirnar eru aðeins merkingar ofan á dæmin: auðkenni og geymslan (`namsvefur-v1`) breytast ekki.
+- **Æfing** (`views/practice.js`) fær tvær síur. Þær gilda ekki í villubanka, erfiðu efnunum eða spjöldum.
+  - **Gerð** (`?g=r` reikni, `?g=s` skilnings).
+  - **Tegund** (`?y=f3-fisher,…`): flísar fyrir tegundir flokkanna sem eru valdir, með fjölda dæma. `?y` velur
+    líka flokkana. Ný slóð með `?t` án `?y` hreinsar tegundirnar.
+- **Yfirlitið** (`views/overview.js`) fær spjaldið „Staðan eftir tegundum“: séð og hlutfall réttra svara í hverri
+  tegund, veikasta tegundin efst í hverjum flokki, og hnappinn „Æfa“ (`?m=pick&t=F3&y=f3-fisher`).
