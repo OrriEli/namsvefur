@@ -497,4 +497,5 @@ main:has(.aidlay.open .leidir){max-width:min(1480px, 100%)}
 a.action.drill{display:block;text-decoration:none}
 .dmiss{display:flex;flex-direction:column;gap:6px;padding-left:1.2em}
 .dmiss .btn{margin-left:6px}
-@media (max-width:520px){.kbt .kbar{display:none}}
+/* Töflur eftir tegundum (yfirlit, niðurstaða prófs): á mjóum skjá hverfur stikan en hlutfallið stendur */
+@media (max-width:520px){.kbt td,.kbt th{padding-left:5px;padding-right:5px}.kbt td.kbar{width:auto!important}.kbt .kbar .bar{display:none}.kbt .kbar .mono{width:auto!important}}

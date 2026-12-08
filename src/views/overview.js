@@ -129,13 +129,13 @@ export function render({ el, course: c, store, go }) {
       if (!ks.length) return '';
       return `<tr class="grp"><td colspan="4">${esc(t.label || t.id)} · ${esc(t.name)}</td></tr>${ks.map(({ k, s }) => `<tr><td>${esc(k.name)}</td>
         <td class="mono">${s.seen ? `${s.seen}/${s.total}` : `<span class="hint">${s.total} ný</span>`}</td>
-        <td style="width:28%">${s.seen ? bar(s.pct, pctTxt(s.pct)) : '<span class="hint">óæft</span>'}</td>
-        <td><button class="btn small" data-act="kind" data-t="${t.id}" data-y="${k.id}" aria-label="Æfa ${esc(k.name)}">Æfa</button></td></tr>`).join('')}`;
+        <td class="kbar" style="width:28%">${s.seen ? bar(s.pct, pctTxt(s.pct)) : '<span class="hint">óæft</span>'}</td>
+        <td><span class="row" style="gap:6px;justify-content:flex-end"><button class="btn small" data-act="kind" data-t="${t.id}" data-y="${k.id}" aria-label="Æfa ${esc(k.name)}">Æfa</button>${c.kinds.ways && c.kinds.ways[k.id] ? `<a class="btn small" href="#/fag/${c.id}/leidir?y=${k.id}" aria-label="Leiðin: ${esc(k.name)}">Leiðin</a>` : ''}</span></td></tr>`).join('')}`;
     }).join('');
     return `<div class="panel stack" style="gap:10px">
       <div class="row" style="justify-content:space-between"><h2>Staðan eftir tegundum</h2><span class="hint">Veikasta tegundin efst í hverjum flokki</span></div>
-      <div class="scroll"><table class="tt"><thead><tr><th>Tegund</th><th>Séð</th><th>Rétt</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="hint">Í síunum á Æfingu má líka velja tegundir og hvort þú viljir reikni- eða skilningsdæmi.</p>
+      <div class="scroll"><table class="tt kbt"><thead><tr><th>Tegund</th><th>Séð</th><th class="kbar">Rétt</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="hint">Í síunum á Æfingu má líka velja tegundir og hvort þú viljir reikni- eða skilningsdæmi.${c.kinds.ways ? ' „Leiðin“ sýnir hvernig tegundin er leyst og hvar formúlan er á blaðinu.' : ''}</p>
     </div>`;
   })();
 
