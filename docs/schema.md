@@ -981,6 +981,7 @@ Hlutar 1 og 2 á lokaprófinu byrja á sameiginlegum upplýsingum og síðan kom
 | K5 Kári og Hekla hf. | Margin, veðkall, gíruð ávöxtun með vöxtum, verðbil, skortsala, kaupréttur, varinn söluréttur, útboð (undirverðlagning, hlutur útgefanda), ávöxtun á ársgrundvelli, skilvirkir markaðir | 14 |
 | K6 Verkefni Sindra hf. | CAPM, vigtir á markaðsvirði, k<sub>d</sub> úr YTM, WACC, NPV með jöfnu flæði og eingreiðslu, IRR, val milli ósamrýmanlegra verkefna, skurðpunktur, endurgreiðslutími, sokkinn kostnaður, ógíruð beta | 13 |
 | K7 Ísfold hf. og markaðurinn | Söguleg meðalávöxtun, s (T − 1), CV, 95% bil, samdreifni, beta, fylgni, CAPM og vanmat, heildar- og ársávöxtun, eignasafn með neikvæðri fylgni | 14 |
+| K8 Ríkisbréfamarkaðurinn í desember (bætt við síðar sama dag) | Framvirkir vextir, væntingakenningin, RIKB − RIKS, DRP, verð skuldabréfs, yfir/undir pari, áfallnir vextir og clean/dirty, current yield, YTM-nálgun, íslenska leiðin hálfsárs, EAY, kúlubréf | 13 |
 
 - Hver spurning er í tegund (`kinds/hag106g.js`) og telst kjarni (`importance/hag106g.js`).
 - Rangir valkostir eru algengar villur og skýringin nefnir þær.

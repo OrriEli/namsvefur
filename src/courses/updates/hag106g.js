@@ -3,7 +3,7 @@
 //      upplýsingar og síðan 10–15 spurningar sem byggja á þeim; hluti 3 eru sjálfstæðar spurningar.
 //   2. Lokapróf 2020 (43 spurningar, 50 stig; spurningar með fleiri liðum eru klofnar í a, b, c) og allt miðannarprófið
 //      6. okt. 2026 (30 krossar; 26 sleppt því tveir valkostir eru réttir).
-//   3. Sjö hlutar á sniði prófsins (K1–K3, og K4–K7 frá 8. des.): upplýsingar + 12–14 spurningar. Tölurnar eru reiknaðar
+//   3. Átta hlutar á sniði prófsins (K1–K3, og K4–K8 frá 8. des.): upplýsingar + 12–14 spurningar. Tölurnar eru reiknaðar
 //      hér, ekki slegnar inn.
 //   4. Prófsnið: „Eins og lokaprófið“ (tveir hlutar + 21 sjálfstæð), gömlu prófin tvö og reikningapróf úr rafölunum.
 // Svör gömlu prófanna eru reiknuð sjálfstætt (enginn svarlykill fylgdi); valkostir eru orðréttir nema augljósar prentvillur.
@@ -819,6 +819,72 @@ ${tbl(['Ár', '2021', '2022', '2023', '2024', '2025'], [['Ísfold', '14%', '−6
   part('K7', 14, 'F7', 1, 'Hver er beta safnsins (70% Ísfold, 30% skuldabréfasjóður)?',
     [fmt(w * beta + (1 - w) * 0.1), fmt(beta + 0.1), fmt((beta + 0.1) / 2), fmt(w * beta)],
     calc([['β<sub>p</sub>', `0,7 · ${fmt(beta)} + 0,3 · 0,1`, fmt(w * beta + (1 - w) * 0.1)]]) + 'Beta safns er vegið meðaltal.' + traps([`<b>${fmt(w * beta)}</b> gleymir betu sjóðsins.`]));
+}
+
+// ---------- K8: ríkisbréfamarkaðurinn, framvirkir vextir og skuldabréf (bætt við 8. des. 2026) ----------
+CASES.K8 = {
+  title: 'Ríkisbréfamarkaðurinn í desember',
+  html: `<p>Ávöxtunarkrafa ríkisbréfa í dag (árlegir vaxtavextir):</p>
+${tbl(['Líftími', 'Óverðtryggt (RIKB)', 'Verðtryggt (RIKS)'], [['1 ár', '8,0%', '–'], ['2 ár', '7,5%', '–'], ['3 ár', '7,2%', '3,0%']])}
+<p><b>RIKB 29</b>: nafnverð 100, 6% nafnvextir greiddir einu sinni á ári, þrjú ár eftir og næsta vaxtagreiðsla eftir nákvæmlega eitt ár. Ávöxtunarkrafa þess er 7,2%.</p>
+<p><b>Lón hf.</b> hefur gefið út óverðtryggt fyrirtækjabréf til þriggja ára með 9,0% ávöxtunarkröfu; seljanleikaálag þess er 0,6%.</p>
+<p><b>Bjarg hf.</b>: skuldabréf með nafnverð 100, 5% árlegum nafnvöxtum og fjögur ár eftir kostar 96,50 kr.</p>
+<p>Nema annað sé tekið fram gilda sérvenjur námskeiðsins: árlegir vaxtavextir, íslenska leiðin og 360 daga ár.</p>`
+};
+{
+  const P = 6 * pva(0.072, 3) + 100 / 1.072 ** 3, par = 100 / 1.072 ** 3, p8 = 6 * pva(0.08, 3) + 100 / 1.08 ** 3;
+  let semi = 0; for (let k = 1; k <= 6; k++) semi += 3 / 1.072 ** (k / 2); semi += 100 / 1.072 ** 3;
+  const us = 3 * pva(0.036, 6) + 100 / 1.036 ** 6, f12 = 1.075 ** 2 / 1.08 - 1, ytm = (5 + 3.5 / 4) / 98.25;
+
+  part('K8', 1, 'F3', 2, 'Hverjir eru innbyggðir 1 árs framvirkir vextir frá ári 1 til árs 2?',
+    [pct(f12), '7,75%', '7,50%', pct(1.075 ** 2 - 1)],
+    calc([['f<sub>1,2</sub>', '1,075² / 1,08 − 1', pct(f12)]]) + traps(['<b>7,75%</b> er einfalt meðaltal 1 og 2 ára krafna.', `<b>${pct(1.075 ** 2 - 1)}</b> er heildarávöxtun 2 ára bréfsins, ekki framvirkir vextir.`]));
+  part('K8', 2, 'F3', 2, 'Krafan lækkar með líftíma (8,0% → 7,2%). Hvað segir væntingakenningin um það?',
+    ['Markaðurinn væntir þess að skammtímavextir lækki', 'Fjárfestar krefjast lægra álags fyrir löng bréf', 'Löng bréf eru seljanlegri en stutt', 'Verðbólga verður hærri eftir þrjú ár en næsta árið'],
+    'Væntingakenningin: langir vextir endurspegla vænta skammtímavexti. Niðurhallandi ferill = væntingar um lægri vexti (oft fyrirboði samdráttar). Framvirku vextirnir (7,0%) eru undir 1 árs vöxtunum (8,0%).');
+  part('K8', 3, 'F3', 1, 'Hverjar eru verðbólguvæntingar markaðarins til næstu þriggja ára?',
+    ['4,20%', pct(1.072 / 1.03 - 1), '5,00%', '3,00%'],
+    calc([['π<sup>e</sup><sub>3</sub>', 'RIKB 3 ára − RIKS 3 ára', '7,2 − 3,0', '4,20%']]) + 'Sérvenja námskeiðsins: verðbólguvæntingar úr RIKB og RIKS með einföldum frádrætti.' +
+    traps([`<b>${pct(1.072 / 1.03 - 1)}</b> notar nákvæma Fisher; hún á við raunvexti láns, ekki RIKB − RIKS.`, '<b>5,00%</b> notar 1 árs kröfuna.']));
+  part('K8', 4, 'F3', 2, 'Hvert er gjaldþrotaálag (DRP) skuldabréfs Lóns?',
+    ['1,20%', '1,80%', '1,00%', '2,40%'],
+    calc([['DRP', 'krafa Lóns − krafa ríkisbréfs (3 ár) − LP', '9,0 − 7,2 − 0,6', '1,20%']]) +
+    traps(['<b>1,80%</b> gleymir seljanleikaálaginu (það er DRP + LP).', '<b>1,00%</b> ber saman við 1 árs ríkisbréfið; líftíminn verður að vera sá sami.']));
+  part('K8', 5, 'F5', 2, 'Hvert er verð RIKB 29?',
+    [fmt(P), '100,00', fmt(par), fmt(p8)],
+    calc([['P', '6 · [1 − 1,072<sup>−3</sup>] / 0,072 + 100 / 1,072³', `${fmt(6 * pva(0.072, 3))} + ${fmt(par)}`, fmt(P)]]) +
+    traps([`<b>${fmt(par)}</b> er aðeins núvirði nafnverðsins; vaxtagreiðslurnar vantar.`, `<b>${fmt(p8)}</b> núvirðir með 1 árs kröfunni (8%).`]));
+  part('K8', 6, 'F5', 1, 'Selst RIKB 29 yfir, á eða undir pari?',
+    ['Undir pari, því krafan (7,2%) er hærri en nafnvextirnir (6%)', 'Yfir pari, því krafan (7,2%) er hærri en nafnvextirnir (6%)', 'Á pari, því ríkisbréf eru áhættulaus', 'Undir pari, því ferillinn er niðurhallandi'],
+    'Krafa &gt; nafnvextir ⇒ P &lt; par; krafa = nafnvextir ⇒ P = par; krafa &lt; nafnvextir ⇒ P &gt; par.');
+  part('K8', 7, 'F5', 2, 'Hverjir eru áfallnir vextir af RIKB 29 þegar 90 dagar eru liðnir frá síðustu vaxtagreiðslu?',
+    ['1,50 kr.', fmt(6 * 90 / 365) + ' kr.', '4,50 kr.', '6,00 kr.'],
+    calc([['Áfallnir vextir', 'c · dagar frá gjalddaga / 360', '6 · 90 / 360', '1,50 kr.']]) +
+    traps([`<b>${fmt(6 * 90 / 365)} kr.</b> notar 365 daga ár.`, '<b>4,50 kr.</b> notar dagana sem eru eftir að næstu greiðslu (270).']));
+  part('K8', 8, 'F5', 2, 'Kaupandi RIKB 29 greiðir 98,36 kr. (dirty price) 90 dögum eftir síðustu vaxtagreiðslu. Hvert er hreina verðið (clean price)?',
+    ['96,86 kr.', '99,86 kr.', '98,36 kr.', '92,36 kr.'],
+    calc([['Clean', 'dirty − áfallnir vextir', '98,36 − 1,50', '96,86 kr.']]) + 'Skráða verðið er hreint verð; kaupandinn greiðir seljanda líka áfallnu vextina.' +
+    traps(['<b>99,86 kr.</b> leggur áfallnu vextina við í stað þess að draga þá frá.', '<b>92,36 kr.</b> dregur frá heila vaxtagreiðslu.']));
+  part('K8', 9, 'F5', 1, 'Hver er vaxtaávöxtun (current yield) RIKB 29?',
+    [pct(6 / P), '6,00%', '7,20%', '1,20%'],
+    calc([['CY', 'c / P', `6 / ${fmt(P)}`, pct(6 / P)]]) + 'Current yield tekur aðeins vaxtagreiðsluna; YTM (7,2%) tekur líka hækkunina upp í nafnverð.');
+  part('K8', 10, 'F5', 2, 'Nálgið ávöxtunarkröfu (YTM) skuldabréfs Bjargs.',
+    [pct(ytm), pct(5 / 96.5), '5,00%', pct((5 + 0.875) / 96.5)],
+    calc([['YTM', '[c + (Par − P)/n] / [(Par + P)/2]', '[5 + 3,50/4] / 98,25', pct(ytm)]]) +
+    traps([`<b>${pct(5 / 96.5)}</b> er vaxtaávöxtunin (current yield); hún sleppir hækkuninni upp í nafnverð.`, `<b>${pct((5 + 0.875) / 96.5)}</b> deilir með verðinu í stað meðaltals verðs og nafnverðs.`]));
+  part('K8', 11, 'F5', 3, 'Ef RIKB 29 greiddi 3 kr. á hálfs árs fresti í stað 6 kr. einu sinni á ári (sama krafa, 7,2%), hvert væri verðið samkvæmt íslensku leiðinni?',
+    [fmt(semi), fmt(us), fmt(P), fmt(semi + 1.5)],
+    calc([['P', '3/1,072<sup>0,5</sup> + 3/1,072<sup>1</sup> + … + 103/1,072<sup>3</sup>', fmt(semi)]]) +
+    `<p>Íslenska leiðin: hver greiðsla núvirt með árlegu kröfunni í brotnu veldi. Bandaríska leiðin (3,6% á hálfu ári, 6 tímabil) gæfi ${fmt(us)}.</p>` +
+    traps([`<b>${fmt(us)}</b> er bandaríska leiðin; hún á aðeins við ef beðið er um hana.`, `<b>${fmt(P)}</b> er verðið með einni greiðslu á ári.`]));
+  part('K8', 12, 'F5', 2, 'Á bandarískum markaði er krafa bréfs með greiðslum tvisvar á ári gefin upp sem 7,2%. Hverjir eru samsvarandi virkir ársvextir (EAY)?',
+    [pct(1.036 ** 2 - 1), '7,20%', pct(Math.exp(0.072) - 1), '3,60%'],
+    calc([['EAY', '(1 + 0,072/2)² − 1', pct(1.036 ** 2 - 1)]]) + 'Íslenska leiðin með EAY gefur sama verð og bandaríska leiðin með r.' +
+    traps([`<b>${pct(Math.exp(0.072) - 1)}</b> eru samfelldir vextir.`, '<b>3,60%</b> er krafan á hálfu ári.']));
+  part('K8', 13, 'F5', 1, 'Hvert er verð 3 ára núllvaxtabréfs (kúlubréfs) ríkisins með nafnverð 100?',
+    [fmt(par), fmt(100 / 1.08 ** 3), fmt(100 / (1 + 0.072 * 3)), fmt(P)],
+    calc([['P', 'Par / (1 + r)<sup>n</sup>', '100 / 1,072³', fmt(par)]]) +
+    traps([`<b>${fmt(100 / 1.08 ** 3)}</b> notar 1 árs kröfuna; 3 ára bréf er núvirt með 3 ára kröfunni.`, `<b>${fmt(100 / (1 + 0.072 * 3))}</b> notar flata vexti.`]));
 }
 
 

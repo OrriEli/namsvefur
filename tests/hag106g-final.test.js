@@ -48,7 +48,7 @@ describe('HAG106G: lokaprófið 9. des.', () => {
     expect(right('K3-2')).toBe('64,41 kr.');
   });
 
-  it('lykilsvör nýju hlutanna (8. des.): lán Söru, gírun Kára, WACC Sindra og beta Ísfoldar', () => {
+  it('lykilsvör nýju hlutanna (8. des.): lán Söru, gírun Kára, WACC Sindra, beta Ísfoldar og RIKB 29', () => {
     expect(right('K4-5')).toBe('450.927 kr.');        // 56 m.kr., 8,5%/12, 300 greiðslur
     expect(right('K4-9')).toBe('4,43%');              // 1,085 / 1,039 − 1
     expect(right('K5-3')).toBe('12,00%');             // (8,8 − 4,32) / 4 − 1
@@ -57,14 +57,16 @@ describe('HAG106G: lokaprófið 9. des.', () => {
     expect(right('K6-6')).toBe('23,07 m.kr.');        // 175 / 1,092⁴ − 100
     expect(right('K7-2')).toBe('10,20%');             // √(416 / 4)
     expect(right('K7-6')).toBe('1,31');               // 76 / 58
-    for (const it of c.items.filter(i => /^K[4-7]-/.test(i.id))) {
+    expect(right('K8-5')).toBe('96,86');              // 6 · PVIFA(7,2%; 3) + 100 / 1,072³
+    expect(right('K8-11')).toBe('97,14');             // íslenska leiðin, hálfsárs
+    for (const it of c.items.filter(i => /^K[4-8]-/.test(i.id))) {
       expect(new Set(it.o).size, it.id).toBe(it.o.length);
       expect(it.o.length, it.id).toBeGreaterThanOrEqual(4);
     }
   });
 
-  it('sjö hlutar með 12–14 spurningum; hver spurning vísar í sinn hluta', () => {
-    expect(Object.keys(c.cases)).toEqual(['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7']);
+  it('átta hlutar með 12–14 spurningum; hver spurning vísar í sinn hluta', () => {
+    expect(Object.keys(c.cases)).toEqual(['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8']);
     for (const k of Object.keys(c.cases)) {
       const n = c.items.filter(i => i.case === k).length;
       expect(n).toBeGreaterThanOrEqual(12); expect(n).toBeLessThanOrEqual(14);
@@ -87,7 +89,7 @@ describe('HAG106G: lokaprófið 9. des.', () => {
 
   it('hlutinn sem minnst hefur sést kemur fyrst', () => {
     const S = fresh();
-    for (const it of c.items.filter(i => i.case === 'K1' || i.case === 'K2')) S.items[`hag106g:${it.id}`] = { n: 1, c: 1, streak: 1 };
+    for (const it of c.items.filter(i => i.case && i.case !== 'K3')) S.items[`hag106g:${it.id}`] = { n: 1, c: 1, streak: 1 };
     for (let i = 0; i < 5; i++) expect(buildExam(c, 'lok', S, { rnd: seeded, now: 0 }).items[0].case).toBe('K3');
   });
 

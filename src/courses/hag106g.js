@@ -3588,6 +3588,240 @@ export const meta = {
       "a": 0,
       "e": "<div class=\"f\"><table class=\"cl\"><tr><td>β<sub>p</sub></td><td class=\"eq\">=</td><td>0,7 · 1,31 + 0,3 · 0,1</td><td class=\"eq\">=</td><td>0,95</td></tr></table></div>Beta safns er vegið meðaltal.<ul class=\"traps\"><li><b>0,92</b> gleymir betu sjóðsins.</li></ul>",
       "case": "K7"
+    },
+    {
+      "id": "K8-1",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 1",
+      "q": "Hverjir eru innbyggðir 1 árs framvirkir vextir frá ári 1 til árs 2?",
+      "type": "mc",
+      "o": [
+        "7,00%",
+        "7,75%",
+        "7,50%",
+        "15,56%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>f<sub>1,2</sub></td><td class=\"eq\">=</td><td>1,075² / 1,08 − 1</td><td class=\"eq\">=</td><td>7,00%</td></tr></table></div><ul class=\"traps\"><li><b>7,75%</b> er einfalt meðaltal 1 og 2 ára krafna.</li><li><b>15,56%</b> er heildarávöxtun 2 ára bréfsins, ekki framvirkir vextir.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-2",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 2",
+      "q": "Krafan lækkar með líftíma (8,0% → 7,2%). Hvað segir væntingakenningin um það?",
+      "type": "mc",
+      "o": [
+        "Markaðurinn væntir þess að skammtímavextir lækki",
+        "Fjárfestar krefjast lægra álags fyrir löng bréf",
+        "Löng bréf eru seljanlegri en stutt",
+        "Verðbólga verður hærri eftir þrjú ár en næsta árið"
+      ],
+      "a": 0,
+      "e": "Væntingakenningin: langir vextir endurspegla vænta skammtímavexti. Niðurhallandi ferill = væntingar um lægri vexti (oft fyrirboði samdráttar). Framvirku vextirnir (7,0%) eru undir 1 árs vöxtunum (8,0%).",
+      "case": "K8"
+    },
+    {
+      "id": "K8-3",
+      "topic": "F3",
+      "level": 1,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 3",
+      "q": "Hverjar eru verðbólguvæntingar markaðarins til næstu þriggja ára?",
+      "type": "mc",
+      "o": [
+        "4,20%",
+        "4,08%",
+        "5,00%",
+        "3,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>π<sup>e</sup><sub>3</sub></td><td class=\"eq\">=</td><td>RIKB 3 ára − RIKS 3 ára</td><td class=\"eq\">=</td><td>7,2 − 3,0</td><td class=\"eq\">=</td><td>4,20%</td></tr></table></div>Sérvenja námskeiðsins: verðbólguvæntingar úr RIKB og RIKS með einföldum frádrætti.<ul class=\"traps\"><li><b>4,08%</b> notar nákvæma Fisher; hún á við raunvexti láns, ekki RIKB − RIKS.</li><li><b>5,00%</b> notar 1 árs kröfuna.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-4",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 4",
+      "q": "Hvert er gjaldþrotaálag (DRP) skuldabréfs Lóns?",
+      "type": "mc",
+      "o": [
+        "1,20%",
+        "1,80%",
+        "1,00%",
+        "2,40%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>DRP</td><td class=\"eq\">=</td><td>krafa Lóns − krafa ríkisbréfs (3 ár) − LP</td><td class=\"eq\">=</td><td>9,0 − 7,2 − 0,6</td><td class=\"eq\">=</td><td>1,20%</td></tr></table></div><ul class=\"traps\"><li><b>1,80%</b> gleymir seljanleikaálaginu (það er DRP + LP).</li><li><b>1,00%</b> ber saman við 1 árs ríkisbréfið; líftíminn verður að vera sá sami.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-5",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 5",
+      "q": "Hvert er verð RIKB 29?",
+      "type": "mc",
+      "o": [
+        "96,86",
+        "100,00",
+        "81,17",
+        "94,85"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>6 · [1 − 1,072<sup>−3</sup>] / 0,072 + 100 / 1,072³</td><td class=\"eq\">=</td><td>15,69 + 81,17</td><td class=\"eq\">=</td><td>96,86</td></tr></table></div><ul class=\"traps\"><li><b>81,17</b> er aðeins núvirði nafnverðsins; vaxtagreiðslurnar vantar.</li><li><b>94,85</b> núvirðir með 1 árs kröfunni (8%).</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-6",
+      "topic": "F5",
+      "level": 1,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 6",
+      "q": "Selst RIKB 29 yfir, á eða undir pari?",
+      "type": "mc",
+      "o": [
+        "Undir pari, því krafan (7,2%) er hærri en nafnvextirnir (6%)",
+        "Yfir pari, því krafan (7,2%) er hærri en nafnvextirnir (6%)",
+        "Á pari, því ríkisbréf eru áhættulaus",
+        "Undir pari, því ferillinn er niðurhallandi"
+      ],
+      "a": 0,
+      "e": "Krafa &gt; nafnvextir ⇒ P &lt; par; krafa = nafnvextir ⇒ P = par; krafa &lt; nafnvextir ⇒ P &gt; par.",
+      "case": "K8"
+    },
+    {
+      "id": "K8-7",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 7",
+      "q": "Hverjir eru áfallnir vextir af RIKB 29 þegar 90 dagar eru liðnir frá síðustu vaxtagreiðslu?",
+      "type": "mc",
+      "o": [
+        "1,50 kr.",
+        "1,48 kr.",
+        "4,50 kr.",
+        "6,00 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Áfallnir vextir</td><td class=\"eq\">=</td><td>c · dagar frá gjalddaga / 360</td><td class=\"eq\">=</td><td>6 · 90 / 360</td><td class=\"eq\">=</td><td>1,50 kr.</td></tr></table></div><ul class=\"traps\"><li><b>1,48 kr.</b> notar 365 daga ár.</li><li><b>4,50 kr.</b> notar dagana sem eru eftir að næstu greiðslu (270).</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-8",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 8",
+      "q": "Kaupandi RIKB 29 greiðir 98,36 kr. (dirty price) 90 dögum eftir síðustu vaxtagreiðslu. Hvert er hreina verðið (clean price)?",
+      "type": "mc",
+      "o": [
+        "96,86 kr.",
+        "99,86 kr.",
+        "98,36 kr.",
+        "92,36 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Clean</td><td class=\"eq\">=</td><td>dirty − áfallnir vextir</td><td class=\"eq\">=</td><td>98,36 − 1,50</td><td class=\"eq\">=</td><td>96,86 kr.</td></tr></table></div>Skráða verðið er hreint verð; kaupandinn greiðir seljanda líka áfallnu vextina.<ul class=\"traps\"><li><b>99,86 kr.</b> leggur áfallnu vextina við í stað þess að draga þá frá.</li><li><b>92,36 kr.</b> dregur frá heila vaxtagreiðslu.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-9",
+      "topic": "F5",
+      "level": 1,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 9",
+      "q": "Hver er vaxtaávöxtun (current yield) RIKB 29?",
+      "type": "mc",
+      "o": [
+        "6,19%",
+        "6,00%",
+        "7,20%",
+        "1,20%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>CY</td><td class=\"eq\">=</td><td>c / P</td><td class=\"eq\">=</td><td>6 / 96,86</td><td class=\"eq\">=</td><td>6,19%</td></tr></table></div>Current yield tekur aðeins vaxtagreiðsluna; YTM (7,2%) tekur líka hækkunina upp í nafnverð.",
+      "case": "K8"
+    },
+    {
+      "id": "K8-10",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 10",
+      "q": "Nálgið ávöxtunarkröfu (YTM) skuldabréfs Bjargs.",
+      "type": "mc",
+      "o": [
+        "5,98%",
+        "5,18%",
+        "5,00%",
+        "6,09%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>YTM</td><td class=\"eq\">=</td><td>[c + (Par − P)/n] / [(Par + P)/2]</td><td class=\"eq\">=</td><td>[5 + 3,50/4] / 98,25</td><td class=\"eq\">=</td><td>5,98%</td></tr></table></div><ul class=\"traps\"><li><b>5,18%</b> er vaxtaávöxtunin (current yield); hún sleppir hækkuninni upp í nafnverð.</li><li><b>6,09%</b> deilir með verðinu í stað meðaltals verðs og nafnverðs.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-11",
+      "topic": "F5",
+      "level": 3,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 11",
+      "q": "Ef RIKB 29 greiddi 3 kr. á hálfs árs fresti í stað 6 kr. einu sinni á ári (sama krafa, 7,2%), hvert væri verðið samkvæmt íslensku leiðinni?",
+      "type": "mc",
+      "o": [
+        "97,14",
+        "96,81",
+        "96,86",
+        "98,64"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>3/1,072<sup>0,5</sup> + 3/1,072<sup>1</sup> + … + 103/1,072<sup>3</sup></td><td class=\"eq\">=</td><td>97,14</td></tr></table></div><p>Íslenska leiðin: hver greiðsla núvirt með árlegu kröfunni í brotnu veldi. Bandaríska leiðin (3,6% á hálfu ári, 6 tímabil) gæfi 96,81.</p><ul class=\"traps\"><li><b>96,81</b> er bandaríska leiðin; hún á aðeins við ef beðið er um hana.</li><li><b>96,86</b> er verðið með einni greiðslu á ári.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-12",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 12",
+      "q": "Á bandarískum markaði er krafa bréfs með greiðslum tvisvar á ári gefin upp sem 7,2%. Hverjir eru samsvarandi virkir ársvextir (EAY)?",
+      "type": "mc",
+      "o": [
+        "7,33%",
+        "7,20%",
+        "7,47%",
+        "3,60%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EAY</td><td class=\"eq\">=</td><td>(1 + 0,072/2)² − 1</td><td class=\"eq\">=</td><td>7,33%</td></tr></table></div>Íslenska leiðin með EAY gefur sama verð og bandaríska leiðin með r.<ul class=\"traps\"><li><b>7,47%</b> eru samfelldir vextir.</li><li><b>3,60%</b> er krafan á hálfu ári.</li></ul>",
+      "case": "K8"
+    },
+    {
+      "id": "K8-13",
+      "topic": "F5",
+      "level": 1,
+      "source": "new",
+      "src": "Ríkisbréfamarkaðurinn í desember, spurning 13",
+      "q": "Hvert er verð 3 ára núllvaxtabréfs (kúlubréfs) ríkisins með nafnverð 100?",
+      "type": "mc",
+      "o": [
+        "81,17",
+        "79,38",
+        "82,24",
+        "96,86"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P</td><td class=\"eq\">=</td><td>Par / (1 + r)<sup>n</sup></td><td class=\"eq\">=</td><td>100 / 1,072³</td><td class=\"eq\">=</td><td>81,17</td></tr></table></div><ul class=\"traps\"><li><b>79,38</b> notar 1 árs kröfuna; 3 ára bréf er núvirt með 3 ára kröfunni.</li><li><b>82,24</b> notar flata vexti.</li></ul>",
+      "case": "K8"
     }
   ],
   "cases": {
@@ -3618,6 +3852,10 @@ export const meta = {
     "K7": {
       "title": "Ísfold hf. og markaðurinn",
       "html": "<p>Árleg ávöxtun hlutabréfa Ísfoldar hf. og markaðsvísitölunnar síðustu fimm ár:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><th>Ísfold</th><td class=\"mono\">14%</td><td class=\"mono\">−6%</td><td class=\"mono\">20%</td><td class=\"mono\">2%</td><td class=\"mono\">10%</td></tr><tr><th>Markaðurinn</th><td class=\"mono\">10%</td><td class=\"mono\">−6%</td><td class=\"mono\">14%</td><td class=\"mono\">4%</td><td class=\"mono\">8%</td></tr></tbody></table></div>\n<p>Áhættulausir vextir eru 4% og spáð er að markaðurinn skili 9% næsta ár. Greiningaraðili spáir 12% ávöxtun Ísfoldar næsta ár.</p>\n<p>Skuldabréfasjóður hefur vænta ávöxtun 5%, staðalfrávik 3% og beta 0,1. Fylgni sjóðsins við Ísfold er −0,2.</p>"
+    },
+    "K8": {
+      "title": "Ríkisbréfamarkaðurinn í desember",
+      "html": "<p>Ávöxtunarkrafa ríkisbréfa í dag (árlegir vaxtavextir):</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Líftími</th><th>Óverðtryggt (RIKB)</th><th>Verðtryggt (RIKS)</th></tr></thead><tbody><tr><th>1 ár</th><td class=\"mono\">8,0%</td><td class=\"mono\">–</td></tr><tr><th>2 ár</th><td class=\"mono\">7,5%</td><td class=\"mono\">–</td></tr><tr><th>3 ár</th><td class=\"mono\">7,2%</td><td class=\"mono\">3,0%</td></tr></tbody></table></div>\n<p><b>RIKB 29</b>: nafnverð 100, 6% nafnvextir greiddir einu sinni á ári, þrjú ár eftir og næsta vaxtagreiðsla eftir nákvæmlega eitt ár. Ávöxtunarkrafa þess er 7,2%.</p>\n<p><b>Lón hf.</b> hefur gefið út óverðtryggt fyrirtækjabréf til þriggja ára með 9,0% ávöxtunarkröfu; seljanleikaálag þess er 0,6%.</p>\n<p><b>Bjarg hf.</b>: skuldabréf með nafnverð 100, 5% árlegum nafnvöxtum og fjögur ár eftir kostar 96,50 kr.</p>\n<p>Nema annað sé tekið fram gilda sérvenjur námskeiðsins: árlegir vaxtavextir, íslenska leiðin og 360 daga ár.</p>"
     }
   },
   "rewrite": {

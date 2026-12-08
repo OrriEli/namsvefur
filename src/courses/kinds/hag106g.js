@@ -23,12 +23,12 @@ export default {
       F2-2-7 F2-3-C1 F2-3-C2 F2-3-C3 L20-2 L20-3 L20-5 L20-39`),
 
     // F3 · Vextir
-    g('f3-prem', 'F3', 'Vaxtajafnan: r = RR + IP + DRP + MRP + LP', 'F3-DB2-3a F3-DB2-3b F3-G-DRP L20-7 L20-8 L20-9a L20-9b M26-9 K2-4 L20-4 F3-C4 g-prem'),
+    g('f3-prem', 'F3', 'Vaxtajafnan: r = RR + IP + DRP + MRP + LP', 'F3-DB2-3a F3-DB2-3b F3-G-DRP L20-7 L20-8 L20-9a L20-9b M26-9 K2-4 L20-4 F3-C4 g-prem K8-4'),
     g('f3-fisher', 'F3', 'Fisher, verðtrygging og verðbólguvæntingar', `F3-DB2-1a F3-DB2-1b F3-DB2-2a F3-DB2-2b F3-DB2-4a F3-DB2-4b
-      F3-G-olafur F3-R13 F3-MID-E F3-G-inf F3-G-ill L20-19 L20-22 M26-1 M26-5 M26-25 K2-1 K2-10 F3-C1 g-fisher K4-9 K4-10 K4-11 K4-12`),
+      F3-G-olafur F3-R13 F3-MID-E F3-G-inf F3-G-ill L20-19 L20-22 M26-1 M26-5 M26-25 K2-1 K2-10 F3-C1 g-fisher K4-9 K4-10 K4-11 K4-12 K8-3`),
     g('f3-loan', 'F3', 'Vaxtakostnaður lána og innlána (360 dagar)', 'F3-DB2-5a F3-DB2-5bc F3-DB2-6a F3-DB2-6b F3-DB2-7 F3-DB2-8 F3-G-30y g-flat'),
     g('f3-curve', 'F3', 'Vaxtaróf: kenningar og framvirkir vextir', `F3-G-inv F3-G-liq F3-G-QE F3-MID-B L20-36 M26-7 M26-22 M26-23
-      M26-24 K2-2 K2-3 K2-12 F3-C2 g-curve`),
+      M26-24 K2-2 K2-3 K2-12 F3-C2 g-curve K8-1 K8-2`),
     g('f3-bank', 'F3', 'Eiginfjárhlutföll banka (3.8)', 'F3-38-tier1 F3-38-recap F3-C3 g-bank'),
 
     // F4 · Tímavirði peninga
@@ -42,9 +42,9 @@ export default {
 
     // F5 · Skuldabréf og hlutabréf
     g('f5-bond', 'F5', 'Verð skuldabréfa (íslenska og bandaríska leiðin)', `F5-DB4-1a F5-DB4-1b F5-DB4-1c F5-DB4-1d F5-DB4-2a
-      F5-DB4-2b F5-DB4-2c K2-5 K2-6 K2-7 K2-8 L20-18a L20-18b M26-17 M26-27 F5-C3 g-bond g-eay`),
+      F5-DB4-2b F5-DB4-2c K2-5 K2-6 K2-7 K2-8 L20-18a L20-18b M26-17 M26-27 F5-C3 g-bond g-eay K8-5 K8-10 K8-11 K8-12 K8-13`),
     g('f5-brisk', 'F5', 'Skuldabréf: milli gjalddaga, vaxtaáhætta og hugtök', `F5-DB4-3c F5-DB4-3 F5-DB4-4d F5-DB4-4 F5-MID-C
-      F5-MID-F M26-6 M26-21 K2-9 K2-11 F5-G-call F5-G-ig F5-G-idx L20-17 L20-43 M26-2 M26-3 M26-13 F5-C1 F5-C4`),
+      F5-MID-F M26-6 M26-21 K2-9 K2-11 F5-G-call F5-G-ig F5-G-idx L20-17 L20-43 M26-2 M26-3 M26-13 F5-C1 F5-C4 K8-6 K8-7 K8-8 K8-9`),
     g('f5-ddm', 'F5', 'Arðgreiðslulíkön (Gordon og tveggja þrepa)', `F5-DB4-7a F5-DB4-7b F5-DB4-7d F5-DB4-7e F5-DB4-8c F5-DB4-8
       F5-G-gordon F5-G-fixed F5-G-2stage F5-MID-G M26-11 M26-14 M26-19 L20-21 K3-2 K3-3 K3-7 F5-C2 g-ddm`),
     g('f5-ret', 'F5', 'Ávöxtun hlutabréfa og kennitölur', `F5-DB4-5ab F5-DB4-5c F5-DB4-5de F5-DB4-6ab F5-DB4-6c F5-DB4-6d
