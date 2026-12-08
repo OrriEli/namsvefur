@@ -5,12 +5,13 @@ import { byId } from './helpers.js';
 import { entriesOf } from '../src/engine/practice.js';
 import { recordAnswer } from '../src/engine/review.js';
 import { tierOf } from '../src/engine/importance.js';
-import { readiness, known, STALE, PRIOR } from '../src/engine/readiness.js';
+import { readiness, known, STALE, priorFor, FULL } from '../src/engine/readiness.js';
 import { DAY } from '../src/engine/today.js';
 
 const NOW = Date.UTC(2026, 10, 27, 12);
 const fresh = () => ({ items: {}, exams: {}, hist: [], sessions: [], settings: {} });
 const core = (c, t) => entriesOf(c).filter(e => e.topic === t && e.kind === 'item' && e.type !== 'card' && tierOf(c, e) === 'kjarni');
+const allRight = (S, c) => entriesOf(c).filter(e => e.type !== 'card').forEach(e => recordAnswer(S, e.gid, 1, { now: NOW }));
 const answer = (S, c, t, ok, n, at = NOW) => core(c, t).slice(0, n).forEach((e, i) => recordAnswer(S, e.gid, i < ok ? 1 : 0, { now: at }));
 
 describe('mat á prófinu', () => {
@@ -58,16 +59,25 @@ describe('mat á prófinu', () => {
     for (let i = 0; i < 5; i++) recordAnswer(S, e.gid, 0.5, { now: NOW, pts: e.points / 2, max: e.points });
     const x = readiness(c, S, { now: NOW }).topics.find(y => y.t === 'L09b');
     expect([x.n, x.items]).toEqual([5, 1]);
-    expect(x.acc).toBeCloseTo((0.5 + 1) / (1 + 2));   // eitt dæmi, meðalstig 50%
+    expect(x.acc).toBeCloseTo(0.5);   // eitt dæmi, meðalstig 50%
   });
 
-  it('mest að vinna: mikið vægi og lágt hlutfall; flokkur sem er kominn yfir markið dettur út', () => {
+  it('mest að vinna: mikið vægi og lágt hlutfall; flokkur á 100% dettur út', () => {
     const c = byId.hag108g, S = fresh();
-    for (const t of c.topics) answer(S, c, t.id, 9, 10);   // allt um 90%
+    allRight(S, c);
     for (const e of core(c, 'L09b').slice(0, 10)) recordAnswer(S, e.gid, 0, { now: NOW });   // 15% af prófinu, nú veikt
     const r = readiness(c, S, { now: NOW });
-    expect(r.next[0]).toBe('L09b');
-    expect(r.topics.filter(x => x.acc > 0.85).every(x => !r.next.includes(x.t))).toBe(true);
+    expect(r.next).toEqual(['L09b']);
+  });
+
+  it('100% næst: öll séð dæmi rétt og nógu mörg í hverjum flokki; bilið helst opið', () => {
+    const c = byId.hag107g, S = fresh();
+    allRight(S, c);
+    const r = readiness(c, S, { now: NOW });
+    expect(r.est).toBeCloseTo(1);
+    expect(r.lo).toBeLessThan(0.99);
+    expect(r.next).toEqual([]);
+    expect([priorFor(0), priorFor(FULL), priorFor(FULL / 2), priorFor(3, 3)]).toEqual([2, 0, 1, 0]);
   });
 
   it('staðan núna: dæmi sem var rangt en er nú rétt telst kunnað, gömlu villurnar gleymast', () => {
@@ -79,7 +89,7 @@ describe('mat á prófinu', () => {
       recordAnswer(alltaf, e.gid, 1, { now: NOW });
     }
     expect(acc(lagt)).toBeCloseTo(acc(alltaf));
-    expect(acc(lagt)).toBeCloseTo((6 + PRIOR / 2) / (6 + PRIOR));
+    expect(acc(lagt)).toBeCloseTo((6 + priorFor(6) / 2) / (6 + priorFor(6)));
   });
 
   it('kunnátta í dæmi: síðasta svarið ræður; rétt gisk telst hálft', () => {

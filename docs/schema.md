@@ -784,10 +784,12 @@ Breyttir rafalar:
     - Síðasta svar rétt (`streak > 0`) gefur 1, sama hvað kom á undan. Rétt svar merkt „Gisk“ gefur 0,5.
     - Síðasta svar rangt gefur 0. Skrifleg dæmi gefa meðalstigin `p / m`, því síðasta hlutaeinkunnin er ekki geymd.
   - Dæmi sem hefur ekki verið svarað í 14 daga vegur hálft.
-  - Dempað: `(Σ kunnátta + 1) / (Σ vægi + 2)`.
+  - Dempað: `(Σ kunnátta + P/2) / (Σ vægi + P)`. Frá 8. des. hverfur forgjöfin með svörunum:
+    `P = 2 · (1 − Σ vægi / min(8, dæmi í flokknum))`, minnst 0 (`priorFor`). Því nær matið 100% þegar öll séð dæmi
+    eru rétt og minnst 8 (eða öll) í hverjum flokki. Bilið notar áfram fulla dempun (`+1 / +2`), svo það lokast ekki.
 - **Matið:** `est = Σ hlutdeild × acc`, með ~95% bili.
   - `untouched` er hlutdeild prófsins í flokkum án svara.
-  - `next` eru tveir flokkar með hæst `hlutdeild × (0,85 − acc)`.
+  - `next` eru tveir flokkar með hæst `hlutdeild × (1 − acc)` (markið var 0,85 fram til 8. des.); flokkur á 100% dettur út.
 - **Hvar það sést:**
   - spjald á yfirliti fags;
   - „~X% tilbúinn“ í lista faga.

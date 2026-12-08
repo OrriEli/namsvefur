@@ -5,16 +5,23 @@
 //   – dæmi „eins og á prófi“ (engine/importance.js; gömul prófdæmi meðtalin). Hafi flokkurinn færri en
 //     MIN_CORE séð dæmi þar bætast hin dæmin í flokknum við, svo matið byggi ekki á einu eða tveimur dæmum.
 //   – hvert dæmi vegur jafnt; dæmi sem ekki hefur verið svarað í STALE dögum vegur hálft (gæti hafa gleymst);
-//   – dempað með PRIOR hlutlausum dæmum á 50%: acc = (Σ kunnátta + PRIOR/2) / (Σ vægi + PRIOR).
-// Matið er est = Σ hlutdeild × acc með ~95% bili; óæfðir flokkar (engin svör) eru taldir sérstaklega (`untouched`).
-// „Mest að vinna“: hlutdeild × (TARGET − acc), tveir hæstu flokkarnir.
+//   – dempað með hlutlausum dæmum á 50% sem hverfa eftir því sem svörunum fjölgar (priorFor, breytt 8. des.):
+//     acc = (Σ kunnátta + P/2) / (Σ vægi + P), P = PRIOR · (1 − Σ vægi / min(FULL, dæmi í flokknum)), minnst 0.
+//     Með FULL svöruð dæmi í flokki (eða öll, ef þau eru færri) gildir hlutfallið eitt, svo 100% næst þegar öll séð
+//     dæmi eru rétt (áður var þakið um 94%).
+// Matið er est = Σ hlutdeild × acc með ~95% bili; bilið notar alltaf fulla dempun, svo það lokist ekki við 100%.
+// Óæfðir flokkar (engin svör) eru taldir sérstaklega (`untouched`).
+// „Mest að vinna“: hlutdeild × (TARGET − acc), tveir hæstu flokkarnir; flokkur á 100% dettur út.
 
 import { entriesOf } from './practice.js';
 import { examShares, tierOf, hasImportance } from './importance.js';
 import { examFor, DAY } from './today.js';
 import { EXAMS } from '../config.js';
 
-export const PRIOR = 2, MIN_CORE = 5, STALE = 14, TARGET = 0.85;
+export const PRIOR = 2, FULL = 8, MIN_CORE = 5, STALE = 14, TARGET = 1;
+
+/** Hlutlaus dæmi (á 50%) sem dempa flokk með `den` vegin svör af `n` dæmum: PRIOR án svara, 0 frá min(FULL, n). */
+export const priorFor = (den, n = FULL) => PRIOR * Math.max(0, 1 - den / Math.max(1, Math.min(FULL, n)));
 
 /**
  * Kunnátta í einu dæmi núna, 0–1. Síðasta svarið ræður (streak > 0: það var rétt), svo dæmi sem er lært telst
@@ -45,14 +52,15 @@ export function readiness(course, state, { now = Date.now(), exams = EXAMS } = {
         const w = p.last && now - p.last > STALE * DAY ? 0.5 : 1;
         num += w * known(p); den += w; n += p.n; seen++;
       }
-      return { num, den, n, seen };
+      return { num, den, n, seen, size: list.length };
     };
     let s = sum(core);
     if (imp && s.seen < MIN_CORE) s = sum(all);
-    const acc = (s.num + PRIOR / 2) / (s.den + PRIOR);
+    const P = priorFor(s.den, s.size), acc = (s.num + P / 2) / (s.den + P);
+    const damp = (s.num + PRIOR / 2) / (s.den + PRIOR);   // fyrir bilið eingöngu
     const share = sh[t.id] || 0;
     est += share * acc;
-    varSum += share * share * acc * (1 - acc) / (s.den + PRIOR);
+    varSum += share * share * damp * (1 - damp) / (s.den + PRIOR);
     if (!s.n) untouched += share;
     answers += s.n; items += s.seen;
     const seenC = core.filter(e => state.items[e.gid]).length;
