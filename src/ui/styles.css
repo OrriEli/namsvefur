@@ -499,3 +499,6 @@ a.action.drill{display:block;text-decoration:none}
 .dmiss .btn{margin-left:6px}
 /* Töflur eftir tegundum (yfirlit, niðurstaða prófs): á mjóum skjá hverfur stikan en hlutfallið stendur */
 @media (max-width:520px){.kbt td,.kbt th{padding-left:5px;padding-right:5px}.kbt td.kbar{width:auto!important}.kbt .kbar .bar{display:none}.kbt .kbar .mono{width:auto!important}}
+/* Nýja formúlublaðið í HAG106G (courses/sheets/hag106g-v2.js): aðeins stærra letur og hver kafli í sínum dálki */
+.a4v2 .a4in{font-size:1.47cqw}
+.a4v2 .a4b.cb{break-before:column}

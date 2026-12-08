@@ -1025,3 +1025,17 @@ hverfur stikan úr töflunni. Prófun: `tests/examkinds.test.js`.
 villubankinn, reikningapróf, leiðirnar) og prófdagurinn (upphitun og prófið kl. 13:30). Flipinn Áætlun birtist því í
 HAG106G og næsti óhakaði liður sést á Í dag. Nýtt svið í `go`: `to`, slóð innan fagsins (`views/plan.js`, `normGo` í
 `scripts/extract-legacy.js`), t.d. `{ to: 'leidir?d=1' }`. Hökin vistast eins og í öðrum áætlunum (`settings.plan`).
+
+## Nýja formúlublaðið í HAG106G (8. des. 2026)
+`src/courses/sheets/hag106g-v2.js` (`A4V2`, tengt sem `course.sheet.a4.alt` í `courses/index.js`): eitt A4-blað, tvær hliðir,
+á sama HTML-sniði og blað Orra (`engine/a4sheet.js`). Formúlurnar eru TeX, teiknaðar með KaTeX þegar skráin er lesin.
+- **Efni:** allt af upprunalega blaðinu auk þess sem dæmin þurfa en vantaði: meðalverðbólga, jafnar afborganir, raunvirði,
+  innbyggður vöxtur í Gordon, \(P_t = P_0(1+g)^t\), ávöxtun yfir mörg ár, verðbreyting skuldabréfs, D/E úr vægi, ERP,
+  hámarkstap varins söluréttar, skurðpunktur, ΔEF í LTV. Nýir kaflar: „Hvaða leið?“ (orðið í spurningunni → leiðin),
+  „Á prófinu“, „Sjálfspróf“ og „Casio og tákn“. Hver kafli prófsins (F3, F4, F5 …) í sínum dálki (`.cb`); letrið um 10% stærra (`.a4v2`).
+- **Blaðið:** valið „Útgáfa: Þitt blað · Nýja blaðið“ á A4-flipanum (nýja sjálfgefið; `?a4=nytt` / `?a4=mitt`). Nýja blaðinu er
+  ekki breytt; „Sækja PDF“ sækir `formulublad106-nytt.pdf` (prentað úr vefnum með Chrome, 2 síður).
+- **Spjaldið:** flipinn „Nýja blaðið“ (myndir `aids/hag106g-nytt-1/2.png`, 216 dpi, 64 litir) með `SPOTS_V2`, fundnum út frá
+  strikunum undir fyrirsögnunum á myndunum. „Sjá á blaðinu“ notar blaðið sem síðast var valið (`preferPages`, `ptab`).
+- Ekkert vistast nýtt; `namsvefur-v1` óbreytt. Prófun: `tests/sheet-v2.test.js`.
+- Ef blaðinu er breytt: prenta aftur (`?a4=nytt`, Chrome --print-to-pdf), teikna myndirnar og mæla kaflana upp á nýtt.

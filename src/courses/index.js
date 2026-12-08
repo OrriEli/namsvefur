@@ -10,6 +10,7 @@ import { AIDS } from './aids/index.js';
 import { applyFigures } from './figures/index.js';
 import { FOCUS } from './focus/index.js';
 import { KINDS } from './kinds/index.js';
+import { A4ALT } from './sheets/index.js';
 
 /** @type {import('../schema.js').Course[]} */
 export const COURSES = [hag101g, hag108g, hag107g, hag103g, hag106g];
@@ -24,5 +25,7 @@ for (const c of COURSES) applyFigures(c);
 for (const c of COURSES) if (FOCUS[c.id]) c.focus = FOCUS[c.id];
 // tegundir dæma innan flokka og reikni/skilnings (src/courses/kinds/, engine/kinds.js)
 for (const c of COURSES) if (KINDS[c.id]) c.kinds = KINDS[c.id];
+// nýja A4-formúlublaðið (src/courses/sheets/, 8. des. 2026): önnur útgáfa við hlið blaðs Orra
+for (const c of COURSES) if (A4ALT[c.id] && c.sheet && c.sheet.a4) c.sheet.a4.alt = A4ALT[c.id];
 
 export const courseById = id => COURSES.find(c => c.id === id) || null;

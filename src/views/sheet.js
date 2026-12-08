@@ -2,6 +2,8 @@
 // sem Orri getur breytt í sitt eigið (engine/a4sheet.js): fela kafla og línur, færa kafla á milli hliða og bæta
 // við eigin línum. Valið vistast í settings.sheet[fag]; viðvörun birtist ef hlið rúmar ekki allt.
 // Tenglar í Blaði HAG101G (data-toc, data-sgo, data-sq, data-exam) opna kafla, æfingu, hraðæfingu eða próf.
+// ?k=<kafli> skrunar að kafla. Fag með annarri útgáfu blaðsins (`sheet.a4.alt`, HAG106G: nýja blaðið 8. des.) fær
+// valið „Þitt blað · Nýja blaðið“; nýja blaðinu er ekki breytt. ?a4=nytt (eða ?a4=mitt) opnar A4-flipann í þeirri útgáfu.
 // ?k=<kafli> skrunar að kafla. Í fagi með sjálfsmati (HAG101G) fær hver kafli sem tilheyrir flokki reit fyrir
 // mat 0–10 í fyrirsögninni; það vistast strax (engine/self.js).
 
@@ -9,25 +11,34 @@ import { hasSelf, selfOf, setSelf, selfCls } from '../engine/self.js';
 import { buildA4, isCustom, sheetChoice } from '../engine/a4sheet.js';
 import { topicStats } from '../engine/practice.js';
 import { esc } from '../ui/dom.js';
+import { preferPages } from './aids.js';
 
 const tabs = new Map();   // valinn flipi (listi eða A4) hvers fags
 const edits = new Set();  // fög þar sem A4-blaðið er í breytingaham
+const vers = new Map();   // útgáfa A4-blaðsins sem er sýnd: 'mine' (blað Orra) eða 'alt' (nýja blaðið)
+const EMPTY = { hide: [], side: {}, notes: [], ts: 0 };
 
 function colorSelf(lab, v) { lab.classList.remove('lo', 'mid', 'hi'); const k = selfCls(v); if (k) lab.classList.add(k); }
 
 export function render({ el, course: c, query, go, store }) {
   const sh = c.sheet;
+  const qa = query && query.get('a4');
+  if (sh.a4 && qa) { tabs.set(c.id, 'a4'); if (sh.a4.alt) vers.set(c.id, qa === 'mitt' ? 'mine' : 'alt'); }
   const tab = sh.a4 ? tabs.get(c.id) || 'list' : 'list';
-  const editing = edits.has(c.id);
-  const mine = sh.a4 ? sheetChoice(store.state, c.id) : null;
-  const seg = sh.a4 ? `<div class="row" style="justify-content:space-between;gap:10px"><div class="seg" role="tablist">${[['list', 'Yfirlit'], ['a4', 'A4 formúlublað']].map(([k, v]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${v}</button>`).join('')}</div>${tab === 'a4' ? `<span class="row" style="gap:8px"><button class="btn small" data-act="a4edit" aria-pressed="${editing}">${editing ? 'Lokið' : 'Breyta blaðinu'}</button><button class="btn small" data-act="print">Prenta / vista PDF</button></span>` : ''}</div>` : '';
+  const alt = sh.a4 && sh.a4.alt && (vers.get(c.id) || 'alt') === 'alt';
+  const editing = edits.has(c.id) && !alt;
+  const mine = sh.a4 ? (alt ? EMPTY : sheetChoice(store.state, c.id)) : null;
+  const a4html = alt ? sh.a4.alt.html : sh.a4 && sh.a4.html;
+  const vseg = sh.a4 && sh.a4.alt ? `<div class="row" style="gap:10px;flex-wrap:wrap"><span class="eyebrow">Útgáfa</span><div class="seg" role="group" aria-label="Útgáfa blaðsins">${[['mine', 'Þitt blað'], ['alt', sh.a4.alt.label]].map(([k, v]) => `<button data-a4v="${k}" aria-pressed="${(alt ? 'alt' : 'mine') === k}">${v}</button>`).join('')}</div>${alt && sh.a4.alt.pdf ? `<a class="btn small" href="${sh.a4.alt.pdf}" download>Sækja PDF</a>` : ''}</div>${alt && sh.a4.alt.note ? `<p class="hint" style="max-width:70ch">${sh.a4.alt.note}</p>` : ''}` : '';
+  const seg = sh.a4 ? `<div class="row" style="justify-content:space-between;gap:10px"><div class="seg" role="tablist">${[['list', 'Yfirlit'], ['a4', 'A4 formúlublað']].map(([k, v]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${v}</button>`).join('')}</div>${tab === 'a4' ? `<span class="row" style="gap:8px">${alt ? '' : `<button class="btn small" data-act="a4edit" aria-pressed="${editing}">${editing ? 'Lokið' : 'Breyta blaðinu'}</button>`}<button class="btn small" data-act="print">Prenta / vista PDF</button></span>` : ''}</div>` : '';
   if (tab === 'a4') {
-    const custom = isCustom(mine);
-    const pages = buildA4(sh.a4.html, mine, { edit: editing, extra: b => pctChip(c, store.state, b.h3), mark: custom ? 'þín útgáfa' : '' });
-    el.innerHTML = `<div class="sheet a4mode${editing ? ' a4edit' : ''}">${sh.a4.head}${seg}${editing ? editorHTML(mine) : ''}<p class="a4warn" role="status" hidden></p><div class="a4wrap">${pages}</div></div>`;
+    if (sh.a4.alt && sh.a4.alt.aidsTab) preferPages(c, alt ? sh.a4.alt.aidsTab : sh.a4.alt.mineTab);   // „Sjá á blaðinu“ fylgir útgáfunni
+    const custom = !alt && isCustom(mine);
+    const pages = buildA4(a4html, mine, { edit: editing, extra: b => pctChip(c, store.state, b.h3), mark: custom ? 'þín útgáfa' : '' });
+    el.innerHTML = `<div class="sheet a4mode${editing ? ' a4edit' : ''}">${sh.a4.head}${seg}${vseg}${editing ? editorHTML(mine) : ''}<p class="a4warn" role="status" hidden></p><div class="a4wrap">${pages}</div></div>`;
     // eftir að síðan er komin í útlit, og aftur þegar letur formúlanna (KaTeX) hefur hlaðist: þá stækka þær
     // (letrið byrjar fyrst að hlaðast þegar formúlurnar eru komnar í útlit, svo beðið er eftir því á eftir)
-    const recheck = () => { if (el.querySelector('.a4warn')) checkFit(el, sh.a4.html, mine); };
+    const recheck = () => { if (el.querySelector('.a4warn')) checkFit(el, a4html, mine); };
     requestAnimationFrame(recheck);
     if (document.fonts) document.fonts.addEventListener('loadingdone', recheck, { once: true });
     setTimeout(recheck, 1500);   // til vara ef letrið var þegar komið
@@ -65,6 +76,7 @@ export function render({ el, course: c, query, go, store }) {
   };
   el.onclick = e => {
     const t = e.target.closest('[data-tab]'); if (t) { tabs.set(c.id, t.dataset.tab); return render({ el, course: c, query: new URLSearchParams(), go, store }); }
+    const av = e.target.closest('[data-a4v]'); if (av) { vers.set(c.id, av.dataset.a4v); edits.delete(c.id); return again(); }
     if (e.target.closest('[data-act="print"]')) { if (edits.has(c.id)) { edits.delete(c.id); again(); } return window.print(); }
     if (e.target.closest('[data-act="a4edit"]')) { if (edits.has(c.id)) edits.delete(c.id); else edits.add(c.id); return again(); }
     const ln = e.target.closest('[data-a4-line]');

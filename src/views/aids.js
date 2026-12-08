@@ -84,7 +84,7 @@ export function aidsClick(e, c, redraw) {
   if (!hasAids(c)) return false;
   const u = uiOf(c);
   if (e.target.closest('[data-act="aids"]')) { u.open = !u.open; u.spot = null; redraw(); return true; }
-  const t = e.target.closest('[data-aid-tab]'); if (t) { u.tab = t.dataset.aidTab; u.spot = null; redraw(); return true; }
+  const t = e.target.closest('[data-aid-tab]'); if (t) { u.tab = t.dataset.aidTab; u.spot = null; if (c.aids.tabs.find(x => x.id === u.tab && x.pages)) u.ptab = u.tab; redraw(); return true; }
   const sp = e.target.closest('[data-spot]'); if (sp && showSpot(c, sp.dataset.spot)) { redraw(); setTimeout(() => focusSpot(c)); return true; }
   if (e.target.closest('[data-act="aid-big"]')) { u.big = !u.big; redraw(); return true; }
   const zb = e.target.closest('[data-zoom]');
@@ -96,10 +96,19 @@ export function aidsClick(e, c, redraw) {
   return !!e.target.closest('#aids');
 }
 
+/** Myndaflipinn sem „Sjá á blaðinu“ á að nota (Blaðið kallar á þetta þegar útgáfa blaðsins er valin). */
+export function preferPages(c, tabId) {
+  if (!hasAids(c) || !c.aids.tabs.some(t => t.id === tabId && t.pages)) return;
+  const u = uiOf(c); u.ptab = tabId;
+  if (c.aids.tabs.some(t => t.id === u.tab && t.pages)) u.tab = tabId;
+}
+
 /** Opnar spjaldið á myndaflipanum sem á kaflann `key` og merkir hann. Skilar false ef enginn flipi á hann. */
 export function showSpot(c, key) {
   if (!hasAids(c)) return false;
-  const tab = c.aids.tabs.find(t => t.pages && t.spots && t.spots[key]); if (!tab) return false;
+  // blaðið sem síðast var skoðað (t.d. nýja blaðið) gengur fyrir, annars fyrsti myndaflipinn sem á kaflann
+  const has = t => t.pages && t.spots && t.spots[key];
+  const u0 = uiOf(c), tab = c.aids.tabs.find(t => t.id === u0.ptab && has(t)) || c.aids.tabs.find(has); if (!tab) return false;
   Object.assign(uiOf(c), { open: true, tab: tab.id, spot: key });
   return true;
 }
