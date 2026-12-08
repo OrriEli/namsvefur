@@ -1012,3 +1012,9 @@ Hver af 34 tegundum dæma (`kinds/hag106g.js`) hefur lausnaleið í `src/courses
 - Eftir val sést rétta leiðin með skrefum og „Sjá á blaðinu“. Umferð er 15 spurningar; í lokin stendur fjöldi réttra, meðaltími og hvaða leiðum var ruglað saman.
 - Flokkaflögur þrengja valið. Lyklar: 1–4 velja, Enter næsta. Staðan lifir í minni; ekkert er vistað og framvinda dæmanna breytist ekki.
 - Prófun: `tests/greining.test.js`.
+
+## Niðurstaða prófs eftir tegundum (8. des. 2026)
+Í fagi með tegundum (HAG106G) sýnir niðurstaða prófs á tíma (`views/exam.js`) líka spjaldið **Eftir tegundum**: veikustu
+átta tegundirnar í prófinu (stig af mögulegum), með „Æfa“ (Æfing í tegundinni, `?y=`) og „Leiðin“ (flipinn Leiðir).
+Í yfirferðinni er leið tegundarinnar fellanleg undir hverri spurningu sem var ekki fullkomlega rétt. Á mjóum skjá
+hverfur stikan úr töflunni. Prófun: `tests/examkinds.test.js`.

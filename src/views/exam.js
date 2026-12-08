@@ -8,6 +8,7 @@ import { fmtDur, grade10, fmtWhen, durText, plural } from '../ui/format.js';
 import { esc, plain, clip, barCls, setTopH, setFocus } from '../ui/dom.js';
 import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll, aidCost, aidsOpen, closeAids } from './aids.js';
 import { itemMeta, topicLabel, topicNoun, caseHTML } from './itemmeta.js';
+import { kindOfItem, wayDetails } from './ways.js';
 
 const results = new Map();   // nýjasta niðurstaða hvers fags, sýnd þar til nýtt próf hefst
 const setups = new Map();    // val í blönduðu prófi: fyrirlestrar, blanda, lengd, skýringar
@@ -214,6 +215,15 @@ export function render(ctx) {
     const byT = breakdown(res, it => it.topic);
     const tbl = (by, label) => Object.keys(by).sort((a, b) => by[a].pts / by[a].max - by[b].pts / by[b].max).map(k => `<tr><td>${label(k)}</td><td class="mono">${fmtPts(by[k].pts)}/${fmtPts(by[k].max)}</td><td style="width:40%"><div class="bar ${barCls(by[k].pts / by[k].max)}"><i style="width:${by[k].pts / by[k].max * 100}%"></i></div></td></tr>`).join('');
     const byLevel = res.style === 'mixed' ? `<div class="panel"><h3 style="margin-bottom:6px">Eftir stigum</h3><div class="scroll"><table class="tt"><tbody>${tbl(breakdown(res, it => it.level), l => `<span class="lv lv${l}">Stig ${l} · ${esc(c.levels[l].name)}</span>`)}</tbody></table></div></div>` : '';
+    // Eftir tegundum (HAG106G): veikustu tegundirnar í prófinu, með „Æfa“ og leiðinni (views/leidir.js)
+    const byK = c.kinds ? breakdown(res, it => (kindOfItem(c, it) || {}).id || '') : null;
+    if (byK) delete byK[''];
+    const kindRows = byK ? Object.keys(byK).sort((a, b) => byK[a].pts / byK[a].max - byK[b].pts / byK[b].max || byK[b].max - byK[a].max).slice(0, 8).map(id => {
+      const k = c.kinds.groups.find(g => g.id === id), b = byK[id], p = b.pts / b.max;
+      return `<tr><td>${esc(k.name)}</td><td class="mono">${fmtPts(b.pts)}/${fmtPts(b.max)}</td><td class="kbar" style="width:30%"><div class="bar ${barCls(p)}"><i style="width:${p * 100}%"></i></div></td>
+        <td><span class="row" style="gap:6px;justify-content:flex-end">${p < 0.999 ? `<a class="btn small" href="#/fag/${c.id}/aefing?m=pick&t=${k.topic}&y=${k.id}">Æfa</a>` : ''}${c.kinds.ways && c.kinds.ways[id] ? `<a class="btn small" href="#/fag/${c.id}/leidir?y=${id}">Leiðin</a>` : ''}</span></td></tr>`;
+    }).join('') : '';
+    const byKind = kindRows ? `<div class="panel"><h3 style="margin-bottom:6px">Eftir tegundum <span class="hint">veikustu ${Math.min(8, Object.keys(byK).length)} af ${Object.keys(byK).length}</span></h3><div class="scroll"><table class="tt kbt"><tbody>${kindRows}</tbody></table></div></div>` : '';
     const toBank = res.items.filter((it, i) => it.type !== 'card' && res.scores[i].frac < c.passScore - 1e-9).length;
     const counts = res.scores.every(s => s.max <= 1);
     const list = res.items.map((it, i) => {
@@ -222,13 +232,13 @@ export function render(ctx) {
       let body;
       if (it.type === 'steps') body = `<div class="qtext">${it.q}</div>${renderSteps(it, a, { reveal: true, noMark: true })}`;
       else if (it.type === 'card') body = renderAnswer(it, a, { reveal: true, exam: true });
-      else body = `${caseHTML(c, it, { open: false })}<div class="qtext">${it.q}</div>${renderAnswer(it, a, { reveal: true })}<div class="expl">${verdictHTML(it, a, s.max !== 1 ? s.max : undefined)}${it.e ? `<div>${it.e}</div>` : ''}</div>`;
+      else body = `${caseHTML(c, it, { open: false })}<div class="qtext">${it.q}</div>${renderAnswer(it, a, { reveal: true })}<div class="expl">${verdictHTML(it, a, s.max !== 1 ? s.max : undefined)}${it.e ? `<div>${it.e}</div>` : ''}${c.kinds && s.frac < 0.999 ? wayDetails(c, it, { spot: false }) : ''}</div>`;
       return `<details class="rv" ${dot === 'b' || (it.type === 'steps' && s.frac < 0.999) ? 'open' : ''}><summary><span class="dot ${dot}"></span><span class="mono">${i + 1}.</span><span style="min-width:0">${esc(clip(plain(it.q), 90))}</span><span class="tag" style="margin-left:auto">${it.type === 'card' ? 'skýring' : `${fmtPts(s.pts)}/${fmtPts(s.max)}`}</span>${s.aid ? '<span class="tag" title="Formúlublaðið var opið: hálft stig">blað</span>' : ''}</summary><div>${body}</div></details>`;
     }).join('');
     el.innerHTML = `<div class="stack calm">
       <span class="eyebrow">${esc(res.label)}${res.timeout ? ' · tíminn rann út' : ''} · ${fmtDur(res.used)} notaðar</span>
       <div class="score"><b class="mono">${fmtPts(res.score)}/${fmtPts(res.max)}</b><span class="muted">${counts ? '' : 'stig · '}≈ ${grade10(res.score / (res.max || 1))} í einkunn · ${toBank} í villubankann</span></div>
-      <div class="cols"><div class="panel"><h3 style="margin-bottom:6px">Eftir flokkum</h3><div class="scroll"><table class="tt"><tbody>${tbl(byT, k => esc(c.topics.find(t => t.id === k).name))}</tbody></table></div></div>${byLevel}</div>
+      <div class="cols"><div class="panel"><h3 style="margin-bottom:6px">Eftir flokkum</h3><div class="scroll"><table class="tt"><tbody>${tbl(byT, k => esc(c.topics.find(t => t.id === k).name))}</tbody></table></div></div>${byLevel}</div>${byKind}
       <div class="row"><a class="btn primary" href="#/fag/${c.id}/aefing?r=1">Æfa villurnar núna</a><button class="btn" data-act="again">Nýtt próf</button></div>
       <h3>Yfirferð</h3><div class="stack" style="gap:8px">${list}</div>
     </div>`;

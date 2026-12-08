@@ -497,3 +497,4 @@ main:has(.aidlay.open .leidir){max-width:min(1480px, 100%)}
 a.action.drill{display:block;text-decoration:none}
 .dmiss{display:flex;flex-direction:column;gap:6px;padding-left:1.2em}
 .dmiss .btn{margin-left:6px}
+@media (max-width:520px){.kbt .kbar{display:none}}
