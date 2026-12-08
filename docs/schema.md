@@ -1039,3 +1039,10 @@ HAG106G og næsti óhakaði liður sést á Í dag. Nýtt svið í `go`: `to`, s
   strikunum undir fyrirsögnunum á myndunum. „Sjá á blaðinu“ notar blaðið sem síðast var valið (`preferPages`, `ptab`).
 - Ekkert vistast nýtt; `namsvefur-v1` óbreytt. Prófun: `tests/sheet-v2.test.js`.
 - Ef blaðinu er breytt: prenta aftur (`?a4=nytt`, Chrome --print-to-pdf), teikna myndirnar og mæla kaflana upp á nýtt.
+
+## „Rétta formúlan“ (8. des. 2026)
+Á flipanum Leiðir (`?d=2`, `views/formulur.js`; gögn í `kinds/hag106g-formulur.js`, tengt sem `course.kinds.formulas`):
+30 formúlur, hver með réttri útgáfu og þremur röngum sem byggja á algengustu villunum í dæmunum (D₀ í stað D₁, \(P_n\)
+núvirt um n + 1 ár, r/2, 365 dagar, T í stað T − 1, D/(D + E) í stað D/E, gleymdur skattur, β × E(R_M) …). Hver röng
+útgáfa hefur skýringu. 12 í umferð; eftir val sést af hverju valda útgáfan er röng, „Sjá á blaðinu“ og „Æfa“ tegundina; í
+lokin formúlurnar sem misstust. Lyklar 1–4 og Enter. Ekkert vistast. Prófun: `tests/greining.test.js`.

@@ -2,7 +2,7 @@
 // flokkum. Hver leið segir hvernig dæmið þekkist, skrefin, gildrurnar og (stundum) hvernig það er slegið inn á
 // Casio-vélina. „Sjá á blaðinu“ opnar útprentaða formúlublaðið í spjaldinu við kaflann (views/aids.js) og „Æfa“ opnar
 // Æfingu í tegundinni einni (?y=). ?y=<tegund> í slóðinni skrunar að leiðinni (tengillinn „Allar leiðir“ á Æfingu).
-// ?d=1 er greiningin „Hvaða leið?“ (views/greining.js).
+// ?d=1 er greiningin „Hvaða leið?“ (views/greining.js), ?d=2 „Rétta formúlan“ (views/formulur.js).
 
 import { esc, bar, setFocus } from '../ui/dom.js';
 import { kindsOf, kindOf } from '../engine/kinds.js';
@@ -10,12 +10,14 @@ import { topicStats } from '../engine/practice.js';
 import { withAids, aidsButton, aidsClick, aidsKey, keepAidsScroll } from './aids.js';
 import { wayHTML } from './ways.js';
 import * as greining from './greining.js';
+import * as formulur from './formulur.js';
 
 const pctTxt = p => `${Math.round(p * 100)}%`;
 
 export function render(ctx) {
   const { el, course: c, store, query, go } = ctx;
   if (query && query.get('d') === '1') return greining.render(ctx);
+  if (query && query.get('d') === '2' && c.kinds.formulas) return formulur.render(ctx);
   const S = store.state;
   const want = query && query.get('y');
   setFocus(false);
@@ -39,7 +41,7 @@ export function render(ctx) {
           <p class="muted" style="max-width:62ch;margin:0">Ein leið fyrir hverja af ${c.kinds.groups.length} tegundum dæma: hvernig dæmið þekkist, skrefin í röð og gildrurnar sem röngu valkostirnir byggja á. <b>Sjá á blaðinu</b> opnar formúlublaðið þitt þar sem formúlurnar eru.</p></div>
         <span>${aidsButton(c)}</span>
       </div>
-      <div class="actions"><a class="action main drill" href="#/fag/${c.id}/leidir?d=1"><h3>Hvaða leið? <span class="mono">${greining.ROUND} spurningar</span></h3><p>Spurning birtist án valkosta og þú velur leiðina, án þess að reikna. Þjálfar fyrsta skrefið á prófinu: að þekkja dæmið strax og vita hvar formúlan er á blaðinu.</p></a></div>
+      <div class="actions"><a class="action main drill" href="#/fag/${c.id}/leidir?d=1"><h3>Hvaða leið? <span class="mono">${greining.ROUND} spurningar</span></h3><p>Spurning birtist án valkosta og þú velur leiðina, án þess að reikna. Þjálfar fyrsta skrefið á prófinu: að þekkja dæmið strax og vita hvar formúlan er á blaðinu.</p></a>${c.kinds.formulas ? `<a class="action drill" href="#/fag/${c.id}/leidir?d=2"><h3>Rétta formúlan <span class="mono">${formulur.ROUND} formúlur</span></h3><p>Fjórar útgáfur af formúlu: ein rétt, þrjár með algengustu villunum (D₀ í stað D₁, r/2, T í stað T − 1, gleymdur skattur). Þú sérð af hverju hver er röng.</p></a>` : ''}</div>
       <div class="chips" role="navigation" aria-label="Flokkar">${jump}</div>
       ${topics.map(t => `<section class="stack waysec" id="wt-${t.id}" style="gap:10px"><h3><span class="tag">${esc(t.label || t.id)}</span> ${esc(t.name)}</h3>
         ${kindsOf(c, t.id).filter(k => c.kinds.ways[k.id]).map(k => card(t, k)).join('')}</section>`).join('')}

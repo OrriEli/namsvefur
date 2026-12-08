@@ -502,3 +502,8 @@ a.action.drill{display:block;text-decoration:none}
 /* Nýja formúlublaðið í HAG106G (courses/sheets/hag106g-v2.js): aðeins stærra letur og hver kafli í sínum dálki */
 .a4v2 .a4in{font-size:1.47cqw}
 .a4v2 .a4b.cb{break-before:column}
+/* Rétta formúlan (views/formulur.js) */
+.formulur .fopt .fx{font-size:1.08em;overflow-x:auto;max-width:100%}
+.formulur .fopt{align-items:center}
+.fwhy ul,.fmiss{display:flex;flex-direction:column;gap:6px;padding-left:1.2em;margin:6px 0 0}
+.fwhy summary{cursor:pointer}

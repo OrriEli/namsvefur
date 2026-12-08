@@ -60,3 +60,30 @@ describe('greining: hvaða leið?', () => {
     expect(el.innerHTML).toContain('1 af 15');
   });
 });
+
+describe('Rétta formúlan', () => {
+  it('30 formúlur, hver með þrjár ólíkar rangar útgáfur, skýringu, kafla á blaðinu og tegund', async () => {
+    const { FORMULAS } = await import('../src/courses/kinds/hag106g-formulur.js');
+    const katex = (await import('katex')).default;
+    const { SPOTS } = await import('../src/courses/kinds/hag106g-leidir.js');
+    expect(FORMULAS.length).toBeGreaterThanOrEqual(30);
+    for (const f of FORMULAS) {
+      const all = [f.right, ...f.wrong.map(w => w.tex)];
+      expect(new Set(all).size, f.name).toBe(4);
+      for (const t of all) expect(() => katex.renderToString(t, { throwOnError: true }), `${f.name}: ${t}`).not.toThrow();
+      for (const w of f.wrong) expect(w.why.length, f.name).toBeGreaterThan(8);
+      expect(SPOTS[f.spot], f.name).toBeTruthy();
+      expect(c.kinds.groups.some(g => g.id === f.kind), f.name).toBe(true);
+    }
+  });
+
+  it('umferð: 12 formúlur; röng útgáfa sýnir skýringuna; samantekt í lokin', () => {
+    const el = mkEl();
+    const R = leidir({ el, course: c, store: { state: fresh(), save() {} }, query: new URLSearchParams('d=2') });
+    expect(el.innerHTML).toContain('Rétta formúlan');
+    expect(el.innerHTML.match(/data-fo="/g).length).toBe(4);
+    const key = k => R.onKey({ key: k, target: { tagName: 'BODY' }, preventDefault() {} });
+    for (let i = 0; i < 12; i++) { key('1'); expect(el.innerHTML).toContain('class="expl"'); key('Enter'); }
+    expect(el.innerHTML).toMatch(/\d+ af 12 rétt/);
+  });
+});
