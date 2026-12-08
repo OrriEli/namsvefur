@@ -416,11 +416,11 @@ export const meta = {
         "note": "Fullt próf á tíma með nýju hlutunum, svo veikustu tegundirnar. Kvöldið er létt.",
         "items": [
           {
-            "m": 10,
-            "h": "Upphitun: Hvaða leið?",
-            "p": "Ein umferð af greiningunni (15 spurningar, engir útreikningar). Markmiðið er að sjá leiðina á fáeinum sekúndum.",
+            "m": 15,
+            "h": "Prenta blaðið og hita upp",
+            "p": "Prentaðu nýja formúlublaðið (Blaðið → A4 → Nýja blaðið → Sækja PDF; A4, 100%, báðum megin) eða þitt eigið. Svo ein umferð af „Hvaða leið?“: engir útreikningar, sjá leiðina á fáeinum sekúndum.",
             "go": {
-              "to": "leidir?d=1"
+              "to": "bladid?a4=nytt"
             }
           },
           {
@@ -471,10 +471,10 @@ export const meta = {
           },
           {
             "m": 30,
-            "h": "Leiðirnar og gildrurnar",
-            "p": "F3, F4 og F5 eru um helmingur prófsins. Lestu gildrurnar og ýttu á „Sjá á blaðinu“ svo þú vitir hvar hver formúla er.",
+            "h": "Rétta formúlan og gildrurnar",
+            "p": "Ein umferð af „Rétta formúlan“ (12 formúlur með algengustu villunum), svo gildrurnar í Leiðum fyrir F3, F4 og F5 (um helmingur prófsins).",
             "go": {
-              "to": "leidir"
+              "to": "leidir?d=2"
             }
           },
           {
@@ -516,10 +516,10 @@ export const meta = {
           },
           {
             "m": 15,
-            "h": "Sérvenjur og gildrur á blaðinu",
-            "p": "Íslenska leiðin, 360 daga ár, Fisher eða frádráttur, T − 1 í sögulegum gögnum: það sem gleymist helst undir álagi.",
+            "h": "Sérvenjur, „Hvaða leið?“ og gildrur á blaðinu",
+            "p": "Íslenska leiðin, 360 daga ár, Fisher eða frádráttur, T − 1 í sögulegum gögnum: það sem gleymist helst undir álagi. Á nýja blaðinu eru þau efst á framhlið og aftast á bakhlið.",
             "go": {
-              "v": "sheet"
+              "to": "bladid?a4=nytt"
             }
           },
           {
