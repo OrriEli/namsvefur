@@ -7,6 +7,7 @@ import { validateCourse } from '../src/schema.js';
 import { fresh } from '../src/store/store.js';
 import { fmt } from '../src/courses/updates/hag106g.js';
 import { EXAMS } from '../src/config.js';
+import { goHref } from '../src/views/plan.js';
 
 const c = courses.find(x => x.id === 'hag106g');
 const item = id => c.items.find(i => i.id === id);
@@ -100,5 +101,14 @@ describe('HAG106G: lokaprófið 9. des.', () => {
     expect(fmt(1234567.891)).toBe('1.234.567,89');
     expect(fmt(-0.004)).toBe('0,00');
     expect(fmt(-82.4, 1)).toBe('−82,4');
+  });
+
+  it('áætlun 8.–9. des.: tengir í Leiðir, greininguna, prófin og villubankann', () => {
+    expect(c.plan.days.map(d => d.date)).toEqual(['2026-12-08', '2026-12-09']);
+    const hrefs = c.plan.days.flatMap(d => d.items.filter(s => s.go).map(s => goHref(c, s.go, fresh())));
+    expect(hrefs).toContain('#/fag/hag106g/leidir?d=1');
+    expect(hrefs).toContain('#/fag/hag106g/prof?start=lok');
+    expect(hrefs).toContain('#/fag/hag106g/aefing?r=1');
+    expect(c.plan.days[1].items.at(-1)).toMatchObject({ at: '13:30', exam: true });
   });
 });

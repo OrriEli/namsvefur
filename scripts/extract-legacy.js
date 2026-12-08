@@ -129,7 +129,7 @@ function isoFromLabel(label) {
 }
 function normGo(go) {
   if (!go) return undefined;
-  if (typeof go === 'object') return clean({ v: go.v, topics: go.topics, kind: go.kind ? SOURCE_OF[go.kind] || go.kind : undefined, sec: go.sec, start: go.start, review: go.review });
+  if (typeof go === 'object') return clean({ v: go.v, topics: go.topics, kind: go.kind ? SOURCE_OF[go.kind] || go.kind : undefined, sec: go.sec, start: go.start, review: go.review, to: go.to });
   if (go === 'second') return { v: 'exam', start: 'second' };
   if (go.startsWith('t:')) return go === 't:all' ? { v: 'practice' } : { v: 'practice', topics: go.slice(2).split(',') };
   return { v: go };

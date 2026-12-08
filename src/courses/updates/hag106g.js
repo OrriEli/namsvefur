@@ -821,6 +821,29 @@ ${tbl(['Ár', '2021', '2022', '2023', '2024', '2025'], [['Ísfold', '14%', '−6
     calc([['β<sub>p</sub>', `0,7 · ${fmt(beta)} + 0,3 · 0,1`, fmt(w * beta + (1 - w) * 0.1)]]) + 'Beta safns er vegið meðaltal.' + traps([`<b>${fmt(w * beta)}</b> gleymir betu sjóðsins.`]));
 }
 
+
+// ---------- áætlun síðustu tveggja daganna (8. des. 2026) ----------
+// `go.to` er slóð innan fagsins (views/plan.js): Leiðir og greiningin „Hvaða leið?“.
+const PLAN = [
+  {d:'2026-12-08', h:'Þriðjudagur 8. des.', cal:'Síðasti heili dagurinn', note:'Fullt próf á tíma með nýju hlutunum, svo veikustu tegundirnar. Kvöldið er létt.', items:[
+   {m:10, h:'Upphitun: Hvaða leið?', p:'Ein umferð af greiningunni (15 spurningar, engir útreikningar). Markmiðið er að sjá leiðina á fáeinum sekúndum.', go:{to:'leidir?d=1'}},
+   {m:180, h:'Eins og lokaprófið, á tíma', p:'Tveir hlutar með sameiginlegum upplýsingum og 21 sjálfstæður kross. Nýju hlutarnir (Sara, Kári, Sindri, Ísfold) koma fyrst. Útprentaða blaðið og Casio-vélin; sími í annað herbergi.', go:{v:'exam', start:'lok'}, exam:true},
+   {m:45, h:'Hádegismatur', brk:true},
+   {m:40, h:'Veikustu tegundirnar', p:'„Eftir tegundum“ í niðurstöðu prófsins, eða „Staðan eftir tegundum“ neðst á yfirlitinu. Taktu þrjár veikustu: lestu leiðina fyrst, svo Æfa.', go:{to:'yfirlit'}},
+   {m:30, h:'Villubankinn', p:'Röngu svörin úr prófinu eru komin þangað. Lestu leiðina undir skýringunni þegar svar er rangt.', go:{v:'wrong'}},
+   {m:10, h:'Hlé', brk:true},
+   {m:45, h:'Reikningapróf', p:'15 reikningsdæmi með nýjum tölum á 45 mín.: tímavirði, vextir, skuldabréf, arðgreiðslulíkön, CAPM, NPV og IRR, WACC og beta. Æfir hraðann.', go:{v:'exam', start:'gen'}, exam:true},
+   {m:30, h:'Leiðirnar og gildrurnar', p:'F3, F4 og F5 eru um helmingur prófsins. Lestu gildrurnar og ýttu á „Sjá á blaðinu“ svo þú vitir hvar hver formúla er.', go:{to:'leidir'}},
+   {m:10, h:'Hvaða leið? aftur', p:'Önnur umferð. Berðu saman við morguninn.', go:{to:'leidir?d=1'}},
+   {m:20, h:'Pakka og sofa', p:'Útprentaða formúlublaðið, Casio fx-350ES PLUS og skilríki. Snemma að sofa: svefn gefur meira en síðasta klukkutíminn.'}]},
+  {d:'2026-12-09', h:'Miðvikudagur 9. des.', cal:'Lokaprófið kl. 13:30', note:'Ekkert nýtt efni í dag, bara upphitun.', items:[
+   {m:15, h:'Hvaða leið?', p:'Ein umferð til að koma heilanum í gang.', go:{to:'leidir?d=1'}},
+   {m:30, h:'Villur á tíma', p:'Aðeins það sem villubankinn segir að sé á tíma.', go:{v:'wrong'}},
+   {m:15, h:'Sérvenjur og gildrur á blaðinu', p:'Íslenska leiðin, 360 daga ár, Fisher eða frádráttur, T − 1 í sögulegum gögnum: það sem gleymist helst undir álagi.', go:{v:'sheet'}},
+   {m:60, h:'Matur og ganga', brk:true},
+   {at:'13:30', m:180, h:'Lokaprófið', p:'Í hlutum 1 og 2: skrifaðu millistigin niður (k_e, WACC, NPV), því þau smitast áfram. Ef dæmi stendur á sér: prófaðu valkostina og haltu áfram.', exam:true}]}
+];
+
 // ---------- prófsnið ----------
 const ids = p => ITEMS.filter(it => it.id.startsWith(p + '-')).map(it => it.id);
 
@@ -835,6 +858,7 @@ export default {
     'g-days': [[' daga á ', ' daga (360 daga ár) á '], [' dögum með ', ' dögum (360 daga ár) með '], [' daga. Banki X', ' daga (360 daga ár). Banki X']]
   },
   cases: CASES,
+  plan: { eyebrow: '8.–9. des.', title: 'Síðustu tveir dagarnir', intro: 'Lokaprófið er 9. des. kl. 13:30. Einn heill dagur: fullt próf á tíma með nýju hlutunum, veikustu tegundirnar, villubankinn og leiðirnar. Prófdagurinn er bara upphitun. Hakaðu við jafnóðum; næsti liður sést líka á Í dag.', days: PLAN },
   sourceLabels: { old: 'Gömul próf', new: 'Nýjar og hlutar' },
   examFormats: {
     prepend: [

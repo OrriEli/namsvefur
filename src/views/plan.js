@@ -5,6 +5,7 @@ import { esc } from '../ui/dom.js';
 
 /** Slóð sem `go` í áætlun vísar á. */
 export function goHref(c, go, state) {
+  if (go.to) return `#/fag/${c.id}/${go.to}`;   // slóð innan fagsins, t.d. 'leidir?d=1' (HAG106G, 8. des.)
   const m = c.modes ? (go.v === 'quick' ? 'm=quick&' : 'm=written&') : '';
   if (go.v === 'sheet') return `#/fag/${c.id}/bladid${go.sec ? '?k=' + go.sec : ''}`;
   if (go.v === 'exam') return `#/fag/${c.id}/prof${go.start ? '?start=' + go.start : ''}`;

@@ -1018,3 +1018,9 @@ Hver af 34 tegundum dæma (`kinds/hag106g.js`) hefur lausnaleið í `src/courses
 átta tegundirnar í prófinu (stig af mögulegum), með „Æfa“ (Æfing í tegundinni, `?y=`) og „Leiðin“ (flipinn Leiðir).
 Í yfirferðinni er leið tegundarinnar fellanleg undir hverri spurningu sem var ekki fullkomlega rétt. Á mjóum skjá
 hverfur stikan úr töflunni. Prófun: `tests/examkinds.test.js`.
+
+## Áætlun HAG106G fyrir 8.–9. des. (8. des. 2026)
+`plan` í `updates/hag106g.js`: síðasti heili dagurinn (greiningin, „Eins og lokaprófið“ á tíma, veikustu tegundirnar,
+villubankinn, reikningapróf, leiðirnar) og prófdagurinn (upphitun og prófið kl. 13:30). Flipinn Áætlun birtist því í
+HAG106G og næsti óhakaði liður sést á Í dag. Nýtt svið í `go`: `to`, slóð innan fagsins (`views/plan.js`, `normGo` í
+`scripts/extract-legacy.js`), t.d. `{ to: 'leidir?d=1' }`. Hökin vistast eins og í öðrum áætlunum (`settings.plan`).
