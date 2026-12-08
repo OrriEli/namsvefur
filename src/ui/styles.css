@@ -494,3 +494,6 @@ main:has(.aidlay.open .leidir){max-width:min(1480px, 100%)}
 .wayd > summary{cursor:pointer;font-weight:500;list-style-position:inside}
 .wayd[open] > summary{margin-bottom:8px}
 @media (max-width:520px){.waybar{width:84px}}
+a.action.drill{display:block;text-decoration:none}
+.dmiss{display:flex;flex-direction:column;gap:6px;padding-left:1.2em}
+.dmiss .btn{margin-left:6px}

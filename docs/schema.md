@@ -1003,3 +1003,12 @@ Hver af 34 tegundum dæma (`kinds/hag106g.js`) hefur lausnaleið í `src/courses
 - **Á Æfingu** (`views/player.js`, `views/ways.js`): eftir svar er leið tegundarinnar fellanleg undir skýringunni; opin eftir rangt svar. Tengillinn „Allar leiðir“ opnar flipann við leiðina.
 - **„Sjá á blaðinu“** (`data-spot`): `aidsClick` opnar spjaldið á PDF-flipanum (`spots` á flipanum í `aids/index.js`), þysjar svo kaflinn fylli breidd spjaldsins, skrunar að honum og rammar hann inn (`.zspot`). Virkar alls staðar þar sem spjaldið er.
 - Ekkert er vistað; `namsvefur-v1` er óbreytt. Prófun: `tests/leidir.test.js`.
+
+## Greiningin „Hvaða leið?“ (8. des. 2026)
+Á flipanum Leiðir (`?d=1`, `views/greining.js`, `engine/greining.js`): spurning úr HAG106G birtist **án valkosta** og
+þú velur hvaða af fjórum leiðum á við, án þess að reikna.
+- Tegund er valin jafnt (ekki ein af tveimur síðustu); dæmið er valið af handahófi innan hennar, rafalar meðtaldir. Spjöld eru ekki með.
+- Rangir kostir: tvær aðrar tegundir úr sama flokki ef til eru (erfiðasti greinarmunurinn), annars úr öðrum flokkum.
+- Eftir val sést rétta leiðin með skrefum og „Sjá á blaðinu“. Umferð er 15 spurningar; í lokin stendur fjöldi réttra, meðaltími og hvaða leiðum var ruglað saman.
+- Flokkaflögur þrengja valið. Lyklar: 1–4 velja, Enter næsta. Staðan lifir í minni; ekkert er vistað og framvinda dæmanna breytist ekki.
+- Prófun: `tests/greining.test.js`.
