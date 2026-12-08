@@ -986,3 +986,20 @@ Hlutar 1 og 2 á lokaprófinu byrja á sameiginlegum upplýsingum og síðan kom
 - Rangir valkostir eru algengar villur og skýringin nefnir þær.
 - „Eins og lokaprófið“ velur hlutana sem minnst hafa sést, svo nýju hlutarnir koma fyrst.
 - Auðkennin eru ný (`K4-1` … `K7-14`), svo ekkert breytist í geymslunni.
+
+## Leiðir að svarinu í HAG106G (8. des. 2026)
+Hver af 34 tegundum dæma (`kinds/hag106g.js`) hefur lausnaleið í `src/courses/kinds/hag106g-leidir.js` (`LEIDIR`, tengt sem
+`course.kinds.ways` í `kinds/index.js`):
+
+| Svið | Merking |
+| --- | --- |
+| `cue` | hvernig dæmið þekkist (orðin í spurningunni) |
+| `steps` | skrefin í röð, með formúlunum eins og á blaðinu |
+| `traps` | gildrurnar sem röngu valkostirnir byggja á |
+| `casio` | (valfrjálst) hvernig það er slegið inn á Casio fx-350ES PLUS |
+| `spot` | lykill í `SPOTS`: kafli á útprentaða formúlublaðinu (síða og rammi í dílum myndanna) |
+
+- **Flipinn „Leiðir“** (`views/leidir.js`, aðeins í fagi með `kinds.ways`): leiðirnar eftir flokkum, með stöðunni í tegundinni, „Æfa“ og „Aðeins reikni“ (opna Æfingu með `?y=` og `?g=r`). `?y=<tegund>` skrunar að leiðinni.
+- **Á Æfingu** (`views/player.js`, `views/ways.js`): eftir svar er leið tegundarinnar fellanleg undir skýringunni; opin eftir rangt svar. Tengillinn „Allar leiðir“ opnar flipann við leiðina.
+- **„Sjá á blaðinu“** (`data-spot`): `aidsClick` opnar spjaldið á PDF-flipanum (`spots` á flipanum í `aids/index.js`), þysjar svo kaflinn fylli breidd spjaldsins, skrunar að honum og rammar hann inn (`.zspot`). Virkar alls staðar þar sem spjaldið er.
+- Ekkert er vistað; `namsvefur-v1` er óbreytt. Prófun: `tests/leidir.test.js`.

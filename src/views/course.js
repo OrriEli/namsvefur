@@ -11,6 +11,7 @@ import * as practice from './practice.js';
 import * as exam from './exam.js';
 import * as sheet from './sheet.js';
 import * as plan from './plan.js';
+import * as leidir from './leidir.js';
 
 /** Dagar í næsta próf fagsins: stór tala í lit fagsins, eða texti ef prófið er óstaðfest, í dag eða liðið. */
 export function countHTML(c, now = Date.now()) {
@@ -24,6 +25,7 @@ export function countHTML(c, now = Date.now()) {
 const TABS = [
   { id: 'yfirlit', label: 'Yfirlit', view: overview },
   { id: 'aefing', label: 'Æfing', view: practice },
+  { id: 'leidir', label: 'Leiðir', view: leidir, when: c => !!(c.kinds && c.kinds.ways) },
   { id: 'prof', label: 'Próf', view: exam },
   { id: 'bladid', label: 'Blaðið', view: sheet },
   { id: 'aaetlun', label: 'Áætlun', view: plan, when: c => !!c.plan }

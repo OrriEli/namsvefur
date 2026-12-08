@@ -26,6 +26,13 @@ export function kindOf(c, e) {
 /** Tegundir flokks (eða allra flokka) í röð. */
 export const kindsOf = (c, topic) => (hasKinds(c) ? c.kinds.groups.filter(g => topic === undefined || g.topic === topic) : []);
 export const kindById = (c, id) => (hasKinds(c) ? c.kinds.groups.find(g => g.id === id) || null : null);
+/** Lausnaleið tegundar ({ cue, steps, traps, casio?, spot? }, kinds/<fag>-leidir.js), eða null. */
+export const wayOf = (c, id) => (hasKinds(c) && c.kinds.ways && c.kinds.ways[id]) || null;
+/** Kafli á útprentaða blaðinu sem leiðin vísar á ({ page, box, name }), eða null. */
+export function spotOf(c, key) {
+  const t = key && c.aids && c.aids.tabs.find(x => x.spots && x.spots[key]);
+  return t ? t.spots[key] : null;
+}
 
 /**
  * Reiknidæmi? Rafalar, tölusvör og dæmi í skrefum eru reikni, spjöld skilnings, krossar reikni ef rétta svarið

@@ -9,6 +9,8 @@
 //
 // Notkun í sýn:  html = withAids(c, state, efni) · smell: if (aidsClick(e, c, endurteikna)) return;
 //                lykill: if (aidsKey(e, c, endurteikna)) return; · skrunstaða: const back = keepAidsScroll(el); …; back();
+// „Sjá á blaðinu“: hnappur með `data-spot="lykill"` (lykill í `spots` myndaflipa, t.d. HAG106G) opnar spjaldið á þeim
+// flipa, þysjar að kaflanum og rammar hann inn. aidsClick sér um það; sýnin þarf ekkert annað.
 
 import { esc } from '../ui/dom.js';
 import { buildA4, sheetChoice, children } from '../engine/a4sheet.js';
@@ -46,9 +48,14 @@ function a4pages(c, state) {
 
 function body(c, state, tab) {
   if (tab.pages) {
-    const z = uiOf(c).zoom;
+    const u = uiOf(c), z = u.zoom, sp = u.spot && tab.spots && tab.spots[u.spot];
+    const mark = i => {
+      if (!sp || sp.page !== i) return '';
+      const [x0, y0, x1, y1] = sp.box, P = (v, d) => (100 * v / d).toFixed(2) + '%';
+      return `<span class="zspot" style="left:${P(x0, tab.w)};top:${P(y0, tab.h)};width:${P(x1 - x0, tab.w)};height:${P(y1 - y0, tab.h)}" aria-hidden="true"></span>`;
+    };
     return `<div class="zoompages" style="width:${z * 100}%">${tab.pages.map((src, i) =>
-      `<img src="${src}" alt="${esc(tab.alt)}, bls. ${i + 1}" width="${tab.w}" height="${tab.h}" draggable="false" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div>`;
+      `<div class="zpage"><img src="${src}" alt="${esc(tab.alt)}, bls. ${i + 1}" width="${tab.w}" height="${tab.h}" draggable="false" decoding="async"${i && !(sp && sp.page === i) ? ' loading="lazy"' : ''}>${mark(i)}</div>`).join('')}</div>`;
   }
   if (tab.html) return tab.html;
   if (tab.section) { const s = c.sheet.sections.find(x => x.id === tab.section); return s ? s.html : ''; }
@@ -76,8 +83,9 @@ export function withAids(c, state, inner) {
 export function aidsClick(e, c, redraw) {
   if (!hasAids(c)) return false;
   const u = uiOf(c);
-  if (e.target.closest('[data-act="aids"]')) { u.open = !u.open; redraw(); return true; }
-  const t = e.target.closest('[data-aid-tab]'); if (t) { u.tab = t.dataset.aidTab; redraw(); return true; }
+  if (e.target.closest('[data-act="aids"]')) { u.open = !u.open; u.spot = null; redraw(); return true; }
+  const t = e.target.closest('[data-aid-tab]'); if (t) { u.tab = t.dataset.aidTab; u.spot = null; redraw(); return true; }
+  const sp = e.target.closest('[data-spot]'); if (sp && showSpot(c, sp.dataset.spot)) { redraw(); setTimeout(() => focusSpot(c)); return true; }
   if (e.target.closest('[data-act="aid-big"]')) { u.big = !u.big; redraw(); return true; }
   const zb = e.target.closest('[data-zoom]');
   if (zb) {
@@ -88,12 +96,37 @@ export function aidsClick(e, c, redraw) {
   return !!e.target.closest('#aids');
 }
 
+/** Opnar spjaldið á myndaflipanum sem á kaflann `key` og merkir hann. Skilar false ef enginn flipi á hann. */
+export function showSpot(c, key) {
+  if (!hasAids(c)) return false;
+  const tab = c.aids.tabs.find(t => t.pages && t.spots && t.spots[key]); if (!tab) return false;
+  Object.assign(uiOf(c), { open: true, tab: tab.id, spot: key });
+  return true;
+}
+
+/** Eftir teikningu: þysjar svo merkti kaflinn fylli breidd spjaldsins og skrunar að honum. */
+export function focusSpot(c) {
+  const u = uiOf(c), tab = c.aids.tabs.find(t => t.id === u.tab), sp = tab && tab.spots && tab.spots[u.spot];
+  const b = typeof document !== 'undefined' && document.querySelector(`#aids[data-aids="${c.id}"] .zoombody`);
+  if (!sp || !b) return;
+  const f = (sp.box[2] - sp.box[0]) / tab.w;
+  zoomTo(b, u, Math.min(Z_MAX, Math.max(Z_MIN, 0.94 / f)));
+  const m = b.querySelector('.zspot'); if (!m) return;
+  const go = () => {
+    const r = b.getBoundingClientRect(), q = m.getBoundingClientRect();
+    b.scrollLeft += q.left - r.left - 8; b.scrollTop += q.top - r.top - 8;
+  };
+  const img = m.parentElement.querySelector('img');
+  if (img && !img.complete) img.addEventListener('load', go, { once: true });
+  go();
+}
+
 /** T opnar og lokar spjaldinu (Esc lokar). */
 export function aidsKey(e, c, redraw) {
   if (!hasAids(c)) return false;
   const u = uiOf(c);
-  if (e.key === 't' || e.key === 'T') { e.preventDefault(); u.open = !u.open; redraw(); return true; }
-  if (e.key === 'Escape' && u.open) { e.preventDefault(); u.open = false; redraw(); return true; }
+  if (e.key === 't' || e.key === 'T') { e.preventDefault(); u.open = !u.open; u.spot = null; redraw(); return true; }
+  if (e.key === 'Escape' && u.open) { e.preventDefault(); u.open = false; u.spot = null; redraw(); return true; }
   return false;
 }
 

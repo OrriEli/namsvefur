@@ -15,6 +15,7 @@ import blad103a from './hag103g-blad-1.png';
 import blad103b from './hag103g-blad-2.png';
 // Formúlublað Orra í HAG106G (formulublad106.pdf): A4-blaðið prentað, framhlið og bakhlið, 64 litir.
 import blad106a from './hag106g-blad-1.png';
+import { SPOTS as SPOTS106 } from '../kinds/hag106g-leidir.js';
 import blad106b from './hag106g-blad-2.png';
 
 // Formúlublað HAG108G: sömu formúlur og blaðið sem fylgir prófinu, í eigin uppsetningu (blaðið sjálft lítur öðruvísi út).
@@ -51,7 +52,7 @@ export const AIDS = {
     title: 'Formúlublaðið þitt',
     a4: true,
     tabs: [
-      { id: 'pdf', label: 'Blaðið (PDF)', pages: [blad106a, blad106b], w: 1785, h: 2526, alt: 'Formúlublað HAG106G' },
+      { id: 'pdf', label: 'Blaðið (PDF)', pages: [blad106a, blad106b], w: 1785, h: 2526, alt: 'Formúlublað HAG106G', spots: SPOTS106 },
       { id: 'p0', label: 'Framhlið', page: 0 }, { id: 'p1', label: 'Bakhlið', page: 1 }]
   }
 };

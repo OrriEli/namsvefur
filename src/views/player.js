@@ -17,6 +17,7 @@ import { blank, answered, grade, renderAnswer, renderSteps, verdictHTML, clickAn
 import { logActivity } from '../store/store.js';
 import { esc } from '../ui/dom.js';
 import { itemMeta, topicLabel, caseHTML } from './itemmeta.js';
+import { wayDetails } from './ways.js';
 import { aidCost, aidCharged } from './aids.js';
 
 export const CONF = [['viss', 'Viss', 'v'], ['halfviss', 'Hálfviss', 'h'], ['gisk', 'Gisk', 'g']];
@@ -162,6 +163,12 @@ export function createPlayer(o) {
     return st.ok ? `<div class="fixrow"><span class="tag">Blaðið var opið</span><span class="hint">Rétt, en ${part}. Dæmið kemur aftur á morgun: reyndu þá án blaðsins.</span></div>` : '';
   }
 
+  // Lausnaleið tegundarinnar (HAG106G, views/ways.js): opin eftir rangt svar. „Sjá á blaðinu“ aðeins þar sem spjaldið er.
+  function wayRow() {
+    if (!st.done || !c.kinds || !c.kinds.ways) return '';
+    return wayDetails(c, it, { open: st.wayOpen ?? st.ok === false, spot: !!o.aids });
+  }
+
   function html() {
     seeAid();
     const r = st.resp, done = st.done;
@@ -174,7 +181,7 @@ export function createPlayer(o) {
         : st.pending ? '' : `<div class="row"><button class="btn small" data-act="hint" ${r.st.every(x => x >= 1) ? 'disabled' : ''}>Vísbending <kbd>H</kbd></button><button class="btn small" data-act="step" ${shown === it.steps.length ? 'disabled' : ''}>Næsta skref <kbd>N</kbd></button><button class="btn small" data-act="all" ${shown === it.steps.length ? 'disabled' : ''}>Sýna alla lausnina <kbd>A</kbd></button>${shown === it.steps.length ? '<button class="btn small good" data-act="allok">Allt rétt hjá mér</button>' : ''}<button class="btn small" data-act="skip" style="margin-left:auto">Sleppa <kbd>→</kbd></button></div>`;
       main = `<div class="qtext">${it.q}</div>
         <div class="solhead"><span class="hint">Leystu á blað fyrst. Lausnin er í ${it.steps.length} skrefum, ${tot} stig.</span>${tally}</div>
-        ${done ? '' : aidRow()}${confRow()}${ctrl}${growHTML()}${renderSteps(it, r, {})}${done && it.e ? `<div class="expl">${it.e}</div>` : ''}${noteRow()}`;
+        ${done ? '' : aidRow()}${confRow()}${ctrl}${growHTML()}${renderSteps(it, r, {})}${done && it.e ? `<div class="expl">${it.e}</div>` : ''}${done ? wayRow() : ''}${noteRow()}`;
       foot = '';
     } else if (it.type === 'card') {
       const p = S.items[it.gid];
@@ -184,7 +191,7 @@ export function createPlayer(o) {
       const sol = it.solution ? (st.showSol ? `<div class="qtext">${it.solution.q}</div>${renderSteps(it.solution, { st: [], mk: it.solution.steps.map(() => null) }, { reveal: true, noMark: true })}` : '<button class="btn small" data-act="sol" style="width:fit-content">Sýna allan útreikninginn</button>') : '';
       const fix = canFix() ? `<div class="fixrow"><button class="btn small" data-act="fix">Merkja sem rétt <kbd>M</kbd></button><span class="hint">${it.type === 'num' ? 'Ef villan var smávægileg, t.d. innsláttarvilla í reiknivél.' : 'Ef þú valdir óvart rangan kost.'}</span></div>`
         : st.fixed ? '<div class="fixrow"><span class="tag fixed">✓ Merkt sem rétt</span><span class="hint">Svarið telst rétt.</span></div>' : '';
-      main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${done ? '' : aidRow()}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${aidRow()}${unsureRow()}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}</div>` : ''}${noteRow()}`;
+      main = `${caseHTML(c, it)}<div class="qtext">${it.q}</div>${renderAnswer(it, r, { reveal: done })}${done ? '' : aidRow()}${confRow()}${done ? `<div class="expl">${verdictHTML(it, r, it.pts)}${fix}${aidRow()}${unsureRow()}${growHTML()}${it.e ? `<div>${it.e}</div>` : ''}${sol}${wayRow()}</div>` : ''}${noteRow()}`;
       foot = `<div class="row" style="justify-content:space-between">${tally}<span class="row">${done ? '<button class="btn primary" data-act="next">Næsta spurning <kbd style="margin-left:6px">Enter</kbd></button>'
         : st.pending ? '' : `${it.type !== 'mc' ? `<button class="btn primary small" data-act="submit" ${answered(it, r) ? '' : 'disabled'}>Svara <kbd style="margin-left:6px">Enter</kbd></button>` : ''}<button class="btn small" data-act="skip">Sleppa <kbd>→</kbd></button>`}</span></div>`;
     }
@@ -207,6 +214,7 @@ export function createPlayer(o) {
   function click(e) {
     if (!e.target.closest('#qc')) return false;
     const cf = e.target.closest('[data-conf]'); if (cf) { setConf(cf.dataset.conf); return true; }
+    const ws = e.target.closest('.wayd > summary'); if (ws) { st.wayOpen = !ws.parentElement.open; return true; }   // opnast sjálft; munað við næstu teikningu
     if (!st.done) {
       const nr = clickAnswer(it, st.resp, e);
       if (nr !== undefined) { st.resp = nr; if (it.type === 'mc') ready(() => finish(grade(it, nr))); else o.redraw(); return true; }
