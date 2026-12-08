@@ -47,11 +47,26 @@ describe('HAG106G: lokaprófið 9. des.', () => {
     expect(right('K3-2')).toBe('64,41 kr.');
   });
 
-  it('þrír hlutar með 12–13 spurningum; hver spurning vísar í sinn hluta', () => {
-    expect(Object.keys(c.cases)).toEqual(['K1', 'K2', 'K3']);
+  it('lykilsvör nýju hlutanna (8. des.): lán Söru, gírun Kára, WACC Sindra og beta Ísfoldar', () => {
+    expect(right('K4-5')).toBe('450.927 kr.');        // 56 m.kr., 8,5%/12, 300 greiðslur
+    expect(right('K4-9')).toBe('4,43%');              // 1,085 / 1,039 − 1
+    expect(right('K5-3')).toBe('12,00%');             // (8,8 − 4,32) / 4 − 1
+    expect(right('K5-2')).toBe('2.857,14 kr.');       // 4 m.kr. / (2.000 · 0,7)
+    expect(right('K6-4')).toBe('9,20%');              // 1/3 · 5,6% + 2/3 · 11%
+    expect(right('K6-6')).toBe('23,07 m.kr.');        // 175 / 1,092⁴ − 100
+    expect(right('K7-2')).toBe('10,20%');             // √(416 / 4)
+    expect(right('K7-6')).toBe('1,31');               // 76 / 58
+    for (const it of c.items.filter(i => /^K[4-7]-/.test(i.id))) {
+      expect(new Set(it.o).size, it.id).toBe(it.o.length);
+      expect(it.o.length, it.id).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it('sjö hlutar með 12–14 spurningum; hver spurning vísar í sinn hluta', () => {
+    expect(Object.keys(c.cases)).toEqual(['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7']);
     for (const k of Object.keys(c.cases)) {
       const n = c.items.filter(i => i.case === k).length;
-      expect(n).toBeGreaterThanOrEqual(12); expect(n).toBeLessThanOrEqual(13);
+      expect(n).toBeGreaterThanOrEqual(12); expect(n).toBeLessThanOrEqual(14);
     }
   });
 

@@ -2482,6 +2482,978 @@ export const meta = {
       "a": 0,
       "e": "<div class=\"f\"><table class=\"cl\"><tr><td>β<sub>p</sub></td><td class=\"eq\">=</td><td>Σ w<sub>i</sub>β<sub>i</sub></td><td class=\"eq\">=</td><td>0,6 · 1,2 + 0,4 · 0,2</td><td class=\"eq\">=</td><td>0,80</td></tr></table></div>Beta safns er vegið meðaltal, ólíkt staðalfrávikinu.",
       "case": "K3"
+    },
+    {
+      "id": "K4-1",
+      "topic": "F2",
+      "level": 1,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 1",
+      "q": "Hvert er veðsetningarhlutfall (LTV) íbúðarinnar við kaupin?",
+      "type": "mc",
+      "o": [
+        "80,00%",
+        "20,00%",
+        "125,00%",
+        "25,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>LTV</td><td class=\"eq\">=</td><td>lán / virði</td><td class=\"eq\">=</td><td>56 / 70</td><td class=\"eq\">=</td><td>80,00%</td></tr></table></div><ul class=\"traps\"><li><b>20,00%</b> er eiginfjárhlutfallið (14 / 70).</li><li><b>25,00%</b> deilir eigin fé með láninu (14 / 56).</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-2",
+      "topic": "F2",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 2",
+      "q": "Íbúðaverð lækkar um 15%. Hvert verður veðsetningarhlutfallið?",
+      "type": "mc",
+      "o": [
+        "94,12%",
+        "95,00%",
+        "68,00%",
+        "80,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Nýtt virði</td><td class=\"eq\">=</td><td>70 · (1 − 0,15)</td><td class=\"eq\">=</td><td>59,5 m.kr.</td></tr><tr><td>LTV</td><td class=\"eq\">=</td><td>56 / 59,5</td><td class=\"eq\">=</td><td>94,12%</td></tr></table></div>Lánið breytist ekki þótt verðið falli; hlutfallið hækkar.<ul class=\"traps\"><li><b>95,00%</b> leggur lækkunina við hlutfallið (80 + 15).</li><li><b>68,00%</b> margfaldar hlutfallið með 0,85 í stað þess að deila.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-3",
+      "topic": "F2",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 3",
+      "q": "Hversu mörg prósent af eigin fé sínu í íbúðinni tapar Sara við 15% lækkunina?",
+      "type": "mc",
+      "o": [
+        "−75,00%",
+        "−15,00%",
+        "−18,75%",
+        "−10,50%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EF fyrir</td><td class=\"eq\">=</td><td>70 − 56</td><td class=\"eq\">=</td><td>14 m.kr.</td></tr><tr><td>EF eftir</td><td class=\"eq\">=</td><td>59,5 − 56</td><td class=\"eq\">=</td><td>3,5 m.kr.</td></tr><tr><td>Breyting</td><td class=\"eq\">=</td><td>3,5 / 14 − 1</td><td class=\"eq\">=</td><td>−75,00%</td></tr></table></div>Gírun: með 80% láni magnast 15% verðlækkun fimmfalt á eigið fé (15% · 70 / 14).<ul class=\"traps\"><li><b>−15,00%</b> er breyting íbúðaverðsins, ekki eigin fjárins.</li><li><b>−18,75%</b> deilir tapinu (10,5 m.kr.) með láninu.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-4",
+      "topic": "F2",
+      "level": 1,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 4",
+      "q": "Hversu mikið má íbúðaverðið lækka áður en eigið fé Söru í íbúðinni verður að engu?",
+      "type": "mc",
+      "o": [
+        "20,00%",
+        "80,00%",
+        "25,00%",
+        "14,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Hámarksfall</td><td class=\"eq\">=</td><td>1 − LTV</td><td class=\"eq\">=</td><td>1 − 0,80</td><td class=\"eq\">=</td><td>20,00%</td></tr></table></div><ul class=\"traps\"><li><b>25,00%</b> deilir eigin fé með láninu (14 / 56).</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-5",
+      "topic": "F4",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 5",
+      "q": "Hver er mánaðarleg greiðsla af óverðtryggða láninu?",
+      "type": "mc",
+      "o": [
+        "450.927 kr.",
+        "455.988 kr.",
+        "583.333 kr.",
+        "186.667 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>r</td><td class=\"eq\">=</td><td>0,085 / 12</td><td class=\"eq\">=</td><td>0,007083</td></tr><tr><td>PMT</td><td class=\"eq\">=</td><td>56.000.000 · r / [1 − (1 + r)<sup>−300</sup>]</td><td class=\"eq\">=</td><td>450.927 kr.</td></tr></table></div><ul class=\"traps\"><li><b>455.988 kr.</b> reiknar árlega greiðslu (8,5%, 25 greiðslur) og deilir með 12.</li><li><b>583.333 kr.</b> er fyrsta greiðsla láns með jöfnum afborgunum, ekki jafngreiðsluláns.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-6",
+      "topic": "F4",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 6",
+      "q": "Hve mikið af fyrstu mánaðarlegu greiðslunni er afborgun af höfuðstólnum?",
+      "type": "mc",
+      "o": [
+        "54.261 kr.",
+        "396.667 kr.",
+        "186.667 kr.",
+        "450.927 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Vextir 1. mánaðar</td><td class=\"eq\">=</td><td>56.000.000 · 0,085 / 12</td><td class=\"eq\">=</td><td>396.667 kr.</td></tr><tr><td>Afborgun</td><td class=\"eq\">=</td><td>450.927 kr. − 396.667 kr.</td><td class=\"eq\">=</td><td>54.261 kr.</td></tr></table></div>Í jafngreiðsluláni eru vextirnir stærsti hluti fyrstu greiðslnanna; afborgunin vex með tímanum.<ul class=\"traps\"><li><b>396.667 kr.</b> eru vextirnir, ekki afborgunin.</li><li><b>186.667 kr.</b> er afborgun láns með jöfnum afborgunum.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-7",
+      "topic": "F4",
+      "level": 3,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 7",
+      "q": "Hverjar eru eftirstöðvar óverðtryggða lánsins eftir 5 ár (60 greiðslur)?",
+      "type": "mc",
+      "o": [
+        "51,96 m.kr.",
+        "44,80 m.kr.",
+        "28,94 m.kr.",
+        "51,78 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>B<sub>60</sub></td><td class=\"eq\">=</td><td>PMT · PVIFA(r; 300 − 60)</td><td class=\"eq\">=</td><td>450.927 kr. · [1 − (1 + r)<sup>−240</sup>] / r</td><td class=\"eq\">=</td><td>51,96 m.kr.</td></tr></table></div>Eftirstöðvar = núvirði þeirra greiðslna sem eftir eru. Eftir 5 af 25 árum hefur Sara aðeins greitt um 7% af höfuðstólnum.<ul class=\"traps\"><li><b>44,80 m.kr.</b> gerir ráð fyrir jöfnum afborgunum.</li><li><b>28,94 m.kr.</b> dregur allar greiðslurnar frá, líka vextina.</li><li><b>51,78 m.kr.</b> reiknar með árlegum greiðslum; lánið er greitt mánaðarlega.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-8",
+      "topic": "F4",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 8",
+      "q": "Hverjir eru virkir ársvextir (EAR) óverðtryggða lánsins?",
+      "type": "mc",
+      "o": [
+        "8,84%",
+        "8,50%",
+        "8,87%",
+        "0,71%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EAR</td><td class=\"eq\">=</td><td>(1 + 0,085/12)<sup>12</sup> − 1</td><td class=\"eq\">=</td><td>8,84%</td></tr></table></div><ul class=\"traps\"><li><b>8,87%</b> eru samfelldir vextir (e<sup>0,085</sup> − 1).</li><li><b>0,71%</b> eru vextir á mánuði.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-9",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 9",
+      "q": "Við hvaða verðbólgu eru lánin tvö jafndýr (jafnstöðuverðbólga)?",
+      "type": "mc",
+      "o": [
+        "4,43%",
+        "4,60%",
+        "3,50%",
+        "12,73%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>π*</td><td class=\"eq\">=</td><td>1,085 / 1,039 − 1</td><td class=\"eq\">=</td><td>4,43%</td></tr></table></div>Sérvenja námskeiðsins: jafnstöðuverðbólga með nákvæmri Fisher.<ul class=\"traps\"><li><b>4,60%</b> er nálgunin 8,5 − 3,9.</li><li><b>3,50%</b> er spá Seðlabankans, ekki jafnstöðuverðbólgan.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-10",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 10",
+      "q": "Hvort lánið er hagstæðara fyrir Söru ef spá Seðlabankans gengur eftir?",
+      "type": "mc",
+      "o": [
+        "Verðtryggða lánið, því vænt verðbólga (3,5%) er undir jafnstöðuverðbólgunni (4,43%)",
+        "Óverðtryggða lánið, því vænt verðbólga (3,5%) er undir jafnstöðuverðbólgunni (4,43%)",
+        "Óverðtryggða lánið, því höfuðstóll þess hækkar ekki með verðbólgu",
+        "Lánin eru jafndýr, því raunvextir eru alltaf þeir sömu"
+      ],
+      "a": 0,
+      "e": "π &lt; π*: verðbætur og raunvextir verðtryggða lánsins (um 1,039 · 1,035 − 1 = 7,54%) verða lægri en 8,5% nafnvextirnir. Lántaki velur óverðtryggt þegar π > π*. Verðtryggða lánið ber þó verðbólguáhættuna.",
+      "case": "K4"
+    },
+    {
+      "id": "K4-11",
+      "topic": "F3",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 11",
+      "q": "Hverjir eru væntir raunvextir óverðtryggða lánsins ef verðbólgan verður 3,5%?",
+      "type": "mc",
+      "o": [
+        "4,83%",
+        "5,00%",
+        "3,90%",
+        "12,30%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>r</td><td class=\"eq\">=</td><td>1,085 / 1,035 − 1</td><td class=\"eq\">=</td><td>4,83%</td></tr></table></div>Sérvenja námskeiðsins: raunvextir láns með nákvæmri Fisher.<ul class=\"traps\"><li><b>5,00%</b> er nálgunin 8,5 − 3,5.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-12",
+      "topic": "F3",
+      "level": 3,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 12",
+      "q": "Sara tekur verðtryggða lánið og verðbólgan fyrsta árið er 3,5%. Hverjir eru vextir ársins ef þeir eru reiknaðir einu sinni, í lok árs, af verðbættum höfuðstól (engar afborganir)?",
+      "type": "mc",
+      "o": [
+        "2,26 m.kr.",
+        "2,18 m.kr.",
+        "1,96 m.kr.",
+        "4,14 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Verðbættur höfuðstóll</td><td class=\"eq\">=</td><td>56 · 1,035</td><td class=\"eq\">=</td><td>57,96 m.kr.</td></tr><tr><td>Vextir</td><td class=\"eq\">=</td><td>57,96 · 0,039</td><td class=\"eq\">=</td><td>2,26 m.kr.</td></tr></table></div>Verðtryggt: höfuðstóllinn er verðbættur og raunvextirnir reiknast af verðbættum höfuðstól.<ul class=\"traps\"><li><b>2,18 m.kr.</b> reiknar vextina af upphaflegum höfuðstól.</li><li><b>1,96 m.kr.</b> eru verðbæturnar, ekki vextirnir.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K4-13",
+      "topic": "F4",
+      "level": 2,
+      "source": "new",
+      "src": "Íbúðakaup Söru, spurning 13",
+      "q": "Hve mikið hefði Sara þurft að leggja inn í lok hvers árs í 5 ár, á 6% vöxtum, til að eiga 14 m.kr. í útborgun?",
+      "type": "mc",
+      "o": [
+        "2,484 m.kr.",
+        "2,800 m.kr.",
+        "3,324 m.kr.",
+        "2,343 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>FVIFA(6%; 5)</td><td class=\"eq\">=</td><td>(1,06<sup>5</sup> − 1) / 0,06</td><td class=\"eq\">=</td><td>5,6371</td></tr><tr><td>PMT</td><td class=\"eq\">=</td><td>14 / 5,6371</td><td class=\"eq\">=</td><td>2,484 m.kr.</td></tr></table></div><ul class=\"traps\"><li><b>3,324 m.kr.</b> notar PVIFA; 14 m.kr. eru framtíðarvirði.</li><li><b>2,343 m.kr.</b> á við ef lagt er inn í <b>upphafi</b> hvers árs.</li></ul>",
+      "case": "K4"
+    },
+    {
+      "id": "K5-1",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 1",
+      "q": "Gengi Heklu fellur í 3.000 kr. Hvert er eiginfjárhlutfall (margin) Kára á reikningnum, áður en vextir bætast við?",
+      "type": "mc",
+      "o": [
+        "33,33%",
+        "25,00%",
+        "50,00%",
+        "66,67%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Margin</td><td class=\"eq\">=</td><td>(P · n − L) / (P · n)</td><td class=\"eq\">=</td><td>(6.000.000 − 4.000.000) / 6.000.000</td><td class=\"eq\">=</td><td>33,33%</td></tr></table></div>Enn yfir 30% viðhaldskröfunni, svo ekkert veðkall.<ul class=\"traps\"><li><b>25,00%</b> er lækkun gengisins.</li><li><b>66,67%</b> er hlutfall lánsins af virðinu.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-2",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 2",
+      "q": "Við hvaða gengi fær Kári veðkall? Horfðu fram hjá vöxtum lánsins.",
+      "type": "mc",
+      "o": [
+        "2.857,14 kr.",
+        "2.800,00 kr.",
+        "2.000,00 kr.",
+        "3.085,71 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>P*</td><td class=\"eq\">=</td><td>L / [n · (1 − mm)]</td><td class=\"eq\">=</td><td>4.000.000 / (2.000 · 0,70)</td><td class=\"eq\">=</td><td>2.857,14 kr.</td></tr></table></div><ul class=\"traps\"><li><b>2.800,00 kr.</b> margfaldar kaupverðið með 0,7; veðkallið ræðst af láninu, ekki kaupverðinu.</li><li><b>3.085,71 kr.</b> notar skuldina eftir eitt ár með vöxtum; hér er horft fram hjá vöxtunum.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-3",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 3",
+      "q": "Kári selur eftir eitt ár á 4.400 kr. og greiðir lánið með vöxtum. Hver er ávöxtun hans á eigið fé?",
+      "type": "mc",
+      "o": [
+        "12,00%",
+        "20,00%",
+        "10,00%",
+        "4,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EF<sub>1</sub></td><td class=\"eq\">=</td><td>4.400 · 2.000 − 4.000.000 · 1,08</td><td class=\"eq\">=</td><td>8.800.000 − 4.320.000</td><td class=\"eq\">=</td><td>4.480.000 kr.</td></tr><tr><td>R<sub>EF</sub></td><td class=\"eq\">=</td><td>4.480.000 / 4.000.000 − 1</td><td class=\"eq\">=</td><td>12,00%</td></tr></table></div><ul class=\"traps\"><li><b>20,00%</b> sleppir vöxtunum af láninu.</li><li><b>10,00%</b> er ávöxtun bréfsins sjálfs, án gírunar.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-4",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 4",
+      "q": "Ef gengið væri í staðinn 3.600 kr. eftir eitt ár, hver yrði ávöxtun Kára á eigið fé (lánið greitt með vöxtum)?",
+      "type": "mc",
+      "o": [
+        "−28,00%",
+        "−20,00%",
+        "−10,00%",
+        "−14,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>EF<sub>1</sub></td><td class=\"eq\">=</td><td>3.600 · 2.000 − 4.320.000</td><td class=\"eq\">=</td><td>2.880.000 kr.</td></tr><tr><td>R<sub>EF</sub></td><td class=\"eq\">=</td><td>2.880.000 / 4.000.000 − 1</td><td class=\"eq\">=</td><td>−28,00%</td></tr></table></div>Gírun magnar bæði hagnað og tap: −10% á bréfið verður −28% á eigið fé.<ul class=\"traps\"><li><b>−20,00%</b> sleppir vöxtunum.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-5",
+      "topic": "F6",
+      "level": 1,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 5",
+      "q": "Hvert er verðbilið (spread) í Heklu sem hlutfall?",
+      "type": "mc",
+      "o": [
+        "1,00%",
+        "1,01%",
+        "2,00%",
+        "0,50%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Spread</td><td class=\"eq\">=</td><td>(ask − bid) / [(ask + bid)/2]</td><td class=\"eq\">=</td><td>40 / 4.000</td><td class=\"eq\">=</td><td>1,00%</td></tr></table></div><ul class=\"traps\"><li><b>1,01%</b> deilir með kauptilboðinu, ekki miðgildinu.</li><li><b>0,50%</b> er hálft bilið.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-6",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 6",
+      "q": "Lilja skortselur 1.000 hluti í Heklu á núverandi markaði og kaupir þá til baka þremur mánuðum síðar á 3.600 kr. Hver er hagnaður hennar (án kostnaðar)?",
+      "type": "mc",
+      "o": [
+        "380.000 kr.",
+        "400.000 kr.",
+        "420.000 kr.",
+        "−380.000 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Hagnaður</td><td class=\"eq\">=</td><td>(P<sub>sala</sub> − P<sub>kaup</sub>) · n</td><td class=\"eq\">=</td><td>(3.980 − 3.600) · 1.000</td><td class=\"eq\">=</td><td>380.000 kr.</td></tr></table></div>Sá sem selur fær kauptilboðið (bid). Skortsali hagnast þegar verðið lækkar; hámarkstap hans er ótakmarkað.<ul class=\"traps\"><li><b>420.000 kr.</b> selur á sölutilboðinu (ask); seljandi fær bid.</li><li><b>400.000 kr.</b> notar miðgildið 4.000 kr.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-7",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 7",
+      "q": "Gengi Heklu er 4.400 kr. á lokadegi kaupréttarins. Hver er hagnaður kaupanda kaupréttarins á hlut?",
+      "type": "mc",
+      "o": [
+        "50 kr.",
+        "200 kr.",
+        "400 kr.",
+        "−150 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Virði</td><td class=\"eq\">=</td><td>max(4.400 − 4.200; 0)</td><td class=\"eq\">=</td><td>200 kr.</td></tr><tr><td>Hagnaður</td><td class=\"eq\">=</td><td>200 − 150</td><td class=\"eq\">=</td><td>50 kr.</td></tr></table></div><ul class=\"traps\"><li><b>200 kr.</b> er virði réttarins, ekki hagnaðurinn: iðgjaldið gleymist.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-8",
+      "topic": "F6",
+      "level": 1,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 8",
+      "q": "Við hvaða gengi á lokadegi er kaupandi kaupréttarins á sléttu (jafnvægisverð)?",
+      "type": "mc",
+      "o": [
+        "4.350 kr.",
+        "4.200 kr.",
+        "4.050 kr.",
+        "4.150 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Jafnvægisverð kauprétts</td><td class=\"eq\">=</td><td>K + iðgjald</td><td class=\"eq\">=</td><td>4.200 + 150</td><td class=\"eq\">=</td><td>4.350 kr.</td></tr></table></div><ul class=\"traps\"><li><b>4.050 kr.</b> er reglan fyrir sölurétt (K − iðgjald).</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-9",
+      "topic": "F6",
+      "level": 3,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 9",
+      "q": "Fjárfestir á hlut í Heklu sem hann keypti á 4.000 kr. og kaupir söluréttinn (K = 3.800 kr.) til að verja sig. Hver er hagnaður hans á hlut ef gengið er 3.500 kr. á lokadegi?",
+      "type": "mc",
+      "o": [
+        "−320 kr.",
+        "−500 kr.",
+        "−200 kr.",
+        "−620 kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Hlutur</td><td class=\"eq\">=</td><td>3.500 − 4.000</td><td class=\"eq\">=</td><td>−500</td></tr><tr><td>Söluréttur</td><td class=\"eq\">=</td><td>max(3.800 − 3.500; 0) − 120</td><td class=\"eq\">=</td><td>180</td></tr><tr><td>Samtals</td><td class=\"eq\">=</td><td>−500 + 180</td><td class=\"eq\">=</td><td>−320 kr.</td></tr></table></div>Varinn söluréttur: tapið getur aldrei orðið meira en 4.000 − 3.800 + 120 = 320 kr., sama hve langt gengið fellur.<ul class=\"traps\"><li><b>−500 kr.</b> sleppir söluréttinum.</li><li><b>−200 kr.</b> gleymir iðgjaldinu.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-10",
+      "topic": "F6",
+      "level": 1,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 10",
+      "q": "Hvert er hámarkstap þess sem <b>selur</b> (skrifar) kaupréttinn á Heklu?",
+      "type": "mc",
+      "o": [
+        "Ótakmarkað",
+        "150 kr. á hlut",
+        "4.200 kr. á hlut",
+        "4.350 kr. á hlut"
+      ],
+      "a": 0,
+      "e": "Seljandi kaupréttar fær iðgjaldið (150 kr.) en verður að afhenda hlutinn á 4.200 kr. hve hátt sem gengið fer. Hámarkstap <b>kaupanda</b> er iðgjaldið.",
+      "case": "K5"
+    },
+    {
+      "id": "K5-11",
+      "topic": "F6",
+      "level": 1,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 11",
+      "q": "Hver var undirverðlagningin í útboði Heklu?",
+      "type": "mc",
+      "o": [
+        "10,00%",
+        "9,09%",
+        "4,00%",
+        "6,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Undirverðlagning</td><td class=\"eq\">=</td><td>(P<sub>1</sub> − P<sub>útb</sub>) / P<sub>útb</sub></td><td class=\"eq\">=</td><td>(3.520 − 3.200) / 3.200</td><td class=\"eq\">=</td><td>10,00%</td></tr></table></div><ul class=\"traps\"><li><b>9,09%</b> deilir með lokagenginu.</li><li><b>4,00%</b> er þóknun bankans.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-12",
+      "topic": "F6",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 12",
+      "q": "Hve mikið fékk Hekla í sinn hlut úr útboðinu, áður en beinn kostnaður er dreginn frá?",
+      "type": "mc",
+      "o": [
+        "15,36 ma.kr.",
+        "16,00 ma.kr.",
+        "0,64 ma.kr.",
+        "16,90 ma.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Hekla fær</td><td class=\"eq\">=</td><td>P<sub>útb</sub> · (1 − s) · n</td><td class=\"eq\">=</td><td>3.200 · 0,96 · 5.000.000</td><td class=\"eq\">=</td><td>15,36 ma.kr.</td></tr></table></div>Bankinn heldur eftir 4% (0,64 ma.kr.). Undirverðlagningin er óbeinn kostnaður sem Hekla fær aldrei.<ul class=\"traps\"><li><b>16,00 ma.kr.</b> er heildarandvirðið fyrir þóknun.</li><li><b>16,90 ma.kr.</b> notar gengi fyrsta dags.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-13",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 13",
+      "q": "Gengi Heklu hækkar úr 4.000 kr. í 4.300 kr. á fjórum mánuðum. Hver er ávöxtunin á ársgrundvelli?",
+      "type": "mc",
+      "o": [
+        "24,23%",
+        "22,50%",
+        "7,50%",
+        "33,55%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>R (4 mán.)</td><td class=\"eq\">=</td><td>4.300 / 4.000 − 1</td><td class=\"eq\">=</td><td>7,50%</td></tr><tr><td>Á ári</td><td class=\"eq\">=</td><td>(1,075)<sup>12/4</sup> − 1</td><td class=\"eq\">=</td><td>24,23%</td></tr></table></div><ul class=\"traps\"><li><b>22,50%</b> margfaldar með 3 í stað þess að nota vaxtavexti.</li><li><b>33,55%</b> notar T = 1/4; fjórir mánuðir eru T = 4/12.</li></ul>",
+      "case": "K5"
+    },
+    {
+      "id": "K5-14",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Kári og Hekla hf., spurning 14",
+      "q": "Kári ætlar að finna vanmetin bréf með því að lesa ársreikninga og fréttatilkynningar Heklu. Hvað segir tilgátan um skilvirka markaði á <b>hálfsterku</b> formi um það?",
+      "type": "mc",
+      "o": [
+        "Hann getur ekki vænst umframávöxtunar af því; opinberar upplýsingar eru þegar í verðinu",
+        "Það virkar, því hálfsterkt form útilokar aðeins tæknigreiningu",
+        "Það virkar aðeins ef hann notar líka söguleg verð",
+        "Enginn getur náð umframávöxtun, ekki heldur innherjar"
+      ],
+      "a": 0,
+      "e": "Veikt form: söguleg verð eru í verðinu (tæknigreining gagnast ekki). Hálfsterkt: allar opinberar upplýsingar (hvorki tækni- né grunngreining). Sterkt: líka innherjaupplýsingar (ekkert gagnast).",
+      "case": "K5"
+    },
+    {
+      "id": "K6-1",
+      "topic": "F7",
+      "level": 1,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 1",
+      "q": "Hver er ávöxtunarkrafa eigin fjár Sindra samkvæmt CAPM?",
+      "type": "mc",
+      "o": [
+        "11,00%",
+        "7,00%",
+        "9,60%",
+        "9,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>k<sub>e</sub></td><td class=\"eq\">=</td><td>RFR + β · ERP</td><td class=\"eq\">=</td><td>4% + 1,4 · 5%</td><td class=\"eq\">=</td><td>11,00%</td></tr></table></div><ul class=\"traps\"><li><b>7,00%</b> sleppir áhættulausu vöxtunum.</li><li><b>9,60%</b> dregur RFR frá áhættuálaginu; 5% er þegar álagið.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-2",
+      "topic": "F10",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 2",
+      "q": "Hvert er vægi skulda (w<sub>d</sub>) í WACC Sindra?",
+      "type": "mc",
+      "o": [
+        "33,33%",
+        "55,56%",
+        "50,00%",
+        "125,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E (markaðsvirði)</td><td class=\"eq\">=</td><td>4.000.000 · 250</td><td class=\"eq\">=</td><td>1.000 m.kr.</td></tr><tr><td>w<sub>d</sub></td><td class=\"eq\">=</td><td>D / (D + E)</td><td class=\"eq\">=</td><td>500 / 1.500</td><td class=\"eq\">=</td><td>33,33%</td></tr></table></div>Vigtir eru á markaðsvirði, ekki bókfærðu virði.<ul class=\"traps\"><li><b>55,56%</b> notar bókfært eigið fé (400 m.kr.).</li><li><b>50,00%</b> er D/E, ekki D/(D + E).</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-3",
+      "topic": "F10",
+      "level": 1,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 3",
+      "q": "Hver er kostnaður skulda Sindra eftir skatt?",
+      "type": "mc",
+      "o": [
+        "5,60%",
+        "4,80%",
+        "7,00%",
+        "6,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>k<sub>d</sub></td><td class=\"eq\">=</td><td>YTM · (1 − T)</td><td class=\"eq\">=</td><td>7% · 0,8</td><td class=\"eq\">=</td><td>5,60%</td></tr></table></div><ul class=\"traps\"><li><b>4,80%</b> notar nafnvextina (6%); kostnaður skulda er ávöxtunarkrafan, ekki nafnvextirnir.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-4",
+      "topic": "F10",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 4",
+      "q": "Hver er veginn fjármagnskostnaður Sindra (WACC)?",
+      "type": "mc",
+      "o": [
+        "9,20%",
+        "9,67%",
+        "8,00%",
+        "8,93%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>WACC</td><td class=\"eq\">=</td><td>1/3 · 5,6% + 2/3 · 11%</td><td class=\"eq\">=</td><td>1,87% + 7,33%</td><td class=\"eq\">=</td><td>9,20%</td></tr></table></div><ul class=\"traps\"><li><b>9,67%</b> notar kostnað skulda fyrir skatt.</li><li><b>8,00%</b> notar bókfærðar vigtir.</li><li><b>8,93%</b> notar nafnvextina.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-5",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 5",
+      "q": "Hvert er núvirði (NPV) verkefnis A?",
+      "type": "mc",
+      "o": [
+        "16,12 m.kr.",
+        "44,00 m.kr.",
+        "11,69 m.kr.",
+        "21,94 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>NPV<sub>A</sub></td><td class=\"eq\">=</td><td>−100 + 36 · PVIFA(9,2%; 4)</td><td class=\"eq\">=</td><td>−100 + 36 · 3,2255</td><td class=\"eq\">=</td><td>16,12 m.kr.</td></tr></table></div>Jafnt flæði: ein jafngreiðsla í stað fjögurra brota.<ul class=\"traps\"><li><b>44,00 m.kr.</b> er ónúvirt summa.</li><li><b>11,69 m.kr.</b> núvirðir með kröfu eigin fjár.</li><li><b>21,94 m.kr.</b> núvirðir með kostnaði skulda fyrir skatt.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-6",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 6",
+      "q": "Hvert er núvirði (NPV) verkefnis B?",
+      "type": "mc",
+      "o": [
+        "23,07 m.kr.",
+        "75,00 m.kr.",
+        "15,28 m.kr.",
+        "60,26 m.kr."
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>NPV<sub>B</sub></td><td class=\"eq\">=</td><td>−100 + 175 / 1,092<sup>4</sup></td><td class=\"eq\">=</td><td>23,07 m.kr.</td></tr></table></div><ul class=\"traps\"><li><b>75,00 m.kr.</b> er ónúvirt.</li><li><b>60,26 m.kr.</b> núvirðir aðeins um eitt ár.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-7",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 7",
+      "q": "Hver er innri ávöxtun (IRR) verkefnis B?",
+      "type": "mc",
+      "o": [
+        "15,02%",
+        "18,75%",
+        "11,84%",
+        "75,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>IRR</td><td class=\"eq\">=</td><td>(FV / C)<sup>1/n</sup> − 1</td><td class=\"eq\">=</td><td>(175 / 100)<sup>1/4</sup> − 1</td><td class=\"eq\">=</td><td>15,02%</td></tr></table></div>Eitt innflæði: IRR leysist beint, eins og vextir stakrar greiðslu.<ul class=\"traps\"><li><b>18,75%</b> deilir 75% með 4, eins og um flata vexti væri að ræða.</li><li><b>11,84%</b> notar 5 ár; flæðið kemur í lok árs 4.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-8",
+      "topic": "F9",
+      "level": 3,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 8",
+      "q": "Hver er innri ávöxtun (IRR) verkefnis A?",
+      "type": "mc",
+      "o": [
+        "16,4%",
+        "11,0%",
+        "36,0%",
+        "13,2%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>PVIFA(IRR; 4)</td><td class=\"eq\">=</td><td>100 / 36</td><td class=\"eq\">=</td><td>2,7778</td></tr><tr><td>IRR</td><td class=\"eq\">=</td><td>prófa valkostina</td><td class=\"eq\">=</td><td>16,4%</td></tr></table></div><p>Á prófi: finndu r þar sem PVIFA(r; 4) = 2,778. Við 16,4% er 36 · PVIFA ≈ 100.</p><ul class=\"traps\"><li><b>11,0%</b> er ónúvirt meðalávöxtun (44 / 4 / 100).</li><li><b>36,0%</b> er árlegt flæði sem hlutfall af fjárfestingunni.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-9",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 9",
+      "q": "Hvort verkefnið á Sindri að velja?",
+      "type": "mc",
+      "o": [
+        "B, því NPV þess (23,07 m.kr.) er hærra",
+        "A, því IRR þess (16,4%) er hærri",
+        "A, því endurgreiðslutíminn er styttri",
+        "Bæði, því bæði hafa NPV > 0"
+      ],
+      "a": 0,
+      "e": "Ósamrýmanleg verkefni: hæsta NPV ræður. IRR A er hærri, en B skapar meira virði í krónum við WACC. IRR-reglan getur villt um þegar tímasetning flæðis er ólík.",
+      "case": "K6"
+    },
+    {
+      "id": "K6-10",
+      "topic": "F9",
+      "level": 3,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 10",
+      "q": "Við hvaða ávöxtunarkröfu gefa verkefnin tvö sama NPV (skurðpunktur)?",
+      "type": "mc",
+      "o": [
+        "13,2%",
+        "15,0%",
+        "16,4%",
+        "9,2%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Mismunarflæði B − A</td><td class=\"eq\">=</td><td>0; −36; −36; −36; +139</td></tr><tr><td>Skurðpunktur</td><td class=\"eq\">=</td><td>IRR mismunarflæðisins</td><td class=\"eq\">=</td><td>13,2%</td></tr></table></div><p>Undir 13,2% er B betra (síðbúið flæði vegur meira þegar krafan er lág); yfir honum er A betra. WACC (9,2%) er undir skurðpunktinum, svo B.</p>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-11",
+      "topic": "F9",
+      "level": 1,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 11",
+      "q": "Hver er endurgreiðslutími verkefnis A?",
+      "type": "mc",
+      "o": [
+        "2,78 ár",
+        "4,00 ár",
+        "3,00 ár",
+        "2,28 ár"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Endurgreiðslutími</td><td class=\"eq\">=</td><td>2 + (100 − 72) / 36</td><td class=\"eq\">=</td><td>2,78 ár</td></tr></table></div>B endurgreiðist ekki fyrr en á ári 4. Endurgreiðslutíminn hunsar tímavirði og flæði eftir endurgreiðslu.<ul class=\"traps\"><li><b>2,28 ár</b> deilir því sem vantar (28) með fjárfestingunni í stað flæðis ársins.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K6-12",
+      "topic": "F9",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 12",
+      "q": "Hvernig á að fara með 8 m.kr. markaðsrannsóknina í NPV-útreikningnum?",
+      "type": "mc",
+      "o": [
+        "Sleppa henni: hún er sokkinn kostnaður sem breytist ekki hvort sem verkefnið er valið",
+        "Bæta henni við upphafsfjárfestingu beggja verkefna",
+        "Draga hana aðeins frá NPV verkefnisins sem er valið",
+        "Dreifa henni jafnt á árin 1–4"
+      ],
+      "a": 0,
+      "e": "Aðeins viðbótarsjóðstreymi sem ræðst af ákvörðuninni telst með. Sokkinn kostnaður er þegar greiddur; fórnarkostnaður og sjálfsát teljast hins vegar.",
+      "case": "K6"
+    },
+    {
+      "id": "K6-13",
+      "topic": "F10",
+      "level": 2,
+      "source": "new",
+      "src": "Verkefni Sindra hf., spurning 13",
+      "q": "Hver er ógíruð beta Sindra?",
+      "type": "mc",
+      "o": [
+        "1,00",
+        "0,93",
+        "1,11",
+        "1,96"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>D/E</td><td class=\"eq\">=</td><td>500 / 1.000</td><td class=\"eq\">=</td><td>0,5</td></tr><tr><td>β<sub>Ó</sub></td><td class=\"eq\">=</td><td>β<sub>G</sub> / [1 + (1 − T) · D/E]</td><td class=\"eq\">=</td><td>1,4 / (1 + 0,8 · 0,5)</td><td class=\"eq\">=</td><td>1,00</td></tr></table></div><ul class=\"traps\"><li><b>0,93</b> gleymir skattinum.</li><li><b>1,11</b> notar D/(D + E) í stað D/E.</li></ul>",
+      "case": "K6"
+    },
+    {
+      "id": "K7-1",
+      "topic": "F7",
+      "level": 1,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 1",
+      "q": "Hver var meðalávöxtun Ísfoldar á ári 2021–2025?",
+      "type": "mc",
+      "o": [
+        "8,00%",
+        "40,00%",
+        "6,00%",
+        "7,61%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>R̄</td><td class=\"eq\">=</td><td>(14 − 6 + 20 + 2 + 10) / 5</td><td class=\"eq\">=</td><td>8,00%</td></tr></table></div><ul class=\"traps\"><li><b>40,00%</b> er summan, ekki meðaltalið.</li><li><b>7,61%</b> er rúmfræðilegt meðaltal; spurt er um einfalt meðaltal.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-2",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 2",
+      "q": "Hvert er sögulegt staðalfrávik ávöxtunar Ísfoldar?",
+      "type": "mc",
+      "o": [
+        "10,20%",
+        "9,12%",
+        "104,00",
+        "7,62%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Σ(R − R̄)²</td><td class=\"eq\">=</td><td>36 + 196 + 144 + 36 + 4</td><td class=\"eq\">=</td><td>416</td></tr><tr><td>s</td><td class=\"eq\">=</td><td>√(416 / (5 − 1))</td><td class=\"eq\">=</td><td>10,20%</td></tr></table></div><ul class=\"traps\"><li><b>9,12%</b> deilir með T í stað T − 1; sögulegt úrtak deilir með T − 1.</li><li><b>104,00</b> er dreifnin.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-3",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 3",
+      "q": "Hver er fráviksstuðull (CV) Ísfoldar?",
+      "type": "mc",
+      "o": [
+        "1,27",
+        "0,78",
+        "1,14",
+        "13,00"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>CV</td><td class=\"eq\">=</td><td>s / R̄</td><td class=\"eq\">=</td><td>10,20 / 8</td><td class=\"eq\">=</td><td>1,27</td></tr></table></div>Áhætta á hverja einingu ávöxtunar.<ul class=\"traps\"><li><b>0,78</b> deilir öfugt.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-4",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 4",
+      "q": "Ef ávöxtun Ísfoldar er normaldreifð með sama meðaltal og staðalfrávik og áður, á hvaða bili lendir hún með um 95% líkum?",
+      "type": "mc",
+      "o": [
+        "−12,40% til 28,40%",
+        "−2,20% til 18,20%",
+        "−22,59% til 38,59%",
+        "−10,24% til 26,24%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>95% bil</td><td class=\"eq\">=</td><td>R̄ ± 2s</td><td class=\"eq\">=</td><td>8% ± 2 · 10,20%</td><td class=\"eq\">=</td><td>−12,40% til 28,40%</td></tr></table></div>±1s nær yfir um 68%, ±2s um 95% og ±3s um 99,7%.<ul class=\"traps\"><li><b>−2,20% til 18,20%</b> er ±1s (68%).</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-5",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 5",
+      "q": "Hver er samdreifni (Cov) ávöxtunar Ísfoldar og markaðarins, sem tugabrot?",
+      "type": "mc",
+      "o": [
+        "0,0076",
+        "0,0061",
+        "0,0058",
+        "0,0104"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Σ(R<sub>I</sub> − R̄<sub>I</sub>)(R<sub>M</sub> − R̄<sub>M</sub>)</td><td class=\"eq\">=</td><td>6·4 + (−14)(−12) + 12·8 + (−6)(−2) + 2·2</td><td class=\"eq\">=</td><td>304 (%²)</td></tr><tr><td>Cov</td><td class=\"eq\">=</td><td>304 / 4</td><td class=\"eq\">=</td><td>76 %² = 0,0076</td></tr></table></div><ul class=\"traps\"><li><b>0,0061</b> deilir með T = 5.</li><li><b>0,0058</b> er dreifni markaðarins.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-6",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 6",
+      "q": "Hver er beta Ísfoldar út frá sögulegu gögnunum?",
+      "type": "mc",
+      "o": [
+        "1,31",
+        "0,98",
+        "1,34",
+        "0,76"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>σ<sub>M</sub>²</td><td class=\"eq\">=</td><td>(16 + 144 + 64 + 4 + 4) / 4</td><td class=\"eq\">=</td><td>58</td></tr><tr><td>β</td><td class=\"eq\">=</td><td>Cov / σ<sub>M</sub>²</td><td class=\"eq\">=</td><td>76 / 58</td><td class=\"eq\">=</td><td>1,31</td></tr></table></div><ul class=\"traps\"><li><b>0,98</b> er fylgnin.</li><li><b>1,34</b> er s<sub>I</sub> / s<sub>M</sub>; það er beta aðeins ef fylgnin er 1.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-7",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 7",
+      "q": "Hver er fylgni (ρ) ávöxtunar Ísfoldar og markaðarins?",
+      "type": "mc",
+      "o": [
+        "0,98",
+        "1,31",
+        "0,78",
+        "0,73"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>ρ</td><td class=\"eq\">=</td><td>Cov / (s<sub>I</sub> · s<sub>M</sub>)</td><td class=\"eq\">=</td><td>76 / (10,20 · 7,62)</td><td class=\"eq\">=</td><td>0,98</td></tr></table></div>Fylgni er alltaf á milli −1 og 1; beta getur verið hvað sem er.",
+      "case": "K7"
+    },
+    {
+      "id": "K7-8",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 8",
+      "q": "Hver er ávöxtunarkrafa Ísfoldar samkvæmt CAPM, með betunni úr gögnunum?",
+      "type": "mc",
+      "o": [
+        "10,55%",
+        "15,79%",
+        "11,79%",
+        "8,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>k</td><td class=\"eq\">=</td><td>4% + 1,31 · (9% − 4%)</td><td class=\"eq\">=</td><td>10,55%</td></tr></table></div><ul class=\"traps\"><li><b>15,79%</b> notar markaðsávöxtunina (9%) sem áhættuálag.</li><li><b>8,00%</b> er söguleg meðalávöxtun, ekki krafa.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-9",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 9",
+      "q": "Hvað segir spá greiningaraðilans (12%) um hlutabréf Ísfoldar?",
+      "type": "mc",
+      "o": [
+        "Þau eru vanmetin: vænt ávöxtun (12%) er yfir kröfunni (10,55%), svo kaupa",
+        "Þau eru ofmetin: vænt ávöxtun (12%) er yfir kröfunni (10,55%), svo selja",
+        "Þau eru rétt verðlögð, því beta er yfir 1",
+        "Þau eru ofmetin, því söguleg ávöxtun (8%) er undir spánni"
+      ],
+      "a": 0,
+      "e": "Vænt ávöxtun > krafa ⇒ vanmetið: verðið er of lágt miðað við væntingarnar og á eftir að hækka.",
+      "case": "K7"
+    },
+    {
+      "id": "K7-10",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 10",
+      "q": "Hver var heildarávöxtun Ísfoldar yfir öll fimm árin (með vaxtavöxtum)?",
+      "type": "mc",
+      "o": [
+        "44,28%",
+        "40,00%",
+        "46,93%",
+        "8,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>R</td><td class=\"eq\">=</td><td>1,14 · 0,94 · 1,20 · 1,02 · 1,10 − 1</td><td class=\"eq\">=</td><td>44,28%</td></tr></table></div><ul class=\"traps\"><li><b>40,00%</b> leggur árin saman í stað þess að margfalda.</li><li><b>46,93%</b> ávaxtar meðaltalið.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-11",
+      "topic": "F5",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 11",
+      "q": "Hver var ávöxtun Ísfoldar á ársgrundvelli yfir fimm árin (rúmfræðilegt meðaltal)?",
+      "type": "mc",
+      "o": [
+        "7,61%",
+        "8,00%",
+        "8,86%",
+        "9,60%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>Á ári</td><td class=\"eq\">=</td><td>(1 + 44,28%)<sup>1/5</sup> − 1</td><td class=\"eq\">=</td><td>7,61%</td></tr></table></div>Rúmfræðilegt meðaltal er alltaf lægra en einfalt meðaltal þegar ávöxtunin sveiflast.<ul class=\"traps\"><li><b>8,86%</b> deilir heildarávöxtuninni með 5.</li><li><b>8,00%</b> er einfalt meðaltal.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-12",
+      "topic": "F7",
+      "level": 2,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 12",
+      "q": "Fjárfestir setur 70% í Ísfold og 30% í skuldabréfasjóðinn. Hver er vænt ávöxtun safnsins, miðað við spá greiningaraðilans?",
+      "type": "mc",
+      "o": [
+        "9,90%",
+        "7,10%",
+        "8,50%",
+        "17,00%"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>E(R<sub>p</sub>)</td><td class=\"eq\">=</td><td>0,7 · 12% + 0,3 · 5%</td><td class=\"eq\">=</td><td>9,90%</td></tr></table></div><ul class=\"traps\"><li><b>7,10%</b> víxlar vigtunum.</li><li><b>8,50%</b> er einfalt meðaltal án vigta.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-13",
+      "topic": "F7",
+      "level": 3,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 13",
+      "q": "Hvert er staðalfrávik safnsins (70% Ísfold, 30% skuldabréfasjóður), með sögulega staðalfrávikinu fyrir Ísfold?",
+      "type": "mc",
+      "o": [
+        "7,01%",
+        "8,04%",
+        "7,20%",
+        "49,20"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>σ<sub>p</sub>²</td><td class=\"eq\">=</td><td>0,7² · 104,00 + 0,3² · 3² + 2 · 0,7 · 0,3 · (−0,2) · 10,20 · 3</td><td class=\"eq\">=</td><td>49,20</td></tr><tr><td>σ<sub>p</sub></td><td class=\"eq\">=</td><td>7,01%</td></tr></table></div>Neikvæð fylgni lækkar áhættu safnsins enn frekar.<ul class=\"traps\"><li><b>8,04%</b> er vegið meðaltal staðalfrávikanna (á aðeins við ef ρ = 1).</li><li><b>7,20%</b> sleppir fylgniliðnum.</li><li><b>49,20</b> er dreifnin.</li></ul>",
+      "case": "K7"
+    },
+    {
+      "id": "K7-14",
+      "topic": "F7",
+      "level": 1,
+      "source": "new",
+      "src": "Ísfold hf. og markaðurinn, spurning 14",
+      "q": "Hver er beta safnsins (70% Ísfold, 30% skuldabréfasjóður)?",
+      "type": "mc",
+      "o": [
+        "0,95",
+        "1,41",
+        "0,71",
+        "0,92"
+      ],
+      "a": 0,
+      "e": "<div class=\"f\"><table class=\"cl\"><tr><td>β<sub>p</sub></td><td class=\"eq\">=</td><td>0,7 · 1,31 + 0,3 · 0,1</td><td class=\"eq\">=</td><td>0,95</td></tr></table></div>Beta safns er vegið meðaltal.<ul class=\"traps\"><li><b>0,92</b> gleymir betu sjóðsins.</li></ul>",
+      "case": "K7"
     }
   ],
   "cases": {
@@ -2496,6 +3468,22 @@ export const meta = {
     "K3": {
       "title": "Jökull hf. og eignasafnið",
       "html": "<p>Jökull hf. greiddi nýlega 4,00 kr. í arð á hlut. Greiningaraðilar vænta 10% vaxtar arðs næstu tvö árin og 4% árlegs vaxtar eftir það til frambúðar. Beta Jökuls er 1,2, áhættulausir vextir 4% og vænt ávöxtun markaðarins 10%.</p>\n<p>Gengi Jökuls í Kauphöllinni er 60 kr. á hlut. Fyrir ári var það 52 kr. og arðurinn (4 kr.) var greiddur á árinu. Hagnaður á hlut síðustu 12 mánuði var 8 kr.</p>\n<p>Sviðsmyndir fyrir ávöxtun Jökuls næsta árið:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Sviðsmynd</th><th>Líkur</th><th>Ávöxtun</th></tr></thead><tbody><tr><th>Samdráttur</th><td class=\"mono\">0,25</td><td class=\"mono\">−12%</td></tr><tr><th>Venjulegt árferði</th><td class=\"mono\">0,50</td><td class=\"mono\">12%</td></tr><tr><th>Uppsveifla</th><td class=\"mono\">0,25</td><td class=\"mono\">30%</td></tr></tbody></table></div>\n<p>Skuldabréfasjóður: vænt ávöxtun 5%, staðalfrávik 4% og beta 0,2. Fylgni milli Jökuls og sjóðsins er 0,2.</p>"
+    },
+    "K4": {
+      "title": "Íbúðakaup Söru",
+      "html": "<p>Sara kaupir íbúð á 70 m.kr. Hún á 14 m.kr. í útborgun og tekur 56 m.kr. lán til 25 ára. Bankinn býður tvo kosti:</p>\n<ul><li><b>Óverðtryggt jafngreiðslulán</b> með 8,5% föstum nafnvöxtum á ári, greitt mánaðarlega (vextir 8,5%/12 á mánuði, 300 greiðslur).</li>\n<li><b>Verðtryggt lán</b> með 3,9% föstum raunvöxtum; höfuðstóllinn hækkar með vísitölu neysluverðs.</li></ul>\n<p>Seðlabankinn spáir 3,5% verðbólgu á ári næstu árin.</p>"
+    },
+    "K5": {
+      "title": "Kári og Hekla hf.",
+      "html": "<p>Kári keypti 2.000 hluti í Heklu hf. á 4.000 kr. á hlut (8 m.kr.). Hann lagði fram 4 m.kr. í eigið fé og fékk 4 m.kr. að láni hjá verðbréfafyrirtæki á 8% ársvöxtum. Viðhaldskrafan er 30%. Hekla greiðir ekki arð.</p>\n<p>Í Kauphöllinni er kauptilboð (bid) í Heklu nú 3.980 kr. og sölutilboð (ask) 4.020 kr.</p>\n<p>Valréttir á Heklu til eins árs: kaupréttur með innlausnarverð 4.200 kr. kostar 150 kr. á hlut og söluréttur með innlausnarverð 3.800 kr. kostar 120 kr. á hlut.</p>\n<p>Hekla var skráð á markað fyrir ári. Þá voru seldar 5 milljónir nýrra hluta á útboðsverðinu 3.200 kr., þóknun fjárfestingarbankans (spread) var 4% og gengið í lok fyrsta viðskiptadags var 3.520 kr.</p>"
+    },
+    "K6": {
+      "title": "Verkefni Sindra hf.",
+      "html": "<p>Sindri hf. hefur 4 milljónir hluta útistandandi á genginu 250 kr. Bókfært eigið fé er 400 m.kr. Vaxtaberandi skuldir eru 500 m.kr. að markaðsvirði; ávöxtunarkrafa (YTM) skuldabréfa Sindra er 7% en nafnvextir þeirra 6%. Tekjuskattur er 20%, áhættulausir vextir 4%, áhættuálag markaðarins 5% og beta hlutabréfa Sindra 1,4.</p>\n<p>Sindri getur aðeins ráðist í annað af tveimur verkefnum (ósamrýmanleg). Bæði hafa sömu áhættu og fyrirtækið í heild. Sjóðstreymi eftir skatt, m.kr.:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><th>Verkefni A</th><td class=\"mono\">−100</td><td class=\"mono\">36</td><td class=\"mono\">36</td><td class=\"mono\">36</td><td class=\"mono\">36</td></tr><tr><th>Verkefni B</th><td class=\"mono\">−100</td><td class=\"mono\">0</td><td class=\"mono\">0</td><td class=\"mono\">0</td><td class=\"mono\">175</td></tr></tbody></table></div>\n<p>Sindri hefur þegar greitt 8 m.kr. fyrir markaðsrannsókn vegna verkefnanna.</p>"
+    },
+    "K7": {
+      "title": "Ísfold hf. og markaðurinn",
+      "html": "<p>Árleg ávöxtun hlutabréfa Ísfoldar hf. og markaðsvísitölunnar síðustu fimm ár:</p>\n<div class=\"scroll\"><table class=\"tt\"><thead><tr><th>Ár</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><th>Ísfold</th><td class=\"mono\">14%</td><td class=\"mono\">−6%</td><td class=\"mono\">20%</td><td class=\"mono\">2%</td><td class=\"mono\">10%</td></tr><tr><th>Markaðurinn</th><td class=\"mono\">10%</td><td class=\"mono\">−6%</td><td class=\"mono\">14%</td><td class=\"mono\">4%</td><td class=\"mono\">8%</td></tr></tbody></table></div>\n<p>Áhættulausir vextir eru 4% og spáð er að markaðurinn skili 9% næsta ár. Greiningaraðili spáir 12% ávöxtun Ísfoldar næsta ár.</p>\n<p>Skuldabréfasjóður hefur vænta ávöxtun 5%, staðalfrávik 3% og beta 0,1. Fylgni sjóðsins við Ísfold er −0,2.</p>"
     }
   },
   "rewrite": {

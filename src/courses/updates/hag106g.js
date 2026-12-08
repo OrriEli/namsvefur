@@ -3,7 +3,8 @@
 //      upplýsingar og síðan 10–15 spurningar sem byggja á þeim; hluti 3 eru sjálfstæðar spurningar.
 //   2. Lokapróf 2020 (43 spurningar, 50 stig; spurningar með fleiri liðum eru klofnar í a, b, c) og allt miðannarprófið
 //      6. okt. 2026 (30 krossar; 26 sleppt því tveir valkostir eru réttir).
-//   3. Þrír hlutar á sniði prófsins (K1–K3): upplýsingar + 12–13 spurningar. Tölurnar eru reiknaðar hér, ekki slegnar inn.
+//   3. Sjö hlutar á sniði prófsins (K1–K3, og K4–K7 frá 8. des.): upplýsingar + 12–14 spurningar. Tölurnar eru reiknaðar
+//      hér, ekki slegnar inn.
 //   4. Prófsnið: „Eins og lokaprófið“ (tveir hlutar + 21 sjálfstæð), gömlu prófin tvö og reikningapróf úr rafölunum.
 // Svör gömlu prófanna eru reiknuð sjálfstætt (enginn svarlykill fylgdi); valkostir eru orðréttir nema augljósar prentvillur.
 
@@ -542,6 +543,282 @@ ${tbl(['Sviðsmynd', 'Líkur', 'Ávöxtun'], [['Samdráttur', '0,25', '−12%'],
   part('K3', 13, 'F7', 2, 'Hver er beta safnsins (60% Jökull, 40% skuldabréfasjóður)?',
     [fmt(w * b + (1 - w) * 0.2), fmt((b + 0.2) / 2), fmt(b + 0.2), fmt(w * b)],
     calc([['β<sub>p</sub>', 'Σ w<sub>i</sub>β<sub>i</sub>', '0,6 · 1,2 + 0,4 · 0,2', fmt(w * b + (1 - w) * 0.2)]]) + 'Beta safns er vegið meðaltal, ólíkt staðalfrávikinu.');
+}
+
+// ---------- K4: íbúðakaup, verðtryggt eða óverðtryggt lán (bætt við 8. des. 2026) ----------
+CASES.K4 = {
+  title: 'Íbúðakaup Söru',
+  html: `<p>Sara kaupir íbúð á 70 m.kr. Hún á 14 m.kr. í útborgun og tekur 56 m.kr. lán til 25 ára. Bankinn býður tvo kosti:</p>
+<ul><li><b>Óverðtryggt jafngreiðslulán</b> með 8,5% föstum nafnvöxtum á ári, greitt mánaðarlega (vextir 8,5%/12 á mánuði, 300 greiðslur).</li>
+<li><b>Verðtryggt lán</b> með 3,9% föstum raunvöxtum; höfuðstóllinn hækkar með vísitölu neysluverðs.</li></ul>
+<p>Seðlabankinn spáir 3,5% verðbólgu á ári næstu árin.</p>`
+};
+{
+  const L = 56e6, r = 0.085 / 12, n = 300, pmt = L * r / (1 - (1 + r) ** -n), I1 = L * r;
+  const B60 = pmt * pva(r, n - 60), pmtY = L / pva(0.085, 25), B5Y = pmtY * pva(0.085, 20);
+  const ear = (1 + r) ** 12 - 1, star = 1.085 / 1.039 - 1, real = 1.085 / 1.035 - 1;
+  const fvifa = (1.06 ** 5 - 1) / 0.06, save = 14 / fvifa;
+  const mkr = (x, d = 2) => fmt(x, d) + ' m.kr.';
+
+  part('K4', 1, 'F2', 1, 'Hvert er veðsetningarhlutfall (LTV) íbúðarinnar við kaupin?',
+    ['80,00%', '20,00%', '125,00%', '25,00%'],
+    calc([['LTV', 'lán / virði', '56 / 70', '80,00%']]) + traps(['<b>20,00%</b> er eiginfjárhlutfallið (14 / 70).', '<b>25,00%</b> deilir eigin fé með láninu (14 / 56).']));
+  part('K4', 2, 'F2', 2, 'Íbúðaverð lækkar um 15%. Hvert verður veðsetningarhlutfallið?',
+    [pct(56 / 59.5), '95,00%', '68,00%', '80,00%'],
+    calc([['Nýtt virði', '70 · (1 − 0,15)', '59,5 m.kr.'], ['LTV', '56 / 59,5', pct(56 / 59.5)]]) + 'Lánið breytist ekki þótt verðið falli; hlutfallið hækkar.' +
+    traps(['<b>95,00%</b> leggur lækkunina við hlutfallið (80 + 15).', '<b>68,00%</b> margfaldar hlutfallið með 0,85 í stað þess að deila.']));
+  part('K4', 3, 'F2', 2, 'Hversu mörg prósent af eigin fé sínu í íbúðinni tapar Sara við 15% lækkunina?',
+    ['−75,00%', '−15,00%', '−18,75%', '−10,50%'],
+    calc([['EF fyrir', '70 − 56', '14 m.kr.'], ['EF eftir', '59,5 − 56', '3,5 m.kr.'], ['Breyting', '3,5 / 14 − 1', '−75,00%']]) +
+    'Gírun: með 80% láni magnast 15% verðlækkun fimmfalt á eigið fé (15% · 70 / 14).' +
+    traps(['<b>−15,00%</b> er breyting íbúðaverðsins, ekki eigin fjárins.', '<b>−18,75%</b> deilir tapinu (10,5 m.kr.) með láninu.']));
+  part('K4', 4, 'F2', 1, 'Hversu mikið má íbúðaverðið lækka áður en eigið fé Söru í íbúðinni verður að engu?',
+    ['20,00%', '80,00%', '25,00%', '14,00%'],
+    calc([['Hámarksfall', '1 − LTV', '1 − 0,80', '20,00%']]) + traps(['<b>25,00%</b> deilir eigin fé með láninu (14 / 56).']));
+  part('K4', 5, 'F4', 2, 'Hver er mánaðarleg greiðsla af óverðtryggða láninu?',
+    [kr(pmt), kr(pmtY / 12), kr(L / n + I1), kr(L / n)],
+    calc([['r', '0,085 / 12', fmt(r, 6)], ['PMT', `56.000.000 · r / [1 − (1 + r)<sup>−300</sup>]`, kr(pmt)]]) +
+    traps([`<b>${kr(pmtY / 12)}</b> reiknar árlega greiðslu (8,5%, 25 greiðslur) og deilir með 12.`, `<b>${kr(L / n + I1)}</b> er fyrsta greiðsla láns með jöfnum afborgunum, ekki jafngreiðsluláns.`]));
+  part('K4', 6, 'F4', 2, 'Hve mikið af fyrstu mánaðarlegu greiðslunni er afborgun af höfuðstólnum?',
+    [kr(pmt - I1), kr(I1), kr(L / n), kr(pmt)],
+    calc([['Vextir 1. mánaðar', '56.000.000 · 0,085 / 12', kr(I1)], ['Afborgun', `${kr(pmt)} − ${kr(I1)}`, kr(pmt - I1)]]) +
+    'Í jafngreiðsluláni eru vextirnir stærsti hluti fyrstu greiðslnanna; afborgunin vex með tímanum.' +
+    traps([`<b>${kr(I1)}</b> eru vextirnir, ekki afborgunin.`, `<b>${kr(L / n)}</b> er afborgun láns með jöfnum afborgunum.`]));
+  part('K4', 7, 'F4', 3, 'Hverjar eru eftirstöðvar óverðtryggða lánsins eftir 5 ár (60 greiðslur)?',
+    [mkr(B60 / 1e6), mkr(L * 20 / 25 / 1e6), mkr((L - 60 * pmt) / 1e6), mkr(B5Y / 1e6)],
+    calc([['B<sub>60</sub>', 'PMT · PVIFA(r; 300 − 60)', `${kr(pmt)} · [1 − (1 + r)<sup>−240</sup>] / r`, mkr(B60 / 1e6)]]) +
+    'Eftirstöðvar = núvirði þeirra greiðslna sem eftir eru. Eftir 5 af 25 árum hefur Sara aðeins greitt um 7% af höfuðstólnum.' +
+    traps([`<b>${mkr(L * 20 / 25 / 1e6)}</b> gerir ráð fyrir jöfnum afborgunum.`, `<b>${mkr((L - 60 * pmt) / 1e6)}</b> dregur allar greiðslurnar frá, líka vextina.`, `<b>${mkr(B5Y / 1e6)}</b> reiknar með árlegum greiðslum; lánið er greitt mánaðarlega.`]));
+  part('K4', 8, 'F4', 2, 'Hverjir eru virkir ársvextir (EAR) óverðtryggða lánsins?',
+    [pct(ear), '8,50%', pct(Math.exp(0.085) - 1), pct(r)],
+    calc([['EAR', '(1 + 0,085/12)<sup>12</sup> − 1', pct(ear)]]) + traps([`<b>${pct(Math.exp(0.085) - 1)}</b> eru samfelldir vextir (e<sup>0,085</sup> − 1).`, `<b>${pct(r)}</b> eru vextir á mánuði.`]));
+  part('K4', 9, 'F3', 2, 'Við hvaða verðbólgu eru lánin tvö jafndýr (jafnstöðuverðbólga)?',
+    [pct(star), '4,60%', '3,50%', pct(1.085 * 1.039 - 1)],
+    calc([['π*', '1,085 / 1,039 − 1', pct(star)]]) + 'Sérvenja námskeiðsins: jafnstöðuverðbólga með nákvæmri Fisher.' +
+    traps(['<b>4,60%</b> er nálgunin 8,5 − 3,9.', '<b>3,50%</b> er spá Seðlabankans, ekki jafnstöðuverðbólgan.']));
+  part('K4', 10, 'F3', 2, 'Hvort lánið er hagstæðara fyrir Söru ef spá Seðlabankans gengur eftir?',
+    [`Verðtryggða lánið, því vænt verðbólga (3,5%) er undir jafnstöðuverðbólgunni (${pct(star)})`, `Óverðtryggða lánið, því vænt verðbólga (3,5%) er undir jafnstöðuverðbólgunni (${pct(star)})`, 'Óverðtryggða lánið, því höfuðstóll þess hækkar ekki með verðbólgu', 'Lánin eru jafndýr, því raunvextir eru alltaf þeir sömu'],
+    `π &lt; π*: verðbætur og raunvextir verðtryggða lánsins (um 1,039 · 1,035 − 1 = ${pct(1.039 * 1.035 - 1)}) verða lægri en 8,5% nafnvextirnir. Lántaki velur óverðtryggt þegar π > π*. Verðtryggða lánið ber þó verðbólguáhættuna.`);
+  part('K4', 11, 'F3', 2, 'Hverjir eru væntir raunvextir óverðtryggða lánsins ef verðbólgan verður 3,5%?',
+    [pct(real), '5,00%', '3,90%', pct(1.085 * 1.035 - 1)],
+    calc([['r', '1,085 / 1,035 − 1', pct(real)]]) + 'Sérvenja námskeiðsins: raunvextir láns með nákvæmri Fisher.' + traps(['<b>5,00%</b> er nálgunin 8,5 − 3,5.']));
+  part('K4', 12, 'F3', 3, 'Sara tekur verðtryggða lánið og verðbólgan fyrsta árið er 3,5%. Hverjir eru vextir ársins ef þeir eru reiknaðir einu sinni, í lok árs, af verðbættum höfuðstól (engar afborganir)?',
+    [mkr(L * 1.035 * 0.039 / 1e6), mkr(L * 0.039 / 1e6), mkr(L * 0.035 / 1e6), mkr(L * 0.074 / 1e6)],
+    calc([['Verðbættur höfuðstóll', '56 · 1,035', '57,96 m.kr.'], ['Vextir', '57,96 · 0,039', mkr(L * 1.035 * 0.039 / 1e6)]]) +
+    'Verðtryggt: höfuðstóllinn er verðbættur og raunvextirnir reiknast af verðbættum höfuðstól.' +
+    traps([`<b>${mkr(L * 0.039 / 1e6)}</b> reiknar vextina af upphaflegum höfuðstól.`, `<b>${mkr(L * 0.035 / 1e6)}</b> eru verðbæturnar, ekki vextirnir.`]));
+  part('K4', 13, 'F4', 2, 'Hve mikið hefði Sara þurft að leggja inn í lok hvers árs í 5 ár, á 6% vöxtum, til að eiga 14 m.kr. í útborgun?',
+    [mkr(save, 3), mkr(14 / 5, 3), mkr(14 / pva(0.06, 5), 3), mkr(save / 1.06, 3)],
+    calc([['FVIFA(6%; 5)', '(1,06<sup>5</sup> − 1) / 0,06', fmt(fvifa, 4)], ['PMT', `14 / ${fmt(fvifa, 4)}`, mkr(save, 3)]]) +
+    traps([`<b>${mkr(14 / pva(0.06, 5), 3)}</b> notar PVIFA; 14 m.kr. eru framtíðarvirði.`, `<b>${mkr(save / 1.06, 3)}</b> á við ef lagt er inn í <b>upphafi</b> hvers árs.`]));
+}
+
+// ---------- K5: hlutabréfaviðskipti, gírun, valréttir og útboð (bætt við 8. des. 2026) ----------
+CASES.K5 = {
+  title: 'Kári og Hekla hf.',
+  html: `<p>Kári keypti 2.000 hluti í Heklu hf. á 4.000 kr. á hlut (8 m.kr.). Hann lagði fram 4 m.kr. í eigið fé og fékk 4 m.kr. að láni hjá verðbréfafyrirtæki á 8% ársvöxtum. Viðhaldskrafan er 30%. Hekla greiðir ekki arð.</p>
+<p>Í Kauphöllinni er kauptilboð (bid) í Heklu nú 3.980 kr. og sölutilboð (ask) 4.020 kr.</p>
+<p>Valréttir á Heklu til eins árs: kaupréttur með innlausnarverð 4.200 kr. kostar 150 kr. á hlut og söluréttur með innlausnarverð 3.800 kr. kostar 120 kr. á hlut.</p>
+<p>Hekla var skráð á markað fyrir ári. Þá voru seldar 5 milljónir nýrra hluta á útboðsverðinu 3.200 kr., þóknun fjárfestingarbankans (spread) var 4% og gengið í lok fyrsta viðskiptadags var 3.520 kr.</p>`
+};
+{
+  const n = 2000, L = 4e6, P0 = 4000, E0 = 4e6, i = 0.08;
+  const roe = P => (P * n - L * (1 + i)) / E0 - 1, roe0 = P => (P * n - L) / E0 - 1;
+  const call = 4200 - 4000, ann = 1.075 ** 3 - 1;
+
+  part('K5', 1, 'F6', 2, 'Gengi Heklu fellur í 3.000 kr. Hvert er eiginfjárhlutfall (margin) Kára á reikningnum, áður en vextir bætast við?',
+    [pct((3000 * n - L) / (3000 * n)), '25,00%', '50,00%', pct(L / (3000 * n))],
+    calc([['Margin', '(P · n − L) / (P · n)', '(6.000.000 − 4.000.000) / 6.000.000', pct((3000 * n - L) / (3000 * n))]]) + 'Enn yfir 30% viðhaldskröfunni, svo ekkert veðkall.' +
+    traps(['<b>25,00%</b> er lækkun gengisins.', `<b>${pct(L / (3000 * n))}</b> er hlutfall lánsins af virðinu.`]));
+  part('K5', 2, 'F6', 2, 'Við hvaða gengi fær Kári veðkall? Horfðu fram hjá vöxtum lánsins.',
+    [kr(L / (n * 0.7), 2), kr(4000 * 0.7, 2), kr(L / n, 2), kr(L * 1.08 / (n * 0.7), 2)],
+    calc([['P*', 'L / [n · (1 − mm)]', '4.000.000 / (2.000 · 0,70)', kr(L / (n * 0.7), 2)]]) +
+    traps(['<b>2.800,00 kr.</b> margfaldar kaupverðið með 0,7; veðkallið ræðst af láninu, ekki kaupverðinu.', `<b>${kr(L * 1.08 / (n * 0.7), 2)}</b> notar skuldina eftir eitt ár með vöxtum; hér er horft fram hjá vöxtunum.`]));
+  part('K5', 3, 'F6', 2, 'Kári selur eftir eitt ár á 4.400 kr. og greiðir lánið með vöxtum. Hver er ávöxtun hans á eigið fé?',
+    [pct(roe(4400)), pct(roe0(4400)), '10,00%', '4,00%'],
+    calc([['EF<sub>1</sub>', '4.400 · 2.000 − 4.000.000 · 1,08', '8.800.000 − 4.320.000', kr(4400 * n - L * 1.08)], ['R<sub>EF</sub>', '4.480.000 / 4.000.000 − 1', pct(roe(4400))]]) +
+    traps([`<b>${pct(roe0(4400))}</b> sleppir vöxtunum af láninu.`, '<b>10,00%</b> er ávöxtun bréfsins sjálfs, án gírunar.']));
+  part('K5', 4, 'F6', 2, 'Ef gengið væri í staðinn 3.600 kr. eftir eitt ár, hver yrði ávöxtun Kára á eigið fé (lánið greitt með vöxtum)?',
+    [pct(roe(3600)), pct(roe0(3600)), '−10,00%', '−14,00%'],
+    calc([['EF<sub>1</sub>', '3.600 · 2.000 − 4.320.000', kr(3600 * n - L * 1.08)], ['R<sub>EF</sub>', '2.880.000 / 4.000.000 − 1', pct(roe(3600))]]) +
+    'Gírun magnar bæði hagnað og tap: −10% á bréfið verður −28% á eigið fé.' + traps([`<b>${pct(roe0(3600))}</b> sleppir vöxtunum.`]));
+  part('K5', 5, 'F6', 1, 'Hvert er verðbilið (spread) í Heklu sem hlutfall?',
+    ['1,00%', pct(40 / 3980), '2,00%', '0,50%'],
+    calc([['Spread', '(ask − bid) / [(ask + bid)/2]', '40 / 4.000', '1,00%']]) + traps([`<b>${pct(40 / 3980)}</b> deilir með kauptilboðinu, ekki miðgildinu.`, '<b>0,50%</b> er hálft bilið.']));
+  part('K5', 6, 'F6', 2, 'Lilja skortselur 1.000 hluti í Heklu á núverandi markaði og kaupir þá til baka þremur mánuðum síðar á 3.600 kr. Hver er hagnaður hennar (án kostnaðar)?',
+    [kr(380000), kr(400000), kr(420000), kr(-380000)],
+    calc([['Hagnaður', '(P<sub>sala</sub> − P<sub>kaup</sub>) · n', '(3.980 − 3.600) · 1.000', kr(380000)]]) +
+    'Sá sem selur fær kauptilboðið (bid). Skortsali hagnast þegar verðið lækkar; hámarkstap hans er ótakmarkað.' +
+    traps(['<b>420.000 kr.</b> selur á sölutilboðinu (ask); seljandi fær bid.', '<b>400.000 kr.</b> notar miðgildið 4.000 kr.']));
+  part('K5', 7, 'F6', 2, 'Gengi Heklu er 4.400 kr. á lokadegi kaupréttarins. Hver er hagnaður kaupanda kaupréttarins á hlut?',
+    ['50 kr.', '200 kr.', '400 kr.', '−150 kr.'],
+    calc([['Virði', 'max(4.400 − 4.200; 0)', '200 kr.'], ['Hagnaður', '200 − 150', '50 kr.']]) + traps(['<b>200 kr.</b> er virði réttarins, ekki hagnaðurinn: iðgjaldið gleymist.']));
+  part('K5', 8, 'F6', 1, 'Við hvaða gengi á lokadegi er kaupandi kaupréttarins á sléttu (jafnvægisverð)?',
+    ['4.350 kr.', '4.200 kr.', '4.050 kr.', '4.150 kr.'],
+    calc([['Jafnvægisverð kauprétts', 'K + iðgjald', '4.200 + 150', '4.350 kr.']]) + traps(['<b>4.050 kr.</b> er reglan fyrir sölurétt (K − iðgjald).']));
+  part('K5', 9, 'F6', 3, 'Fjárfestir á hlut í Heklu sem hann keypti á 4.000 kr. og kaupir söluréttinn (K = 3.800 kr.) til að verja sig. Hver er hagnaður hans á hlut ef gengið er 3.500 kr. á lokadegi?',
+    ['−320 kr.', '−500 kr.', '−200 kr.', '−620 kr.'],
+    calc([['Hlutur', '3.500 − 4.000', '−500'], ['Söluréttur', 'max(3.800 − 3.500; 0) − 120', '180'], ['Samtals', '−500 + 180', '−320 kr.']]) +
+    'Varinn söluréttur: tapið getur aldrei orðið meira en 4.000 − 3.800 + 120 = 320 kr., sama hve langt gengið fellur.' +
+    traps(['<b>−500 kr.</b> sleppir söluréttinum.', '<b>−200 kr.</b> gleymir iðgjaldinu.']));
+  part('K5', 10, 'F6', 1, 'Hvert er hámarkstap þess sem <b>selur</b> (skrifar) kaupréttinn á Heklu?',
+    ['Ótakmarkað', '150 kr. á hlut', '4.200 kr. á hlut', '4.350 kr. á hlut'],
+    'Seljandi kaupréttar fær iðgjaldið (150 kr.) en verður að afhenda hlutinn á 4.200 kr. hve hátt sem gengið fer. Hámarkstap <b>kaupanda</b> er iðgjaldið.');
+  part('K5', 11, 'F6', 1, 'Hver var undirverðlagningin í útboði Heklu?',
+    ['10,00%', pct(320 / 3520), '4,00%', '6,00%'],
+    calc([['Undirverðlagning', '(P<sub>1</sub> − P<sub>útb</sub>) / P<sub>útb</sub>', '(3.520 − 3.200) / 3.200', '10,00%']]) + traps([`<b>${pct(320 / 3520)}</b> deilir með lokagenginu.`, '<b>4,00%</b> er þóknun bankans.']));
+  part('K5', 12, 'F6', 2, 'Hve mikið fékk Hekla í sinn hlut úr útboðinu, áður en beinn kostnaður er dreginn frá?',
+    ['15,36 ma.kr.', '16,00 ma.kr.', '0,64 ma.kr.', fmt(3520 * 0.96 * 5 / 1000) + ' ma.kr.'],
+    calc([['Hekla fær', 'P<sub>útb</sub> · (1 − s) · n', '3.200 · 0,96 · 5.000.000', '15,36 ma.kr.']]) + 'Bankinn heldur eftir 4% (0,64 ma.kr.). Undirverðlagningin er óbeinn kostnaður sem Hekla fær aldrei.' +
+    traps(['<b>16,00 ma.kr.</b> er heildarandvirðið fyrir þóknun.', '<b>16,90 ma.kr.</b> notar gengi fyrsta dags.']));
+  part('K5', 13, 'F5', 2, 'Gengi Heklu hækkar úr 4.000 kr. í 4.300 kr. á fjórum mánuðum. Hver er ávöxtunin á ársgrundvelli?',
+    [pct(ann), '22,50%', '7,50%', pct(1.075 ** 4 - 1)],
+    calc([['R (4 mán.)', '4.300 / 4.000 − 1', '7,50%'], ['Á ári', '(1,075)<sup>12/4</sup> − 1', pct(ann)]]) +
+    traps(['<b>22,50%</b> margfaldar með 3 í stað þess að nota vaxtavexti.', `<b>${pct(1.075 ** 4 - 1)}</b> notar T = 1/4; fjórir mánuðir eru T = 4/12.`]));
+  part('K5', 14, 'F7', 2, 'Kári ætlar að finna vanmetin bréf með því að lesa ársreikninga og fréttatilkynningar Heklu. Hvað segir tilgátan um skilvirka markaði á <b>hálfsterku</b> formi um það?',
+    ['Hann getur ekki vænst umframávöxtunar af því; opinberar upplýsingar eru þegar í verðinu', 'Það virkar, því hálfsterkt form útilokar aðeins tæknigreiningu', 'Það virkar aðeins ef hann notar líka söguleg verð', 'Enginn getur náð umframávöxtun, ekki heldur innherjar'],
+    'Veikt form: söguleg verð eru í verðinu (tæknigreining gagnast ekki). Hálfsterkt: allar opinberar upplýsingar (hvorki tækni- né grunngreining). Sterkt: líka innherjaupplýsingar (ekkert gagnast).');
+}
+
+// ---------- K6: tvö ósamrýmanleg verkefni, WACC á markaðsvirði (bætt við 8. des. 2026) ----------
+CASES.K6 = {
+  title: 'Verkefni Sindra hf.',
+  html: `<p>Sindri hf. hefur 4 milljónir hluta útistandandi á genginu 250 kr. Bókfært eigið fé er 400 m.kr. Vaxtaberandi skuldir eru 500 m.kr. að markaðsvirði; ávöxtunarkrafa (YTM) skuldabréfa Sindra er 7% en nafnvextir þeirra 6%. Tekjuskattur er 20%, áhættulausir vextir 4%, áhættuálag markaðarins 5% og beta hlutabréfa Sindra 1,4.</p>
+<p>Sindri getur aðeins ráðist í annað af tveimur verkefnum (ósamrýmanleg). Bæði hafa sömu áhættu og fyrirtækið í heild. Sjóðstreymi eftir skatt, m.kr.:</p>
+${tbl(['Ár', '0', '1', '2', '3', '4'], [['Verkefni A', '−100', '36', '36', '36', '36'], ['Verkefni B', '−100', '0', '0', '0', '175']])}
+<p>Sindri hefur þegar greitt 8 m.kr. fyrir markaðsrannsókn vegna verkefnanna.</p>`
+};
+{
+  const ke = 0.04 + 1.4 * 0.05, kdA = 0.07 * 0.8, wd = 500 / 1500, wacc = wd * kdA + (1 - wd) * ke;
+  const A = [-100, 36, 36, 36, 36], B = [-100, 0, 0, 0, 175];
+  const npv = (f, r) => f.reduce((s, c, t) => s + c / (1 + r) ** t, 0);
+  const root = (f, lo = 0, hi = 1) => { for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return lo; };
+  const irrA = root(r => npv(A, r)), irrB = 1.75 ** 0.25 - 1, cross = root(r => npv(B, r) - npv(A, r), 0.05, 0.2);
+  const mkr = (x, d = 2) => fmt(x, d) + ' m.kr.';
+  const W = fmt(wacc * 100, 1).replace(/,0$/, ''), F = `1,${fmt(wacc * 1000, 0).padStart(3, '0')}`;
+
+  part('K6', 1, 'F7', 1, 'Hver er ávöxtunarkrafa eigin fjár Sindra samkvæmt CAPM?',
+    ['11,00%', '7,00%', '9,60%', '9,00%'],
+    calc([['k<sub>e</sub>', 'RFR + β · ERP', '4% + 1,4 · 5%', '11,00%']]) + traps(['<b>7,00%</b> sleppir áhættulausu vöxtunum.', '<b>9,60%</b> dregur RFR frá áhættuálaginu; 5% er þegar álagið.']));
+  part('K6', 2, 'F10', 2, 'Hvert er vægi skulda (w<sub>d</sub>) í WACC Sindra?',
+    ['33,33%', pct(500 / 900), '50,00%', '125,00%'],
+    calc([['E (markaðsvirði)', '4.000.000 · 250', '1.000 m.kr.'], ['w<sub>d</sub>', 'D / (D + E)', '500 / 1.500', '33,33%']]) + 'Vigtir eru á markaðsvirði, ekki bókfærðu virði.' +
+    traps([`<b>${pct(500 / 900)}</b> notar bókfært eigið fé (400 m.kr.).`, '<b>50,00%</b> er D/E, ekki D/(D + E).']));
+  part('K6', 3, 'F10', 1, 'Hver er kostnaður skulda Sindra eftir skatt?',
+    ['5,60%', '4,80%', '7,00%', '6,00%'],
+    calc([['k<sub>d</sub>', 'YTM · (1 − T)', '7% · 0,8', '5,60%']]) + traps(['<b>4,80%</b> notar nafnvextina (6%); kostnaður skulda er ávöxtunarkrafan, ekki nafnvextirnir.']));
+  part('K6', 4, 'F10', 2, 'Hver er veginn fjármagnskostnaður Sindra (WACC)?',
+    [pct(wacc), pct(wd * 0.07 + (1 - wd) * ke), pct((5 / 9) * kdA + (4 / 9) * ke), pct(wd * 0.048 + (1 - wd) * ke)],
+    calc([['WACC', '1/3 · 5,6% + 2/3 · 11%', '1,87% + 7,33%', pct(wacc)]]) +
+    traps([`<b>${pct(wd * 0.07 + (1 - wd) * ke)}</b> notar kostnað skulda fyrir skatt.`, `<b>${pct((5 / 9) * kdA + (4 / 9) * ke)}</b> notar bókfærðar vigtir.`, `<b>${pct(wd * 0.048 + (1 - wd) * ke)}</b> notar nafnvextina.`]));
+  part('K6', 5, 'F9', 2, 'Hvert er núvirði (NPV) verkefnis A?',
+    [mkr(npv(A, wacc)), mkr(44), mkr(npv(A, ke)), mkr(npv(A, 0.07))],
+    calc([['NPV<sub>A</sub>', `−100 + 36 · PVIFA(${W}%; 4)`, `−100 + 36 · ${fmt(pva(wacc, 4), 4)}`, mkr(npv(A, wacc))]]) + 'Jafnt flæði: ein jafngreiðsla í stað fjögurra brota.' +
+    traps(['<b>44,00 m.kr.</b> er ónúvirt summa.', `<b>${mkr(npv(A, ke))}</b> núvirðir með kröfu eigin fjár.`, `<b>${mkr(npv(A, 0.07))}</b> núvirðir með kostnaði skulda fyrir skatt.`]));
+  part('K6', 6, 'F9', 2, 'Hvert er núvirði (NPV) verkefnis B?',
+    [mkr(npv(B, wacc)), mkr(75), mkr(npv(B, ke)), mkr(175 / (1 + wacc) - 100)],
+    calc([['NPV<sub>B</sub>', `−100 + 175 / ${F}<sup>4</sup>`, mkr(npv(B, wacc))]]) +
+    traps(['<b>75,00 m.kr.</b> er ónúvirt.', `<b>${mkr(175 / (1 + wacc) - 100)}</b> núvirðir aðeins um eitt ár.`]));
+  part('K6', 7, 'F9', 2, 'Hver er innri ávöxtun (IRR) verkefnis B?',
+    [pct(irrB), '18,75%', pct(1.75 ** 0.2 - 1), '75,00%'],
+    calc([['IRR', '(FV / C)<sup>1/n</sup> − 1', '(175 / 100)<sup>1/4</sup> − 1', pct(irrB)]]) + 'Eitt innflæði: IRR leysist beint, eins og vextir stakrar greiðslu.' +
+    traps(['<b>18,75%</b> deilir 75% með 4, eins og um flata vexti væri að ræða.', `<b>${pct(1.75 ** 0.2 - 1)}</b> notar 5 ár; flæðið kemur í lok árs 4.`]));
+  part('K6', 8, 'F9', 3, 'Hver er innri ávöxtun (IRR) verkefnis A?',
+    [pct(irrA, 1), '11,0%', '36,0%', pct(cross, 1)],
+    calc([['PVIFA(IRR; 4)', '100 / 36', '2,7778'], ['IRR', 'prófa valkostina', pct(irrA, 1)]]) +
+    `<p>Á prófi: finndu r þar sem PVIFA(r; 4) = 2,778. Við ${pct(irrA, 1)} er 36 · PVIFA ≈ 100.</p>` +
+    traps(['<b>11,0%</b> er ónúvirt meðalávöxtun (44 / 4 / 100).', '<b>36,0%</b> er árlegt flæði sem hlutfall af fjárfestingunni.']));
+  part('K6', 9, 'F9', 2, 'Hvort verkefnið á Sindri að velja?',
+    [`B, því NPV þess (${mkr(npv(B, wacc))}) er hærra`, `A, því IRR þess (${pct(irrA, 1)}) er hærri`, 'A, því endurgreiðslutíminn er styttri', 'Bæði, því bæði hafa NPV > 0'],
+    'Ósamrýmanleg verkefni: hæsta NPV ræður. IRR A er hærri, en B skapar meira virði í krónum við WACC. IRR-reglan getur villt um þegar tímasetning flæðis er ólík.');
+  part('K6', 10, 'F9', 3, 'Við hvaða ávöxtunarkröfu gefa verkefnin tvö sama NPV (skurðpunktur)?',
+    [pct(cross, 1), pct(irrB, 1), pct(irrA, 1), pct(wacc, 1)],
+    calc([['Mismunarflæði B − A', '0; −36; −36; −36; +139'], ['Skurðpunktur', 'IRR mismunarflæðisins', pct(cross, 1)]]) +
+    `<p>Undir ${pct(cross, 1)} er B betra (síðbúið flæði vegur meira þegar krafan er lág); yfir honum er A betra. WACC (${pct(wacc, 1)}) er undir skurðpunktinum, svo B.</p>`);
+  part('K6', 11, 'F9', 1, 'Hver er endurgreiðslutími verkefnis A?',
+    [`${fmt(100 / 36)} ár`, '4,00 ár', '3,00 ár', `${fmt(2 + 28 / 100)} ár`],
+    calc([['Endurgreiðslutími', '2 + (100 − 72) / 36', `${fmt(100 / 36)} ár`]]) + 'B endurgreiðist ekki fyrr en á ári 4. Endurgreiðslutíminn hunsar tímavirði og flæði eftir endurgreiðslu.' + traps(['<b>2,28 ár</b> deilir því sem vantar (28) með fjárfestingunni í stað flæðis ársins.']));
+  part('K6', 12, 'F9', 2, 'Hvernig á að fara með 8 m.kr. markaðsrannsóknina í NPV-útreikningnum?',
+    ['Sleppa henni: hún er sokkinn kostnaður sem breytist ekki hvort sem verkefnið er valið', 'Bæta henni við upphafsfjárfestingu beggja verkefna', 'Draga hana aðeins frá NPV verkefnisins sem er valið', 'Dreifa henni jafnt á árin 1–4'],
+    'Aðeins viðbótarsjóðstreymi sem ræðst af ákvörðuninni telst með. Sokkinn kostnaður er þegar greiddur; fórnarkostnaður og sjálfsát teljast hins vegar.');
+  part('K6', 13, 'F10', 2, 'Hver er ógíruð beta Sindra?',
+    ['1,00', fmt(1.4 / 1.5), fmt(1.4 / (1 + 0.8 / 3)), fmt(1.4 * 1.4)],
+    calc([['D/E', '500 / 1.000', '0,5'], ['β<sub>Ó</sub>', 'β<sub>G</sub> / [1 + (1 − T) · D/E]', '1,4 / (1 + 0,8 · 0,5)', '1,00']]) +
+    traps([`<b>${fmt(1.4 / 1.5)}</b> gleymir skattinum.`, `<b>${fmt(1.4 / (1 + 0.8 / 3))}</b> notar D/(D + E) í stað D/E.`]));
+}
+
+// ---------- K7: söguleg ávöxtun, beta og eignasafn (bætt við 8. des. 2026) ----------
+CASES.K7 = {
+  title: 'Ísfold hf. og markaðurinn',
+  html: `<p>Árleg ávöxtun hlutabréfa Ísfoldar hf. og markaðsvísitölunnar síðustu fimm ár:</p>
+${tbl(['Ár', '2021', '2022', '2023', '2024', '2025'], [['Ísfold', '14%', '−6%', '20%', '2%', '10%'], ['Markaðurinn', '10%', '−6%', '14%', '4%', '8%']])}
+<p>Áhættulausir vextir eru 4% og spáð er að markaðurinn skili 9% næsta ár. Greiningaraðili spáir 12% ávöxtun Ísfoldar næsta ár.</p>
+<p>Skuldabréfasjóður hefur vænta ávöxtun 5%, staðalfrávik 3% og beta 0,1. Fylgni sjóðsins við Ísfold er −0,2.</p>`
+};
+{
+  const I = [14, -6, 20, 2, 10], M = [10, -6, 14, 4, 8], T = 5;
+  const mean = a => a.reduce((x, y) => x + y) / a.length;
+  const mI = mean(I), mM = mean(M);
+  const ss = (a, m) => a.reduce((x, y) => x + (y - m) ** 2, 0);
+  const sI = Math.sqrt(ss(I, mI) / (T - 1)), sIp = Math.sqrt(ss(I, mI) / T), sM = Math.sqrt(ss(M, mM) / (T - 1));
+  const cov = I.reduce((x, y, k) => x + (y - mI) * (M[k] - mM), 0) / (T - 1);
+  const beta = cov / sM ** 2, rho = cov / (sI * sM), req = 4 + beta * 5;
+  const cum = I.reduce((p, x) => p * (1 + x / 100), 1) - 1, geo = (1 + cum) ** (1 / T) - 1;
+  const w = 0.7, sB = 3, rB = -0.2;
+  const sp = Math.sqrt(w ** 2 * sI ** 2 + (1 - w) ** 2 * sB ** 2 + 2 * w * (1 - w) * rB * sI * sB), sp0 = Math.sqrt(w ** 2 * sI ** 2 + (1 - w) ** 2 * sB ** 2);
+  const p = (x, d = 2) => pct(x / 100, d);
+  const band = (m, s) => `${p(m - s)} til ${p(m + s)}`;
+
+  part('K7', 1, 'F7', 1, 'Hver var meðalávöxtun Ísfoldar á ári 2021–2025?',
+    ['8,00%', '40,00%', '6,00%', p(geo * 100)],
+    calc([['R̄', '(14 − 6 + 20 + 2 + 10) / 5', '8,00%']]) + traps(['<b>40,00%</b> er summan, ekki meðaltalið.', `<b>${p(geo * 100)}</b> er rúmfræðilegt meðaltal; spurt er um einfalt meðaltal.`]));
+  part('K7', 2, 'F7', 2, 'Hvert er sögulegt staðalfrávik ávöxtunar Ísfoldar?',
+    [p(sI), p(sIp), fmt(sI ** 2), p(sM)],
+    calc([['Σ(R − R̄)²', '36 + 196 + 144 + 36 + 4', '416'], ['s', '√(416 / (5 − 1))', p(sI)]]) +
+    traps([`<b>${p(sIp)}</b> deilir með T í stað T − 1; sögulegt úrtak deilir með T − 1.`, `<b>${fmt(sI ** 2)}</b> er dreifnin.`]));
+  part('K7', 3, 'F7', 2, 'Hver er fráviksstuðull (CV) Ísfoldar?',
+    [fmt(sI / mI), fmt(mI / sI), fmt(sIp / mI), fmt(sI ** 2 / mI)],
+    calc([['CV', 's / R̄', `${fmt(sI)} / 8`, fmt(sI / mI)]]) + 'Áhætta á hverja einingu ávöxtunar.' + traps([`<b>${fmt(mI / sI)}</b> deilir öfugt.`]));
+  part('K7', 4, 'F7', 2, 'Ef ávöxtun Ísfoldar er normaldreifð með sama meðaltal og staðalfrávik og áður, á hvaða bili lendir hún með um 95% líkum?',
+    [band(mI, 2 * sI), band(mI, sI), band(mI, 3 * sI), band(mI, 2 * sIp)],
+    calc([['95% bil', 'R̄ ± 2s', `8% ± 2 · ${fmt(sI)}%`, band(mI, 2 * sI)]]) + '±1s nær yfir um 68%, ±2s um 95% og ±3s um 99,7%.' +
+    traps([`<b>${band(mI, sI)}</b> er ±1s (68%).`]));
+  part('K7', 5, 'F7', 2, 'Hver er samdreifni (Cov) ávöxtunar Ísfoldar og markaðarins, sem tugabrot?',
+    [fmt(cov / 1e4, 4), fmt(cov * 4 / 5 / 1e4, 4), fmt(sM ** 2 / 1e4, 4), fmt(sI ** 2 / 1e4, 4)],
+    calc([['Σ(R<sub>I</sub> − R̄<sub>I</sub>)(R<sub>M</sub> − R̄<sub>M</sub>)', '6·4 + (−14)(−12) + 12·8 + (−6)(−2) + 2·2', '304 (%²)'], ['Cov', '304 / 4', `76 %² = ${fmt(cov / 1e4, 4)}`]]) +
+    traps([`<b>${fmt(cov * 4 / 5 / 1e4, 4)}</b> deilir með T = 5.`, `<b>${fmt(sM ** 2 / 1e4, 4)}</b> er dreifni markaðarins.`]));
+  part('K7', 6, 'F7', 2, 'Hver er beta Ísfoldar út frá sögulegu gögnunum?',
+    [fmt(beta), fmt(rho), fmt(sI / sM), fmt(sM ** 2 / cov)],
+    calc([['σ<sub>M</sub>²', '(16 + 144 + 64 + 4 + 4) / 4', fmt(sM ** 2, 0)], ['β', 'Cov / σ<sub>M</sub>²', `76 / ${fmt(sM ** 2, 0)}`, fmt(beta)]]) +
+    traps([`<b>${fmt(rho)}</b> er fylgnin.`, `<b>${fmt(sI / sM)}</b> er s<sub>I</sub> / s<sub>M</sub>; það er beta aðeins ef fylgnin er 1.`]));
+  part('K7', 7, 'F7', 2, 'Hver er fylgni (ρ) ávöxtunar Ísfoldar og markaðarins?',
+    [fmt(rho), fmt(beta), fmt(cov * 4 / 5 / (sI * sM)), fmt(cov / sI ** 2)],
+    calc([['ρ', 'Cov / (s<sub>I</sub> · s<sub>M</sub>)', `76 / (${fmt(sI)} · ${fmt(sM)})`, fmt(rho)]]) + 'Fylgni er alltaf á milli −1 og 1; beta getur verið hvað sem er.');
+  part('K7', 8, 'F7', 2, 'Hver er ávöxtunarkrafa Ísfoldar samkvæmt CAPM, með betunni úr gögnunum?',
+    [p(req), p(4 + beta * 9), p(beta * 9), '8,00%'],
+    calc([['k', `4% + ${fmt(beta)} · (9% − 4%)`, p(req)]]) +
+    traps([`<b>${p(4 + beta * 9)}</b> notar markaðsávöxtunina (9%) sem áhættuálag.`, '<b>8,00%</b> er söguleg meðalávöxtun, ekki krafa.']));
+  part('K7', 9, 'F7', 2, 'Hvað segir spá greiningaraðilans (12%) um hlutabréf Ísfoldar?',
+    [`Þau eru vanmetin: vænt ávöxtun (12%) er yfir kröfunni (${p(req)}), svo kaupa`, `Þau eru ofmetin: vænt ávöxtun (12%) er yfir kröfunni (${p(req)}), svo selja`, 'Þau eru rétt verðlögð, því beta er yfir 1', 'Þau eru ofmetin, því söguleg ávöxtun (8%) er undir spánni'],
+    'Vænt ávöxtun > krafa ⇒ vanmetið: verðið er of lágt miðað við væntingarnar og á eftir að hækka.');
+  part('K7', 10, 'F5', 2, 'Hver var heildarávöxtun Ísfoldar yfir öll fimm árin (með vaxtavöxtum)?',
+    [p(cum * 100), '40,00%', p((1.08 ** 5 - 1) * 100), '8,00%'],
+    calc([['R', '1,14 · 0,94 · 1,20 · 1,02 · 1,10 − 1', p(cum * 100)]]) + traps(['<b>40,00%</b> leggur árin saman í stað þess að margfalda.', `<b>${p((1.08 ** 5 - 1) * 100)}</b> ávaxtar meðaltalið.`]));
+  part('K7', 11, 'F5', 2, 'Hver var ávöxtun Ísfoldar á ársgrundvelli yfir fimm árin (rúmfræðilegt meðaltal)?',
+    [p(geo * 100), '8,00%', p(cum * 100 / 5), p(((1 + cum) ** (1 / 4) - 1) * 100)],
+    calc([['Á ári', `(1 + ${fmt(cum * 100)}%)<sup>1/5</sup> − 1`, p(geo * 100)]]) + 'Rúmfræðilegt meðaltal er alltaf lægra en einfalt meðaltal þegar ávöxtunin sveiflast.' +
+    traps([`<b>${p(cum * 100 / 5)}</b> deilir heildarávöxtuninni með 5.`, '<b>8,00%</b> er einfalt meðaltal.']));
+  part('K7', 12, 'F7', 2, 'Fjárfestir setur 70% í Ísfold og 30% í skuldabréfasjóðinn. Hver er vænt ávöxtun safnsins, miðað við spá greiningaraðilans?',
+    ['9,90%', '7,10%', '8,50%', '17,00%'],
+    calc([['E(R<sub>p</sub>)', '0,7 · 12% + 0,3 · 5%', '9,90%']]) + traps(['<b>7,10%</b> víxlar vigtunum.', '<b>8,50%</b> er einfalt meðaltal án vigta.']));
+  part('K7', 13, 'F7', 3, 'Hvert er staðalfrávik safnsins (70% Ísfold, 30% skuldabréfasjóður), með sögulega staðalfrávikinu fyrir Ísfold?',
+    [p(sp), p(w * sI + (1 - w) * sB), p(sp0), fmt(sp ** 2)],
+    calc([['σ<sub>p</sub>²', `0,7² · ${fmt(sI ** 2)} + 0,3² · 3² + 2 · 0,7 · 0,3 · (−0,2) · ${fmt(sI)} · 3`, fmt(sp ** 2)], ['σ<sub>p</sub>', p(sp)]]) +
+    'Neikvæð fylgni lækkar áhættu safnsins enn frekar.' +
+    traps([`<b>${p(w * sI + (1 - w) * sB)}</b> er vegið meðaltal staðalfrávikanna (á aðeins við ef ρ = 1).`, `<b>${p(sp0)}</b> sleppir fylgniliðnum.`, `<b>${fmt(sp ** 2)}</b> er dreifnin.`]));
+  part('K7', 14, 'F7', 1, 'Hver er beta safnsins (70% Ísfold, 30% skuldabréfasjóður)?',
+    [fmt(w * beta + (1 - w) * 0.1), fmt(beta + 0.1), fmt((beta + 0.1) / 2), fmt(w * beta)],
+    calc([['β<sub>p</sub>', `0,7 · ${fmt(beta)} + 0,3 · 0,1`, fmt(w * beta + (1 - w) * 0.1)]]) + 'Beta safns er vegið meðaltal.' + traps([`<b>${fmt(w * beta)}</b> gleymir betu sjóðsins.`]));
 }
 
 // ---------- prófsnið ----------

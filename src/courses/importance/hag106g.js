@@ -1,6 +1,6 @@
 // HAG106G: mikilvægi hvers dæmis fyrir lokaprófið (sjá src/engine/importance.js).
 // Borið saman við gömlu prófin: lokapróf 2020 og miðannarpróf 2026 (og eldri miðannarprófsspurningar).
-// Hlutarnir K1–K3 eru á sniði lokaprófsins (upplýsingar og svo spurningar sem byggja á þeim) og teljast kjarni.
+// Hlutarnir K1–K7 eru á sniði lokaprófsins (upplýsingar og svo spurningar sem byggja á þeim) og teljast kjarni.
 // kjarni = sama gerð og spurning á gömlu prófunum; jadar = upptalningar „samkvæmt glærunum/töflunni“ og efni sem
 // prófin spyrja ekki um (t.d. betumat úr mánaðargögnum, sem þarf Excel en Excel er ekki leyft á prófinu).
 // Það sem er ekki talið upp er grunnur (undirstaða). Gömul prófdæmi eru alltaf kjarni.
@@ -44,5 +44,10 @@ export default {
   // F10 · Fjármagnsskipan og fjármagnskostnaður
   ...K('lokapróf 2020', 'F10-G-simple F10-G-kd F10-G-lev F10-G-shield F10-G-wacc1 F10-G-wacc2 F10-G-wacc3 F10-G-waccS F10-G-weights F10-G-cs F10-N-relev F10-N-peer F10-N-DE F10-N-npv F10-N-stepW g-wacc g-beta g-shield'),
   ...K('hlutar 1–2', 'K1-1 K1-3 K1-9 K1-10 K1-11'),
-  ...J('F10-G-names F10-G-riskint')
+  ...J('F10-G-names F10-G-riskint'),
+
+  // Hlutar K4–K7 (8. des. 2026): sama snið og hlutar lokaprófsins
+  ...K('hlutar 1–2', `K4-1 K4-2 K4-3 K4-4 K4-5 K4-6 K4-7 K4-8 K4-9 K4-10 K4-11 K4-12 K4-13 K5-1 K5-2 K5-3 K5-4 K5-5 K5-6 K5-7 K5-8
+    K5-9 K5-10 K5-11 K5-12 K5-13 K5-14 K6-1 K6-2 K6-3 K6-4 K6-5 K6-6 K6-7 K6-8 K6-9 K6-10 K6-11 K6-12 K6-13 K7-1 K7-2 K7-3 K7-4
+    K7-5 K7-6 K7-7 K7-8 K7-9 K7-10 K7-11 K7-12 K7-13 K7-14`)
 };

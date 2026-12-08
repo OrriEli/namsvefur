@@ -969,3 +969,20 @@ Tegundirnar eru aðeins merkingar ofan á dæmin: auðkenni og geymslan (`namsve
     líka flokkana. Ný slóð með `?t` án `?y` hreinsar tegundirnar.
 - **Yfirlitið** (`views/overview.js`) fær spjaldið „Staðan eftir tegundum“: séð og hlutfall réttra svara í hverri
   tegund, veikasta tegundin efst í hverjum flokki, og hnappinn „Æfa“ (`?m=pick&t=F3&y=f3-fisher`).
+
+## Fjórir nýir hlutar í HAG106G (8. des. 2026)
+Hlutar 1 og 2 á lokaprófinu byrja á sameiginlegum upplýsingum og síðan koma 10–15 spurningar. Áður voru aðeins
+þrír slíkir hlutar (K1–K3), svo prófið „Eins og lokaprófið“ endurtók sig fljótt. Fjórir nýir hlutar bætast við
+`src/courses/updates/hag106g.js`, á sama sniði og með tölum sem eru reiknaðar í skránni:
+
+| Hluti | Efni | Spurningar |
+| --- | --- | --- |
+| K4 Íbúðakaup Söru | LTV og gírun íbúðar, jafngreiðslulán mánaðarlega (greiðsla, afborgun, eftirstöðvar, EAR), jafnstöðuverðbólga, verðtryggt eða óverðtryggt, vextir af verðbættum höfuðstól, sparnaður fyrir útborgun | 13 |
+| K5 Kári og Hekla hf. | Margin, veðkall, gíruð ávöxtun með vöxtum, verðbil, skortsala, kaupréttur, varinn söluréttur, útboð (undirverðlagning, hlutur útgefanda), ávöxtun á ársgrundvelli, skilvirkir markaðir | 14 |
+| K6 Verkefni Sindra hf. | CAPM, vigtir á markaðsvirði, k<sub>d</sub> úr YTM, WACC, NPV með jöfnu flæði og eingreiðslu, IRR, val milli ósamrýmanlegra verkefna, skurðpunktur, endurgreiðslutími, sokkinn kostnaður, ógíruð beta | 13 |
+| K7 Ísfold hf. og markaðurinn | Söguleg meðalávöxtun, s (T − 1), CV, 95% bil, samdreifni, beta, fylgni, CAPM og vanmat, heildar- og ársávöxtun, eignasafn með neikvæðri fylgni | 14 |
+
+- Hver spurning er í tegund (`kinds/hag106g.js`) og telst kjarni (`importance/hag106g.js`).
+- Rangir valkostir eru algengar villur og skýringin nefnir þær.
+- „Eins og lokaprófið“ velur hlutana sem minnst hafa sést, svo nýju hlutarnir koma fyrst.
+- Auðkennin eru ný (`K4-1` … `K7-14`), svo ekkert breytist í geymslunni.
