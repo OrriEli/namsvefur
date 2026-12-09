@@ -22,6 +22,15 @@ export function examDateText(at) {
   return `${WD[t.getUTCDay()]} ${t.getUTCDate()}. ${MON[t.getUTCMonth()]} ${clockText(at)}`;
 }
 
+/** Síðasta sólarhringinn fyrir próf: tíminn sem er eftir sem „7:08:42“ (klst:mín:sek), annars null. */
+export function clockLeft(exam, now = Date.now()) {
+  if (!exam || !exam.at) return null;
+  const ms = new Date(exam.at).getTime() - now;
+  if (ms <= 0 || ms > 24 * 3600e3) return null;
+  const s = Math.ceil(ms / 1000), p = n => String(n).padStart(2, '0');
+  return `${Math.floor(s / 3600)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+}
+
 /**
  * Staða prófs miðað við `now`: {days, text, state}. `text` er „eftir 8 daga“, „á morgun“, „í dag kl. 13:30“,
  * „í gangi“, „lokið“ eða „óstaðfest“. `exam` er {at, minutes} úr config.js.

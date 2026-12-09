@@ -902,12 +902,12 @@ const PLAN = [
    {m:30, h:'Rétta formúlan og gildrurnar', p:'Ein umferð af „Rétta formúlan“ (12 formúlur með algengustu villunum), svo gildrurnar í Leiðum fyrir F3, F4 og F5 (um helmingur prófsins).', go:{to:'leidir?d=2'}},
    {m:10, h:'Hvaða leið? aftur', p:'Önnur umferð. Berðu saman við morguninn.', go:{to:'leidir?d=1'}},
    {m:20, h:'Pakka og sofa', p:'Útprentaða formúlublaðið, Casio fx-350ES PLUS og skilríki. Snemma að sofa: svefn gefur meira en síðasta klukkutíminn.'}]},
-  {d:'2026-12-09', h:'Miðvikudagur 9. des.', cal:'Lokaprófið kl. 13:30', note:'Ekkert nýtt efni í dag, bara upphitun.', items:[
+  {d:'2026-12-09', h:'Miðvikudagur 9. des.', cal:'Lokaprófið kl. 9:00', note:'Ekkert nýtt efni í dag. Svefn gengur fyrir: stuttur morgunn og bara upphitun.', items:[
    {m:15, h:'Hvaða leið?', p:'Ein umferð til að koma heilanum í gang.', go:{to:'leidir?d=1'}},
    {m:30, h:'Villur á tíma', p:'Aðeins það sem villubankinn segir að sé á tíma.', go:{v:'wrong'}},
    {m:15, h:'Sérvenjur, „Hvaða leið?“ og gildrur á blaðinu', p:'Íslenska leiðin, 360 daga ár, Fisher eða frádráttur, T − 1 í sögulegum gögnum: það sem gleymist helst undir álagi. Á nýja blaðinu eru þau efst á framhlið og aftast á bakhlið.', go:{to:'bladid?a4=nytt'}},
-   {m:60, h:'Matur og ganga', brk:true},
-   {at:'13:30', m:180, h:'Lokaprófið', p:'Í hlutum 1 og 2: skrifaðu millistigin niður (k_e, WACC, NPV), því þau smitast áfram. Ef dæmi stendur á sér: prófaðu valkostina og haltu áfram.', exam:true}]}
+   {m:45, h:'Morgunmatur og á prófstað', p:'Casio-vélin, útprentaða blaðið, skilríki og hlaðin tölva. Mættu tímanlega.', brk:true},
+   {at:'09:00', m:180, h:'Lokaprófið', p:'Í hlutum 1 og 2: skrifaðu millistigin niður (k_e, WACC, NPV), því þau smitast áfram. Ef dæmi stendur á sér: prófaðu valkostina og haltu áfram.', exam:true}]}
 ];
 
 // ---------- prófsnið ----------
@@ -924,7 +924,7 @@ export default {
     'g-days': [[' daga á ', ' daga (360 daga ár) á '], [' dögum með ', ' dögum (360 daga ár) með '], [' daga. Banki X', ' daga (360 daga ár). Banki X']]
   },
   cases: CASES,
-  plan: { eyebrow: '8.–9. des.', title: 'Síðustu tveir dagarnir', intro: 'Lokaprófið er 9. des. kl. 13:30. Einn heill dagur: fullt próf á tíma með nýju hlutunum, veikustu tegundirnar, villubankinn og leiðirnar. Prófdagurinn er bara upphitun. Hakaðu við jafnóðum; næsti liður sést líka á Í dag.', days: PLAN },
+  plan: { eyebrow: '8.–9. des.', title: 'Síðustu tveir dagarnir', intro: 'Lokaprófið er 9. des. kl. 9:00. Einn heill dagur: fullt próf á tíma með nýju hlutunum, veikustu tegundirnar, villubankinn og leiðirnar. Prófdagurinn er bara upphitun. Hakaðu við jafnóðum; næsti liður sést líka á Í dag.', days: PLAN },
   sourceLabels: { old: 'Gömul próf', new: 'Nýjar og hlutar' },
   examFormats: {
     prepend: [
@@ -943,7 +943,7 @@ export default {
     format: 'Krossapróf í Inspera, 40–50 spurningar í þremur hlutum. Í hlutum 1 og 2 eru fyrst gefnar upplýsingar og síðan 10–15 spurningar sem byggja á þeim; hluti 3 eru sjálfstæðar spurningar. Lokað umhverfi.',
     aids: 'Vasareiknir (Casio fx-350ES PLUS) og eitt A4 formúlublað, skrifað báðum megin. Ekki Excel.',
     facts: [
-      { value: '9. des.', label: 'lokapróf í Inspera; klukkan óstaðfest' },
+      { value: '9. des.', label: 'lokapróf í Inspera kl. 9:00' },
       { value: '40–50', label: 'krossar í þremur hlutum' },
       { value: 'A4', label: 'eitt formúlublað báðum megin og Casio fx-350ES PLUS' },
       { value: '50%', label: 'af einkunn; þarf að standast' }

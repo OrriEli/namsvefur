@@ -378,7 +378,7 @@ export const meta = {
     "facts": [
       {
         "value": "9. des.",
-        "label": "lokapróf í Inspera; klukkan óstaðfest"
+        "label": "lokapróf í Inspera kl. 9:00"
       },
       {
         "value": "40–50",
@@ -407,7 +407,7 @@ export const meta = {
   "plan": {
     "eyebrow": "8.–9. des.",
     "title": "Síðustu tveir dagarnir",
-    "intro": "Lokaprófið er 9. des. kl. 13:30. Einn heill dagur: fullt próf á tíma með nýju hlutunum, veikustu tegundirnar, villubankinn og leiðirnar. Prófdagurinn er bara upphitun. Hakaðu við jafnóðum; næsti liður sést líka á Í dag.",
+    "intro": "Lokaprófið er 9. des. kl. 9:00. Einn heill dagur: fullt próf á tíma með nýju hlutunum, veikustu tegundirnar, villubankinn og leiðirnar. Prófdagurinn er bara upphitun. Hakaðu við jafnóðum; næsti liður sést líka á Í dag.",
     "days": [
       {
         "date": "2026-12-08",
@@ -495,8 +495,8 @@ export const meta = {
       {
         "date": "2026-12-09",
         "label": "Miðvikudagur 9. des.",
-        "cal": "Lokaprófið kl. 13:30",
-        "note": "Ekkert nýtt efni í dag, bara upphitun.",
+        "cal": "Lokaprófið kl. 9:00",
+        "note": "Ekkert nýtt efni í dag. Svefn gengur fyrir: stuttur morgunn og bara upphitun.",
         "items": [
           {
             "m": 15,
@@ -523,12 +523,13 @@ export const meta = {
             }
           },
           {
-            "m": 60,
-            "h": "Matur og ganga",
+            "m": 45,
+            "h": "Morgunmatur og á prófstað",
+            "p": "Casio-vélin, útprentaða blaðið, skilríki og hlaðin tölva. Mættu tímanlega.",
             "brk": true
           },
           {
-            "at": "13:30",
+            "at": "09:00",
             "m": 180,
             "h": "Lokaprófið",
             "p": "Í hlutum 1 og 2: skrifaðu millistigin niður (k_e, WACC, NPV), því þau smitast áfram. Ef dæmi stendur á sér: prófaðu valkostina og haltu áfram.",

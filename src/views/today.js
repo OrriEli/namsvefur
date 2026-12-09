@@ -6,7 +6,7 @@ import { EXAMS } from '../config.js';
 import { suggestBlock, daysSince } from '../engine/today.js';
 import { topicStats, modeOf } from '../engine/practice.js';
 import { dueIds } from '../engine/review.js';
-import { timeToExam, examDateText } from '../engine/time.js';
+import { timeToExam, examDateText, clockLeft } from '../engine/time.js';
 import { buildStrip, onTrackText, DONE_MIN } from '../engine/timeline.js';
 import { goHref } from './plan.js';
 import { pctTxt, plural } from '../ui/format.js';
@@ -89,9 +89,10 @@ export function render({ app, store, go }) {
   // næsta próf: stóra talan
   const next = EXAMS.filter(x => x.at && Date.parse(x.at) + (x.minutes || 0) * 60e3 > now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
   const nc = next && byId(next.course), nt = next && timeToExam(next, now);
+  const left = next && clockLeft(next, now);
   const count = next ? `<a class="th-count" href="#/fag/${nc.id}" style="--cc:var(${nc.color})">
-      <span class="th-num">${nt.days > 0 ? nt.days : nt.state === 'running' ? 'Nú' : 'Í dag'}</span>
-      <span class="th-lbl">${nt.days > 1 ? 'dagar í' : nt.days === 1 ? 'dagur í' : ''} ${esc(next.label.toLowerCase())} <b>${nc.code}</b><br><span class="hint">${examDateText(next.at)}</span></span></a>` : '';
+      <span class="th-num${left ? ' cd-live' : ''}" ${left ? 'id="thleft" role="timer"' : ''}>${left || (nt.days > 0 ? nt.days : nt.state === 'running' ? 'Nú' : 'Í dag')}</span>
+      <span class="th-lbl">${left ? 'í' : nt.days > 1 ? 'dagar í' : nt.days === 1 ? 'dagur í' : ''} ${esc(next.label.toLowerCase())} <b>${nc.code}</b><br><span class="hint">${examDateText(next.at)}</span></span></a>` : '';
 
   // fyrirsögnin: næsti óhakaði liður áætlunar dagsins, annars tillagan
   let headline, sub, link = '';
@@ -157,5 +158,7 @@ export function render({ app, store, go }) {
     if (a.dataset.act === 'start') go(startBlock(store, sug));
     if (a.dataset.act === 'resume') { const B = S.block; go(B.phase === 'pause' || B.phase === 'ready' ? '#/idag' : hrefFor(B.segments[B.idx])); }
   };
-  return {};
+  // niðurtalning síðasta sólarhringinn fyrir næsta próf
+  const timer = left ? setInterval(() => { const el = app.querySelector('#thleft'), l = clockLeft(next); if (el && l) el.textContent = l; }, 1000) : null;
+  return { cleanup: () => { if (timer) clearInterval(timer); } };
 }

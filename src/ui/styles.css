@@ -211,6 +211,8 @@ kbd{border-radius:var(--radius-sm)}
 .th-sub{color:var(--ink-2);margin:0}
 .th-count{display:flex;align-items:flex-end;gap:var(--sp-3);text-decoration:none;color:var(--ink)}
 .th-num{font-family:var(--font-serif);font-size:var(--fs-display);font-weight:500;line-height:.8;color:var(--cc);font-variant-numeric:lining-nums tabular-nums}
+/* niðurtalning síðasta sólarhringinn: „7:08:42“ er breiðara en dagafjöldi, svo letrið minnkar á mjóum skjá */
+.cd-live{font-size:clamp(2.4rem,9vw,4rem);white-space:nowrap}
 .th-lbl{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.4}
 .th-lbl b{color:var(--ink)}
 @media (max-width:640px){.th{grid-template-columns:1fr;gap:var(--sp-4)}}

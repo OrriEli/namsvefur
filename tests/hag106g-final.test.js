@@ -111,6 +111,20 @@ describe('HAG106G: lokaprófið 9. des.', () => {
     expect(hrefs).toContain('#/fag/hag106g/leidir?d=1');
     expect(hrefs).toContain('#/fag/hag106g/prof?start=lok');
     expect(hrefs).toContain('#/fag/hag106g/aefing?r=1');
-    expect(c.plan.days[1].items.at(-1)).toMatchObject({ at: '13:30', exam: true });
+    expect(c.plan.days[1].items.at(-1)).toMatchObject({ at: '09:00', exam: true });
+  });
+});
+
+describe('niðurtalning síðasta sólarhringinn', () => {
+  it('klst:mín:sek innan sólarhrings, annars null; prófið er kl. 9:00', async () => {
+    const { clockLeft } = await import('../src/engine/time.js');
+    const { EXAMS } = await import('../src/config.js');
+    const x = EXAMS.find(e => e.course === 'hag106g');
+    expect(x.at).toBe('2026-12-09T09:00:00Z');
+    const at = Date.parse(x.at);
+    expect(clockLeft(x, at - (7 * 3600 + 8 * 60 + 42) * 1000)).toBe('7:08:42');
+    expect(clockLeft(x, at - 500)).toBe('0:00:01');
+    expect(clockLeft(x, at - 25 * 3600e3)).toBe(null);
+    expect(clockLeft(x, at + 1000)).toBe(null);
   });
 });

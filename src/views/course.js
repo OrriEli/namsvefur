@@ -3,7 +3,7 @@
 // Hver flipi er sér skrá.
 
 import { nextExam } from '../ui/countdown.js';
-import { timeToExam, examDateText } from '../engine/time.js';
+import { timeToExam, examDateText, clockLeft } from '../engine/time.js';
 import { courseProgress } from '../engine/stats.js';
 import { esc, progressBars } from '../ui/dom.js';
 import * as overview from './overview.js';
@@ -16,7 +16,8 @@ import * as leidir from './leidir.js';
 /** Dagar í næsta próf fagsins: stór tala í lit fagsins, eða texti ef prófið er óstaðfest, í dag eða liðið. */
 export function countHTML(c, now = Date.now()) {
   const x = nextExam(c.id); if (!x) return '<span class="ch-lbl">Ekkert próf skráð</span>';
-  const t = timeToExam(x, now), what = esc(x.label.toLowerCase());
+  const t = timeToExam(x, now), what = esc(x.label.toLowerCase()), left = clockLeft(x, now);
+  if (left) return `<span class="bignum cd-live" role="timer" aria-label="${left} í ${what}">${left}</span><span class="ch-lbl">í ${what}<br><span class="hint">${examDateText(x.at)}</span></span>`;
   if (t.state === 'future' || t.state === 'soon') return `<span class="bignum">${t.days}</span><span class="ch-lbl">${t.days === 1 ? 'dagur' : 'dagar'} í ${what}<br><span class="hint">${examDateText(x.at)}</span></span>`;
   if (t.state === 'tbd') return `<span class="ch-lbl"><b>${esc(x.label)}</b><br><span class="hint">dagsetning óstaðfest</span></span>`;
   return `<span class="ch-lbl"><b>${esc(x.label)} ${t.text}</b>${x.at ? `<br><span class="hint">${examDateText(x.at)}</span>` : ''}</span>`;
@@ -47,7 +48,8 @@ export function render(ctx) {
   </div>`;
   const el = app.querySelector('#tab');
   const inner = tab.view.render({ ...ctx, el }) || {};
-  const timer = setInterval(() => { const cd = app.querySelector('#cd'); if (cd) cd.innerHTML = countHTML(c); }, 30000);
+  // á sekúndufresti, svo niðurtalningin (síðasta sólarhringinn) gangi; annars breytist textinn ekki og ekkert er skrifað
+  const timer = setInterval(() => { const cd = app.querySelector('#cd'), h = countHTML(c); if (cd && cd.innerHTML !== h) cd.innerHTML = h; }, 1000);
   // „í gangi“ á Próf-flipanum fylgir því hvort próf er vistað
   const off = ctx.store.onChange(S => {
     const pr = app.querySelector('#cprog'); if (pr) pr.innerHTML = progressBars(courseProgress(c, S));
